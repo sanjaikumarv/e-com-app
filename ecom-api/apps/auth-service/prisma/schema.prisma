@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  SUSPENDED
+  DELETED
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+  GITHUB
+  APPLE
+}
+
+enum RoleScopeType {
+  GLOBAL
+  ORGANIZATION
+  STORE
+}
+
+enum PermissionEffect {
+  ALLOW
+  DENY
+}
+
+model AuthUser {
+  id        String     @id @default(uuid()) @db.Uuid
+  email     String?    @unique
+  phone     String?    @unique
+  status    UserStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  identities  UserIdentity[]
+  credentials AuthCredential[]
+  sessions    AuthSession[]
+  userRoles   UserRole[]
+  permissions UserPermission[]
+
+  @@map("auth_users")
+}
+
+model UserIdentity {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  provider        AuthProvider
+  providerSubject String
+
+  createdAt DateTime @default(now())
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+  @@map("user_identities")
+}
+
+model AuthCredential {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  passwordHash      String
+  passwordChangedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("auth_credentials")
+}
+
+model AuthSession {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  deviceName String?
+  deviceId   String?
+  ipAddress  String?
+  userAgent  String?
+
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user          AuthUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+model RefreshToken {
+  id        String @id @default(uuid()) @db.Uuid
+  sessionId String @db.Uuid
+
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  replacedByTokenId String? @unique @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  session AuthSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  replacedBy RefreshToken? @relation("TokenRotation", fields: [replacedByTokenId], references: [id], onDelete: SetNull)
+  replaces   RefreshToken? @relation("TokenRotation")
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model Role {
+  id String @id @default(uuid()) @db.Uuid
+
+  name        String
+  code        String  @unique
+  description String?
+
+  isSystem Boolean @default(false)
+  isActive Boolean @default(true)
+
+  createdBy String? @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@index([isActive])
+  @@map("roles")
+}
+
+model Permission {
+  id String @id @default(uuid()) @db.Uuid
+
+  name String
+  code String @unique
+
+  resource    String
+  action      String
+  description String?
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  roles RolePermission[]
+  users UserPermission[]
+
+  @@index([resource, action])
+  @@index([isActive])
+  @@map("permissions")
+}
+
+model UserRole {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @db.Uuid
+  roleId String @db.Uuid
+
+  scopeType RoleScopeType @default(GLOBAL)
+  scopeId   String?       @db.Uuid
+
+  // GLOBAL, STORE:<uuid>, ORGANIZATION:<uuid>
+  // Always populate this field consistently.
+  scopeKey String @default("GLOBAL")
+
+  assignedBy String?  @db.Uuid
+  createdAt  DateTime @default(now())
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId, scopeKey])
+  @@index([userId])
+  @@index([roleId])
+  @@index([scopeType, scopeId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  id String @id @default(uuid()) @db.Uuid
+
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserPermission {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  effect PermissionEffect @default(ALLOW)
+
+  scopeType RoleScopeType @default(GLOBAL)
+  scopeId   String?       @db.Uuid
+
+  // GLOBAL, STORE:<uuid>, ORGANIZATION:<uuid>
+  scopeKey String @default("GLOBAL")
+
+  assignedBy String?   @db.Uuid
+  expiresAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, permissionId, scopeKey])
+  @@index([userId])
+  @@index([permissionId])
+  @@index([expiresAt])
+  @@index([scopeType, scopeId])
+  @@map("user_permissions")
+}
