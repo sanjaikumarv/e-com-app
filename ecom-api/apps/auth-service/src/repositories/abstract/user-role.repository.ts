@@ -1,5 +1,5 @@
-import type { Prisma, Role, UserRole } from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+import type { Prisma, Role, UserRole } from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export type UserRoleWithRole = UserRole & { role: Role };
 

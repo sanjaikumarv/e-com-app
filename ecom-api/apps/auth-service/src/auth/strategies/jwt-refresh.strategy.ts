@@ -3,11 +3,11 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import type { Request } from 'express';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import type { AuthEnv } from '../../config/env.schema.js';
+import type { AuthEnv } from '../../config/env.schema';
 import type {
   RefreshTokenPayload,
   RefreshTokenUser,
-} from '../../common/interfaces/jwt-payload.interface.js';
+} from '../../common/interfaces/jwt-payload.interface';
 
 function extractRefreshToken(req: Request): string | null {
   const body = req.body as { refreshToken?: unknown } | undefined;

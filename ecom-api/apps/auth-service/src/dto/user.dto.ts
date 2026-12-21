@@ -19,7 +19,7 @@ import {
   PermissionEffect,
   RoleScopeType,
   UserStatus,
-} from '../generated/prisma/client.js';
+} from '../generated/prisma/client';
 
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;

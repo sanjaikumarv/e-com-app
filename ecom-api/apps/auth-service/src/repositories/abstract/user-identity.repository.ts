@@ -2,8 +2,8 @@ import type {
   AuthProvider,
   Prisma,
   UserIdentity,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class UserIdentityRepository extends BaseRepository<
   UserIdentity,

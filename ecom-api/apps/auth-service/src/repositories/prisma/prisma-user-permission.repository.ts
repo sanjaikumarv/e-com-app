@@ -4,13 +4,13 @@ import type {
   Prisma,
   RoleScopeType,
   UserPermission,
-} from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+} from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
 import {
   UserPermissionRepository,
   type UserPermissionWithPermission,
-} from '../abstract/user-permission.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+} from '../abstract/user-permission.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaUserPermissionRepository extends UserPermissionRepository {

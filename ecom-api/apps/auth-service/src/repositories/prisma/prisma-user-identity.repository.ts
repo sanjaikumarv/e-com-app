@@ -3,10 +3,10 @@ import type {
   AuthProvider,
   Prisma,
   UserIdentity,
-} from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { UserIdentityRepository } from '../abstract/user-identity.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { UserIdentityRepository } from '../abstract/user-identity.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaUserIdentityRepository extends UserIdentityRepository {

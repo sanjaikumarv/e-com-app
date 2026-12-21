@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { AuthSession, Prisma } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { AuthSessionRepository } from '../abstract/auth-session.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+import type { AuthSession, Prisma } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AuthSessionRepository } from '../abstract/auth-session.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaAuthSessionRepository extends AuthSessionRepository {

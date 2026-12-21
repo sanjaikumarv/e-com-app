@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma, UserProfile } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { UserProfileRepository } from '../abstract/user-profile.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+import type { Prisma, UserProfile } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { UserProfileRepository } from '../abstract/user-profile.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaUserProfileRepository extends UserProfileRepository {

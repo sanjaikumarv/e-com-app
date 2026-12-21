@@ -3,10 +3,10 @@ import type {
   AuthToken,
   AuthTokenType,
   Prisma,
-} from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { AuthTokenRepository } from '../abstract/auth-token.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AuthTokenRepository } from '../abstract/auth-token.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaAuthTokenRepository extends AuthTokenRepository {

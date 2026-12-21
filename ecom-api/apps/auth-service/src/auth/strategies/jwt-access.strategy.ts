@@ -2,17 +2,17 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import type { AuthEnv } from '../../config/env.schema.js';
+import type { AuthEnv } from '../../config/env.schema';
 import type {
   AccessTokenPayload,
   AuthenticatedUser,
-} from '../../common/interfaces/jwt-payload.interface.js';
-import { UserStatus } from '../../generated/prisma/client.js';
-import { CacheKeys, RedisService } from '../../redis/index.js';
+} from '../../common/interfaces/jwt-payload.interface';
+import { UserStatus } from '../../generated/prisma/client';
+import { CacheKeys, RedisService } from '../../redis/index';
 import {
   AuthSessionRepository,
   AuthUserRepository,
-} from '../../repositories/abstract/index.js';
+} from '../../repositories/abstract/index';
 
 interface CachedSession {
   id: string;

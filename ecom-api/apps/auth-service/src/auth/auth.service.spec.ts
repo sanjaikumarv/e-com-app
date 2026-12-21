@@ -3,11 +3,11 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
 import { vi } from 'vitest';
-import { sha256 } from '../common/utils/hash.util.js';
-import type { AuthEnv } from '../config/env.schema.js';
-import { AuthTokenType, UserStatus } from '../generated/prisma/client.js';
-import type { PrismaService } from '../prisma/prisma.service.js';
-import type { RedisService } from '../redis/redis.service.js';
+import { sha256 } from '../common/utils/hash.util';
+import type { AuthEnv } from '../config/env.schema';
+import { AuthTokenType, UserStatus } from '../generated/prisma/client';
+import type { PrismaService } from '../prisma/prisma.service';
+import type { RedisService } from '../redis/redis.service';
 import type {
   AuthCredentialRepository,
   AuthSessionRepository,
@@ -18,12 +18,12 @@ import type {
   UserIdentityRepository,
   UserProfileRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index.js';
-import { AuthService } from './auth.service.js';
-import { AuthPasswordService } from './services/auth-password.service.js';
-import { AuthSessionService } from './services/auth-session.service.js';
-import { AuthTokenService } from './services/auth-token.service.js';
-import { JwtTokenService } from './services/jwt-token.service.js';
+} from '../repositories/abstract/index';
+import { AuthService } from './auth.service';
+import { AuthPasswordService } from './services/auth-password.service';
+import { AuthSessionService } from './services/auth-session.service';
+import { AuthTokenService } from './services/auth-token.service';
+import { JwtTokenService } from './services/jwt-token.service';
 
 function createConfigService(): ConfigService<AuthEnv, true> {
   const values: AuthEnv = {

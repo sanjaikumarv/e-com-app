@@ -2,8 +2,8 @@ import type {
   AuthSession,
   Prisma,
   RefreshToken,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export type RefreshTokenWithSession = RefreshToken & {
   session: AuthSession;

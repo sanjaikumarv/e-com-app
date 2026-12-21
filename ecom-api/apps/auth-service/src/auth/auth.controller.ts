@@ -17,7 +17,7 @@ import {
   ResponseMessage,
   type AuthenticatedUser,
   type RefreshTokenUser,
-} from '../common/index.js';
+} from '../common/index';
 import {
   ForgotPasswordDto,
   LoginDto,
@@ -31,11 +31,11 @@ import {
   type ForgotPasswordResponseDto,
   type MessageResponseDto,
   type RevokedSessionsResponseDto,
-} from '../dto/index.js';
-import { AuthService, type RequestMeta } from './auth.service.js';
-import { AuthPasswordService } from './services/auth-password.service.js';
-import { AuthSessionService } from './services/auth-session.service.js';
-import { AuthTokenService } from './services/auth-token.service.js';
+} from '../dto/index';
+import { AuthService, type RequestMeta } from './auth.service';
+import { AuthPasswordService } from './services/auth-password.service';
+import { AuthSessionService } from './services/auth-session.service';
+import { AuthTokenService } from './services/auth-token.service';
 
 function getRequestMeta(req: Request): RequestMeta {
   const userAgent = req.headers['user-agent'];

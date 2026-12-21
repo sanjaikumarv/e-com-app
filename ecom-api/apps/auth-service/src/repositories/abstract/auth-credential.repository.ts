@@ -1,8 +1,8 @@
 import type {
   AuthCredential,
   Prisma,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class AuthCredentialRepository extends BaseRepository<
   AuthCredential,

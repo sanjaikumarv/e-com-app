@@ -17,15 +17,15 @@ import {
   ResponseMessage,
   RolesGuard,
   type AuthenticatedUser,
-} from '../common/index.js';
+} from '../common';
 import {
   AssignUserPermissionDto,
   ScopeQueryDto,
   UpdateProfileDto,
   type UserPermissionsResponseDto,
   type UserProfileResponseDto,
-} from '../dto/index.js';
-import { UsersService } from './users.service.js';
+} from '../dto';
+import { UsersService } from './users.service';
 
 @Controller('users')
 export class UsersController {

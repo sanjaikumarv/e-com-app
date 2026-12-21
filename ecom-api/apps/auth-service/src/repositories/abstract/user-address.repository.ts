@@ -1,5 +1,5 @@
-import type { Prisma, UserAddress } from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+import type { Prisma, UserAddress } from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class UserAddressRepository extends BaseRepository<
   UserAddress,

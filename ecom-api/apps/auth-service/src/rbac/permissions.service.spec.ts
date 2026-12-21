@@ -1,15 +1,15 @@
 import type { ConfigService } from '@nestjs/config';
 import { vi } from 'vitest';
-import type { AuthEnv } from '../config/env.schema.js';
-import { PermissionEffect, RoleScopeType } from '../generated/prisma/client.js';
-import type { RedisService } from '../redis/redis.service.js';
+import type { AuthEnv } from '../config/env.schema';
+import { PermissionEffect, RoleScopeType } from '../generated/prisma/client';
+import type { RedisService } from '../redis/redis.service';
 import type {
   AuthUserRepository,
   RolePermissionRepository,
   UserPermissionRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index.js';
-import { UserPermissionsService } from './user-permissions.service.js';
+} from '../repositories/abstract/index';
+import { UserPermissionsService } from './user-permissions.service';
 
 describe('UserPermissionsService', () => {
   it('computes effective permissions with DENY overriding role ALLOW and scoped ALLOW overriding GLOBAL DENY', async () => {

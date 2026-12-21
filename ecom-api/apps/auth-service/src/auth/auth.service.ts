@@ -5,15 +5,15 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import argon2 from 'argon2';
-import { SYSTEM_ROLE_CODES } from '../common/index.js';
+import { SYSTEM_ROLE_CODES } from '../common/index';
 import type {
   AuthTokensResponseDto,
   LoginDto,
   RegisterCustomerDto,
   RegisterSellerDto,
-} from '../dto/index.js';
-import { AuthProvider, UserStatus } from '../generated/prisma/client.js';
-import { PrismaService } from '../prisma/prisma.service.js';
+} from '../dto/index';
+import { AuthProvider, UserStatus } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
 import {
   AuthCredentialRepository,
   AuthUserRepository,
@@ -21,13 +21,13 @@ import {
   UserIdentityRepository,
   UserProfileRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index.js';
+} from '../repositories/abstract/index';
 import {
   AuthTokenService,
   type RequestMeta,
-} from './services/auth-token.service.js';
+} from './services/auth-token.service';
 
-export type { RequestMeta } from './services/auth-token.service.js';
+export type { RequestMeta } from './services/auth-token.service';
 
 @Injectable()
 export class AuthService {

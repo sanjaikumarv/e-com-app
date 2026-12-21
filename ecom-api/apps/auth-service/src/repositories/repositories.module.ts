@@ -13,7 +13,7 @@ import {
   UserPermissionRepository,
   UserProfileRepository,
   UserRoleRepository,
-} from './abstract/index.js';
+} from './abstract/index';
 import {
   PrismaAuthCredentialRepository,
   PrismaAuthSessionRepository,
@@ -28,7 +28,7 @@ import {
   PrismaUserPermissionRepository,
   PrismaUserProfileRepository,
   PrismaUserRoleRepository,
-} from './prisma/index.js';
+} from './prisma/index';
 
 const repositoryProviders: Provider[] = [
   { provide: AuthUserRepository, useClass: PrismaAuthUserRepository },

@@ -8,7 +8,7 @@ import {
   Min,
   ValidateIf,
 } from 'class-validator';
-import { RoleScopeType } from '../generated/prisma/client.js';
+import { RoleScopeType } from '../generated/prisma/client';
 
 export class ScopeQueryDto {
   @IsOptional()

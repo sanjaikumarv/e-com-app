@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma, RefreshToken } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import type { Prisma, RefreshToken } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
 import {
   RefreshTokenRepository,
   type RefreshTokenWithSession,
-} from '../abstract/refresh-token.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+} from '../abstract/refresh-token.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaRefreshTokenRepository extends RefreshTokenRepository {

@@ -2,7 +2,7 @@ import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
 import type {
   AuthenticatedUser,
   RefreshTokenUser,
-} from '../interfaces/jwt-payload.interface.js';
+} from '../interfaces/jwt-payload.interface';
 
 export const CurrentUser = createParamDecorator(
   (

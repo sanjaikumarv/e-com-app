@@ -5,9 +5,9 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { PERMISSIONS_KEY } from '../constants/auth.constants.js';
-import type { AuthenticatedUser } from '../interfaces/jwt-payload.interface.js';
-import { PermissionsService } from '../../rbac/permissions.service.js';
+import { PERMISSIONS_KEY } from '../constants/auth.constants';
+import type { AuthenticatedUser } from '../interfaces/jwt-payload.interface';
+import { PermissionsService } from '../../rbac/permissions.service';
 
 @Injectable()
 export class PermissionsGuard implements CanActivate {

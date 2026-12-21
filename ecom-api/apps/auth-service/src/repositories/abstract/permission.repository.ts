@@ -1,5 +1,5 @@
-import type { Permission, Prisma } from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+import type { Permission, Prisma } from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class PermissionRepository extends BaseRepository<
   Permission,

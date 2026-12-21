@@ -5,18 +5,18 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AuthEnv } from '../config/env.schema.js';
+import type { AuthEnv } from '../config/env.schema';
 import type {
   CreatePermissionDto,
   PermissionResponseDto,
   ScopeQueryDto,
   UpdatePermissionDto,
   UserPermissionsResponseDto,
-} from '../dto/index.js';
-import { RoleScopeType, type Permission } from '../generated/prisma/client.js';
-import { CacheKeys, RedisService } from '../redis/index.js';
-import { PermissionRepository } from '../repositories/abstract/index.js';
-import { UserPermissionsService } from './user-permissions.service.js';
+} from '../dto/index';
+import { RoleScopeType, type Permission } from '../generated/prisma/client';
+import { CacheKeys, RedisService } from '../redis/index';
+import { PermissionRepository } from '../repositories/abstract/index';
+import { UserPermissionsService } from './user-permissions.service';
 
 @Injectable()
 export class PermissionsService {

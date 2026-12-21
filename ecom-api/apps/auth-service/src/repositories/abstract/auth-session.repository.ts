@@ -1,5 +1,5 @@
-import type { AuthSession, Prisma } from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+import type { AuthSession, Prisma } from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class AuthSessionRepository extends BaseRepository<
   AuthSession,

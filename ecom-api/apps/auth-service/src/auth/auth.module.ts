@@ -6,21 +6,21 @@ import { PassportModule } from '@nestjs/passport';
 import {
   JwtAuthGuard,
   ResponseTransformInterceptor,
-} from '../common/index.js';
-import { validateEnv } from '../config/env.schema.js';
-import { PrismaModule } from '../prisma/prisma.module.js';
-import { RbacModule } from '../rbac/rbac.module.js';
-import { RedisModule } from '../redis/redis.module.js';
-import { RepositoriesModule } from '../repositories/repositories.module.js';
-import { UsersModule } from '../users/users.module.js';
-import { AuthController } from './auth.controller.js';
-import { AuthService } from './auth.service.js';
-import { AuthPasswordService } from './services/auth-password.service.js';
-import { AuthSessionService } from './services/auth-session.service.js';
-import { AuthTokenService } from './services/auth-token.service.js';
-import { JwtTokenService } from './services/jwt-token.service.js';
-import { JwtAccessStrategy } from './strategies/jwt-access.strategy.js';
-import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy.js';
+} from '../common/index';
+import { validateEnv } from '../config/env.schema';
+import { PrismaModule } from '../prisma/prisma.module';
+import { RbacModule } from '../rbac/rbac.module';
+import { RedisModule } from '../redis/redis.module';
+import { RepositoriesModule } from '../repositories/repositories.module';
+import { UsersModule } from '../users/users.module';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+import { AuthPasswordService } from './services/auth-password.service';
+import { AuthSessionService } from './services/auth-session.service';
+import { AuthTokenService } from './services/auth-token.service';
+import { JwtTokenService } from './services/jwt-token.service';
+import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
+import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy';
 
 @Module({
   imports: [

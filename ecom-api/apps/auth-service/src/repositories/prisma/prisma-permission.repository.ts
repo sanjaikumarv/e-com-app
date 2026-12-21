@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { Permission, Prisma } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { PermissionRepository } from '../abstract/permission.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+import type { Permission, Prisma } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { PermissionRepository } from '../abstract/permission.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaPermissionRepository extends PermissionRepository {

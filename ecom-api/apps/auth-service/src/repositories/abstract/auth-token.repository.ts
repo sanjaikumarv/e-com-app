@@ -2,8 +2,8 @@ import type {
   AuthToken,
   AuthTokenType,
   Prisma,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export abstract class AuthTokenRepository extends BaseRepository<
   AuthToken,

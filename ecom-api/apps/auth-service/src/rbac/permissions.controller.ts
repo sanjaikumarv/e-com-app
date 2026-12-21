@@ -14,13 +14,13 @@ import {
   RequirePermissions,
   ResponseMessage,
   RolesGuard,
-} from '../common/index.js';
+} from '../common/index';
 import {
   CreatePermissionDto,
   UpdatePermissionDto,
   type PermissionResponseDto,
-} from '../dto/index.js';
-import { PermissionsService } from './permissions.service.js';
+} from '../dto/index';
+import { PermissionsService } from './permissions.service';
 
 @UseGuards(RolesGuard, PermissionsGuard)
 @Controller('permissions')

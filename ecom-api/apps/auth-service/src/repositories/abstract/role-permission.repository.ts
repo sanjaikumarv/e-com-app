@@ -2,8 +2,8 @@ import type {
   Permission,
   Prisma,
   RolePermission,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export type RolePermissionWithPermission = RolePermission & {
   permission: Permission;

@@ -5,8 +5,8 @@ import type {
   UserProfile,
   UserRole,
   Role,
-} from '../../generated/prisma/client.js';
-import { BaseRepository } from '../base.repository.js';
+} from '../../generated/prisma/client';
+import { BaseRepository } from '../base.repository';
 
 export type AuthUserWithProfileAndRoles = AuthUser & {
   profile: UserProfile | null;

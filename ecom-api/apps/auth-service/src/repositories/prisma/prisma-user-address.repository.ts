@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma, UserAddress } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { UserAddressRepository } from '../abstract/user-address.repository.js';
-import type { FindManyOptions, PrismaExecutor } from '../base.repository.js';
+import type { Prisma, UserAddress } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+import { UserAddressRepository } from '../abstract/user-address.repository';
+import type { FindManyOptions, PrismaExecutor } from '../base.repository';
 
 @Injectable()
 export class PrismaUserAddressRepository extends UserAddressRepository {

@@ -1,10 +1,10 @@
 import { Global, Module } from '@nestjs/common';
-import { PermissionsGuard, RolesGuard } from '../common/index.js';
-import { PermissionsController } from './permissions.controller.js';
-import { PermissionsService } from './permissions.service.js';
-import { RolesController } from './roles.controller.js';
-import { RolesService } from './roles.service.js';
-import { UserPermissionsService } from './user-permissions.service.js';
+import { PermissionsGuard, RolesGuard } from '../common/index';
+import { PermissionsController } from './permissions.controller';
+import { PermissionsService } from './permissions.service';
+import { RolesController } from './roles.controller';
+import { RolesService } from './roles.service';
+import { UserPermissionsService } from './user-permissions.service';
 
 @Global()
 @Module({

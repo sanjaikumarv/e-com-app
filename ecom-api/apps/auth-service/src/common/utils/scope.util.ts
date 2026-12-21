@@ -1,4 +1,4 @@
-import { RoleScopeType } from '../../generated/prisma/client.js';
+import { RoleScopeType } from '../../generated/prisma/client';
 
 export function buildScopeKey(
   scopeType: RoleScopeType = RoleScopeType.GLOBAL,

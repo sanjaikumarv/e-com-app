@@ -4,8 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AuthEnv } from '../config/env.schema.js';
-import { buildScopeKey } from '../common/utils/scope.util.js';
+import type { AuthEnv } from '../config/env.schema';
+import { buildScopeKey } from '../common/utils/scope.util';
 import type {
   AssignUserPermissionDto,
   ScopeQueryDto,
