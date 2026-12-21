@@ -1,0 +1,159 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { buildScopeKey } from '../common/utils/scope.util.js';
+import type {
+  AssignUserPermissionDto,
+  ScopeQueryDto,
+  UpdateProfileDto,
+  UserPermissionsResponseDto,
+  UserProfileResponseDto,
+} from '../dto/index.js';
+import {
+  AuthUserRepository,
+  PermissionRepository,
+  UserPermissionRepository,
+  UserProfileRepository,
+} from '../repositories/abstract/index.js';
+import { PermissionsService } from '../rbac/permissions.service.js';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    private readonly authUserRepo: AuthUserRepository,
+    private readonly userProfileRepo: UserProfileRepository,
+    private readonly permissionRepo: PermissionRepository,
+    private readonly userPermissionRepo: UserPermissionRepository,
+    private readonly permissionsService: PermissionsService,
+  ) {}
+
+  async getProfile(userId: string): Promise<UserProfileResponseDto> {
+    const user = await this.authUserRepo.findByIdWithProfileAndRoles(userId);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return {
+      id: user.id,
+      email: user.email,
+      phone: user.phone,
+      isEmailVerified: user.isEmailVerified,
+      isPhoneVerified: user.isPhoneVerified,
+      status: user.status,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
+      profile: user.profile
+        ? {
+            firstName: user.profile.firstName,
+            lastName: user.profile.lastName,
+            avatarUrl: user.profile.avatarUrl,
+            age: user.profile.age,
+            DOB: user.profile.DOB,
+            gender: user.profile.gender,
+          }
+        : null,
+      roles: user.userRoles
+        .filter((ur) => ur.role.isActive)
+        .map((ur) => ({
+          code: ur.role.code,
+          name: ur.role.name,
+          scopeType: ur.scopeType,
+          scopeId: ur.scopeId,
+          scopeKey: ur.scopeKey,
+        })),
+      addresses: user.addresses.map((address) => ({
+        id: address.id,
+        addressType: address.addressType,
+        fullName: address.fullName,
+        phone: address.phone,
+        addressLine1: address.addressLine1,
+        addressLine2: address.addressLine2,
+        landmark: address.landmark,
+        city: address.city,
+        state: address.state,
+        country: address.country,
+        postalCode: address.postalCode,
+        isDefault: address.isDefault,
+      })),
+    };
+  }
+
+  async updateProfile(
+    userId: string,
+    dto: UpdateProfileDto,
+  ): Promise<UserProfileResponseDto> {
+    if (
+      dto.firstName === undefined &&
+      dto.lastName === undefined &&
+      dto.avatarUrl === undefined &&
+      dto.age === undefined &&
+      dto.DOB === undefined &&
+      dto.gender === undefined
+    ) {
+      throw new BadRequestException('At least one profile field must be provided');
+    }
+
+    const user = await this.authUserRepo.findById(userId);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    await this.userProfileRepo.upsertByUserId(userId, {
+      ...(dto.firstName !== undefined ? { firstName: dto.firstName } : {}),
+      ...(dto.lastName !== undefined ? { lastName: dto.lastName } : {}),
+      ...(dto.avatarUrl !== undefined ? { avatarUrl: dto.avatarUrl } : {}),
+      ...(dto.age !== undefined ? { age: dto.age } : {}),
+      ...(dto.DOB !== undefined
+        ? { DOB: dto.DOB ? new Date(dto.DOB) : null }
+        : {}),
+      ...(dto.gender !== undefined ? { gender: dto.gender } : {}),
+    });
+
+    return this.getProfile(userId);
+  }
+
+  getUserPermissions(
+    userId: string,
+    scope: ScopeQueryDto,
+  ): Promise<UserPermissionsResponseDto> {
+    return this.permissionsService.getUserPermissions(userId, scope);
+  }
+
+  async assignUserPermission(
+    userId: string,
+    dto: AssignUserPermissionDto,
+    assignedBy: string,
+  ): Promise<UserPermissionsResponseDto> {
+    const [user, permission] = await Promise.all([
+      this.authUserRepo.findById(userId),
+      this.permissionRepo.findById(dto.permissionId),
+    ]);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    if (!permission) {
+      throw new NotFoundException('Permission not found');
+    }
+
+    const scopeKey = buildScopeKey(dto.scopeType, dto.scopeId);
+
+    await this.userPermissionRepo.upsertUserPermission({
+      userId,
+      permissionId: dto.permissionId,
+      effect: dto.effect,
+      scopeType: dto.scopeType,
+      scopeId: dto.scopeId ?? null,
+      scopeKey,
+      assignedBy,
+      expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : null,
+    });
+
+    return this.permissionsService.getUserPermissions(userId, {
+      scopeType: dto.scopeType,
+      scopeId: dto.scopeId,
+    });
+  }
+}
