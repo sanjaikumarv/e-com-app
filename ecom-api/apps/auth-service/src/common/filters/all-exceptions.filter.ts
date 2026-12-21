@@ -13,6 +13,7 @@ interface ErrorResponseBody {
   statusCode: number;
   error: string;
   message: string | string[];
+  data: null;
   path: string;
   method: string;
   timestamp: string;
@@ -77,6 +78,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       statusCode,
       error,
       message,
+      data: null,
       path: request.originalUrl ?? request.url,
       method: request.method,
       timestamp: new Date().toISOString(),

@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+const booleanFromEnv = z
+  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
+  .transform((value) => value === true || value === 'true' || value === '1')
+  .default(true);
+
 export const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
@@ -15,6 +20,15 @@ export const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   PASSWORD_RESET_EXPIRES_IN: z.string().default('30m'),
+
+  // Redis cache configuration
+  REDIS_ENABLED: booleanFromEnv,
+  REDIS_URL: z.string().default('redis://localhost:6379'),
+  REDIS_KEY_PREFIX: z.string().default('auth-service:'),
+  REDIS_DEFAULT_TTL_SECONDS: z.coerce.number().int().positive().default(300),
+  REDIS_SESSION_TTL_SECONDS: z.coerce.number().int().positive().default(60),
+  REDIS_PROFILE_TTL_SECONDS: z.coerce.number().int().positive().default(300),
+  REDIS_RBAC_TTL_SECONDS: z.coerce.number().int().positive().default(600),
 });
 
 export type AuthEnv = z.infer<typeof envSchema>;

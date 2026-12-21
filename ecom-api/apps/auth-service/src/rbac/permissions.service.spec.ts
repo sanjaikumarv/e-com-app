@@ -1,22 +1,34 @@
+import type { ConfigService } from '@nestjs/config';
 import { vi } from 'vitest';
+import type { AuthEnv } from '../config/env.schema.js';
 import { PermissionEffect, RoleScopeType } from '../generated/prisma/client.js';
+import type { RedisService } from '../redis/redis.service.js';
 import type {
   AuthUserRepository,
-  PermissionRepository,
   RolePermissionRepository,
-  RoleRepository,
   UserPermissionRepository,
   UserRoleRepository,
 } from '../repositories/abstract/index.js';
-import { PermissionsService } from './permissions.service.js';
+import { UserPermissionsService } from './user-permissions.service.js';
 
-describe('PermissionsService', () => {
+describe('UserPermissionsService', () => {
   it('computes effective permissions with DENY overriding role ALLOW and scoped ALLOW overriding GLOBAL DENY', async () => {
+    const configService = {
+      get: (key: keyof AuthEnv) =>
+        key === 'REDIS_RBAC_TTL_SECONDS' ? 600 : 300,
+    } as unknown as ConfigService<AuthEnv, true>;
+
+    const redisService = {
+      getOrSet: vi.fn(
+        async (_key: string, factory: () => Promise<unknown>) => factory(),
+      ),
+      del: vi.fn(),
+      delByPattern: vi.fn(),
+    } as unknown as RedisService;
+
     const authUserRepo = {
       findById: vi.fn().mockResolvedValue({ id: 'user-1' }),
     } as unknown as AuthUserRepository;
-    const roleRepo = {} as unknown as RoleRepository;
-    const permissionRepo = {} as unknown as PermissionRepository;
     const userRoleRepo = {
       findByUserIdWithRoles: vi.fn().mockResolvedValue([
         {
@@ -88,10 +100,10 @@ describe('PermissionsService', () => {
       ]),
     } as unknown as UserPermissionRepository;
 
-    const service = new PermissionsService(
+    const service = new UserPermissionsService(
+      configService,
+      redisService,
       authUserRepo,
-      roleRepo,
-      permissionRepo,
       userRoleRepo,
       rolePermissionRepo,
       userPermissionRepo,

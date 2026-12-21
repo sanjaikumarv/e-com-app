@@ -12,6 +12,7 @@ import {
   PERMISSION_CODES,
   PermissionsGuard,
   RequirePermissions,
+  ResponseMessage,
   RolesGuard,
 } from '../common/index.js';
 import {
@@ -28,6 +29,7 @@ export class PermissionsController {
 
   @RequirePermissions(PERMISSION_CODES.PERMISSIONS_CREATE)
   @Post()
+  @ResponseMessage('Permission created successfully')
   createPermission(
     @Body() dto: CreatePermissionDto,
   ): Promise<PermissionResponseDto> {
@@ -36,12 +38,14 @@ export class PermissionsController {
 
   @RequirePermissions(PERMISSION_CODES.PERMISSIONS_READ)
   @Get()
+  @ResponseMessage('Permissions retrieved successfully')
   listPermissions(): Promise<PermissionResponseDto[]> {
     return this.permissionsService.listPermissions();
   }
 
   @RequirePermissions(PERMISSION_CODES.PERMISSIONS_READ)
   @Get(':id')
+  @ResponseMessage('Permission retrieved successfully')
   getPermission(
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<PermissionResponseDto> {
@@ -50,6 +54,7 @@ export class PermissionsController {
 
   @RequirePermissions(PERMISSION_CODES.PERMISSIONS_UPDATE)
   @Patch(':id')
+  @ResponseMessage('Permission updated successfully')
   updatePermission(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdatePermissionDto,

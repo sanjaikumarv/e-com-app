@@ -3,6 +3,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { AuthEnv } from '../config/env.schema.js';
 import { buildScopeKey } from '../common/utils/scope.util.js';
 import type {
   AssignUserPermissionDto,
@@ -11,6 +13,7 @@ import type {
   UserPermissionsResponseDto,
   UserProfileResponseDto,
 } from '../dto/index.js';
+import { CacheKeys, RedisService } from '../redis/index.js';
 import {
   AuthUserRepository,
   PermissionRepository,
@@ -21,63 +24,78 @@ import { PermissionsService } from '../rbac/permissions.service.js';
 
 @Injectable()
 export class UsersService {
+  private readonly profileCacheTtlSec: number;
+
   constructor(
+    configService: ConfigService<AuthEnv, true>,
+    private readonly redisService: RedisService,
     private readonly authUserRepo: AuthUserRepository,
     private readonly userProfileRepo: UserProfileRepository,
     private readonly permissionRepo: PermissionRepository,
     private readonly userPermissionRepo: UserPermissionRepository,
     private readonly permissionsService: PermissionsService,
-  ) {}
+  ) {
+    this.profileCacheTtlSec = configService.get('REDIS_PROFILE_TTL_SECONDS', {
+      infer: true,
+    });
+  }
 
-  async getProfile(userId: string): Promise<UserProfileResponseDto> {
-    const user = await this.authUserRepo.findByIdWithProfileAndRoles(userId);
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+  getProfile(userId: string): Promise<UserProfileResponseDto> {
+    return this.redisService.getOrSet(
+      CacheKeys.userProfile(userId),
+      async () => {
+        const user =
+          await this.authUserRepo.findByIdWithProfileAndRoles(userId);
+        if (!user) {
+          throw new NotFoundException('User not found');
+        }
 
-    return {
-      id: user.id,
-      email: user.email,
-      phone: user.phone,
-      isEmailVerified: user.isEmailVerified,
-      isPhoneVerified: user.isPhoneVerified,
-      status: user.status,
-      createdAt: user.createdAt,
-      updatedAt: user.updatedAt,
-      profile: user.profile
-        ? {
-            firstName: user.profile.firstName,
-            lastName: user.profile.lastName,
-            avatarUrl: user.profile.avatarUrl,
-            age: user.profile.age,
-            DOB: user.profile.DOB,
-            gender: user.profile.gender,
-          }
-        : null,
-      roles: user.userRoles
-        .filter((ur) => ur.role.isActive)
-        .map((ur) => ({
-          code: ur.role.code,
-          name: ur.role.name,
-          scopeType: ur.scopeType,
-          scopeId: ur.scopeId,
-          scopeKey: ur.scopeKey,
-        })),
-      addresses: user.addresses.map((address) => ({
-        id: address.id,
-        addressType: address.addressType,
-        fullName: address.fullName,
-        phone: address.phone,
-        addressLine1: address.addressLine1,
-        addressLine2: address.addressLine2,
-        landmark: address.landmark,
-        city: address.city,
-        state: address.state,
-        country: address.country,
-        postalCode: address.postalCode,
-        isDefault: address.isDefault,
-      })),
-    };
+        return {
+          id: user.id,
+          email: user.email,
+          phone: user.phone,
+          isEmailVerified: user.isEmailVerified,
+          isPhoneVerified: user.isPhoneVerified,
+          status: user.status,
+          createdAt: user.createdAt,
+          updatedAt: user.updatedAt,
+          profile: user.profile
+            ? {
+                firstName: user.profile.firstName,
+                lastName: user.profile.lastName,
+                avatarUrl: user.profile.avatarUrl,
+                age: user.profile.age,
+                DOB: user.profile.DOB,
+                gender: user.profile.gender,
+              }
+            : null,
+          roles: user.userRoles
+            .filter((ur) => ur.role.isActive)
+            .map((ur) => ({
+              code: ur.role.code,
+              name: ur.role.name,
+              scopeType: ur.scopeType,
+              scopeId: ur.scopeId,
+              scopeKey: ur.scopeKey,
+            })),
+          addresses: user.addresses.map((address) => ({
+            id: address.id,
+            addressType: address.addressType,
+            fullName: address.fullName,
+            phone: address.phone,
+            addressLine1: address.addressLine1,
+            addressLine2: address.addressLine2,
+            landmark: address.landmark,
+            city: address.city,
+            state: address.state,
+            country: address.country,
+            postalCode: address.postalCode,
+            isDefault: address.isDefault,
+          })),
+        };
+      },
+      this.profileCacheTtlSec,
+    );
   }
 
   async updateProfile(
@@ -92,7 +110,9 @@ export class UsersService {
       dto.DOB === undefined &&
       dto.gender === undefined
     ) {
-      throw new BadRequestException('At least one profile field must be provided');
+      throw new BadRequestException(
+        'At least one profile field must be provided',
+      );
     }
 
     const user = await this.authUserRepo.findById(userId);
@@ -110,6 +130,8 @@ export class UsersService {
         : {}),
       ...(dto.gender !== undefined ? { gender: dto.gender } : {}),
     });
+
+    await this.redisService.del(CacheKeys.userProfile(userId));
 
     return this.getProfile(userId);
   }
@@ -150,6 +172,10 @@ export class UsersService {
       assignedBy,
       expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : null,
     });
+
+    await this.redisService.delByPattern(
+      CacheKeys.userPermissionsPattern(userId),
+    );
 
     return this.permissionsService.getUserPermissions(userId, {
       scopeType: dto.scopeType,
