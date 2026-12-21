@@ -302,14 +302,9 @@ export type AuthCredentialUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AuthCredentialListRelationFilter = {
-  every?: Prisma.AuthCredentialWhereInput
-  some?: Prisma.AuthCredentialWhereInput
-  none?: Prisma.AuthCredentialWhereInput
-}
-
-export type AuthCredentialOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type AuthCredentialNullableScalarRelationFilter = {
+  is?: Prisma.AuthCredentialWhereInput | null
+  isNot?: Prisma.AuthCredentialWhereInput | null
 }
 
 export type AuthCredentialCountOrderByAggregateInput = {
@@ -339,50 +334,36 @@ export type AuthCredentialMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type AuthCredentialCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput> | Prisma.AuthCredentialCreateWithoutUserInput[] | Prisma.AuthCredentialUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput | Prisma.AuthCredentialCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.AuthCredentialCreateManyUserInputEnvelope
-  connect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
+export type AuthCredentialCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput
+  connect?: Prisma.AuthCredentialWhereUniqueInput
 }
 
-export type AuthCredentialUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput> | Prisma.AuthCredentialCreateWithoutUserInput[] | Prisma.AuthCredentialUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput | Prisma.AuthCredentialCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.AuthCredentialCreateManyUserInputEnvelope
-  connect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
+export type AuthCredentialUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput
+  connect?: Prisma.AuthCredentialWhereUniqueInput
 }
 
-export type AuthCredentialUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput> | Prisma.AuthCredentialCreateWithoutUserInput[] | Prisma.AuthCredentialUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput | Prisma.AuthCredentialCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.AuthCredentialUpsertWithWhereUniqueWithoutUserInput | Prisma.AuthCredentialUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.AuthCredentialCreateManyUserInputEnvelope
-  set?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  disconnect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  delete?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  connect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  update?: Prisma.AuthCredentialUpdateWithWhereUniqueWithoutUserInput | Prisma.AuthCredentialUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.AuthCredentialUpdateManyWithWhereWithoutUserInput | Prisma.AuthCredentialUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.AuthCredentialScalarWhereInput | Prisma.AuthCredentialScalarWhereInput[]
+export type AuthCredentialUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput
+  upsert?: Prisma.AuthCredentialUpsertWithoutUserInput
+  disconnect?: Prisma.AuthCredentialWhereInput | boolean
+  delete?: Prisma.AuthCredentialWhereInput | boolean
+  connect?: Prisma.AuthCredentialWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthCredentialUpdateToOneWithWhereWithoutUserInput, Prisma.AuthCredentialUpdateWithoutUserInput>, Prisma.AuthCredentialUncheckedUpdateWithoutUserInput>
 }
 
-export type AuthCredentialUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput> | Prisma.AuthCredentialCreateWithoutUserInput[] | Prisma.AuthCredentialUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput | Prisma.AuthCredentialCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.AuthCredentialUpsertWithWhereUniqueWithoutUserInput | Prisma.AuthCredentialUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.AuthCredentialCreateManyUserInputEnvelope
-  set?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  disconnect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  delete?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  connect?: Prisma.AuthCredentialWhereUniqueInput | Prisma.AuthCredentialWhereUniqueInput[]
-  update?: Prisma.AuthCredentialUpdateWithWhereUniqueWithoutUserInput | Prisma.AuthCredentialUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.AuthCredentialUpdateManyWithWhereWithoutUserInput | Prisma.AuthCredentialUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.AuthCredentialScalarWhereInput | Prisma.AuthCredentialScalarWhereInput[]
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type AuthCredentialUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.AuthCredentialCreateOrConnectWithoutUserInput
+  upsert?: Prisma.AuthCredentialUpsertWithoutUserInput
+  disconnect?: Prisma.AuthCredentialWhereInput | boolean
+  delete?: Prisma.AuthCredentialWhereInput | boolean
+  connect?: Prisma.AuthCredentialWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthCredentialUpdateToOneWithWhereWithoutUserInput, Prisma.AuthCredentialUpdateWithoutUserInput>, Prisma.AuthCredentialUncheckedUpdateWithoutUserInput>
 }
 
 export type AuthCredentialCreateWithoutUserInput = {
@@ -406,45 +387,15 @@ export type AuthCredentialCreateOrConnectWithoutUserInput = {
   create: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
 }
 
-export type AuthCredentialCreateManyUserInputEnvelope = {
-  data: Prisma.AuthCredentialCreateManyUserInput | Prisma.AuthCredentialCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type AuthCredentialUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.AuthCredentialWhereUniqueInput
+export type AuthCredentialUpsertWithoutUserInput = {
   update: Prisma.XOR<Prisma.AuthCredentialUpdateWithoutUserInput, Prisma.AuthCredentialUncheckedUpdateWithoutUserInput>
   create: Prisma.XOR<Prisma.AuthCredentialCreateWithoutUserInput, Prisma.AuthCredentialUncheckedCreateWithoutUserInput>
+  where?: Prisma.AuthCredentialWhereInput
 }
 
-export type AuthCredentialUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.AuthCredentialWhereUniqueInput
+export type AuthCredentialUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.AuthCredentialWhereInput
   data: Prisma.XOR<Prisma.AuthCredentialUpdateWithoutUserInput, Prisma.AuthCredentialUncheckedUpdateWithoutUserInput>
-}
-
-export type AuthCredentialUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.AuthCredentialScalarWhereInput
-  data: Prisma.XOR<Prisma.AuthCredentialUpdateManyMutationInput, Prisma.AuthCredentialUncheckedUpdateManyWithoutUserInput>
-}
-
-export type AuthCredentialScalarWhereInput = {
-  AND?: Prisma.AuthCredentialScalarWhereInput | Prisma.AuthCredentialScalarWhereInput[]
-  OR?: Prisma.AuthCredentialScalarWhereInput[]
-  NOT?: Prisma.AuthCredentialScalarWhereInput | Prisma.AuthCredentialScalarWhereInput[]
-  id?: Prisma.UuidFilter<"AuthCredential"> | string
-  userId?: Prisma.UuidFilter<"AuthCredential"> | string
-  passwordHash?: Prisma.StringFilter<"AuthCredential"> | string
-  passwordChangedAt?: Prisma.DateTimeNullableFilter<"AuthCredential"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"AuthCredential"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"AuthCredential"> | Date | string
-}
-
-export type AuthCredentialCreateManyUserInput = {
-  id?: string
-  passwordHash: string
-  passwordChangedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AuthCredentialUpdateWithoutUserInput = {
@@ -456,14 +407,6 @@ export type AuthCredentialUpdateWithoutUserInput = {
 }
 
 export type AuthCredentialUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AuthCredentialUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null

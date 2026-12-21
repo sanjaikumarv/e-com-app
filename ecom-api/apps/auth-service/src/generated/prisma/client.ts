@@ -47,6 +47,16 @@ export { Prisma }
  */
 export type AuthUser = Prisma.AuthUserModel
 /**
+ * Model UserProfile
+ * 
+ */
+export type UserProfile = Prisma.UserProfileModel
+/**
+ * Model UserAddress
+ * 
+ */
+export type UserAddress = Prisma.UserAddressModel
+/**
  * Model UserIdentity
  * 
  */
@@ -66,6 +76,11 @@ export type AuthSession = Prisma.AuthSessionModel
  * 
  */
 export type RefreshToken = Prisma.RefreshTokenModel
+/**
+ * Model AuthToken
+ * 
+ */
+export type AuthToken = Prisma.AuthTokenModel
 /**
  * Model Role
  * 

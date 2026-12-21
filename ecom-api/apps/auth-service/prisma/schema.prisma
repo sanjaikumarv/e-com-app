@@ -14,11 +14,21 @@ enum UserStatus {
   DELETED
 }
 
+enum AuthTokenType {
+  PASSWORD_RESET
+}
+
 enum AuthProvider {
   LOCAL
   GOOGLE
   GITHUB
   APPLE
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
 }
 
 enum RoleScopeType {
@@ -32,21 +42,84 @@ enum PermissionEffect {
   DENY
 }
 
-model AuthUser {
-  id        String     @id @default(uuid()) @db.Uuid
-  email     String?    @unique
-  phone     String?    @unique
-  status    UserStatus @default(ACTIVE)
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+enum AddressType {
+  HOME
+  WORK
+  OTHER
+}
 
+model AuthUser {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String?    @unique
+  phone           String?    @unique
+  isEmailVerified Boolean    @default(false)
+  emailVerifiedAt DateTime?
+  isPhoneVerified Boolean    @default(false)
+  phoneVerifiedAt DateTime?
+  status          UserStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // One-to-one
+  profile UserProfile?
+
+  // One-to-many
+  addresses   UserAddress[]
   identities  UserIdentity[]
-  credentials AuthCredential[]
+  credentials AuthCredential?
   sessions    AuthSession[]
   userRoles   UserRole[]
   permissions UserPermission[]
+  authTokens  AuthToken[]
 
   @@map("auth_users")
+}
+
+model UserProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  firstName String?
+  lastName  String?
+  avatarUrl String?
+  age       Int?
+  DOB       DateTime?
+  gender    Gender?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model UserAddress {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  addressType  AddressType @default(HOME)
+  fullName     String?
+  phone        String?
+  addressLine1 String
+  addressLine2 String?
+  landmark     String?
+  city         String
+  state        String
+  country      String
+  postalCode   String
+
+  isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, isDefault])
+  @@map("user_addresses")
 }
 
 model UserIdentity {
@@ -123,6 +196,23 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
+model AuthToken {
+  id        String        @id @default(uuid()) @db.Uuid
+  tokenHash String        @unique
+  userId    String        @db.Uuid
+  type      AuthTokenType
+  expiresAt DateTime?
+  usedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("auth_tokens")
+}
+
 model Role {
   id String @id @default(uuid()) @db.Uuid
 
@@ -176,10 +266,7 @@ model UserRole {
 
   scopeType RoleScopeType @default(GLOBAL)
   scopeId   String?       @db.Uuid
-
-  // GLOBAL, STORE:<uuid>, ORGANIZATION:<uuid>
-  // Always populate this field consistently.
-  scopeKey String @default("GLOBAL")
+  scopeKey  String        @default("GLOBAL")
 
   assignedBy String?  @db.Uuid
   createdAt  DateTime @default(now())
@@ -202,8 +289,7 @@ model RolePermission {
 
   createdAt DateTime @default(now())
 
-  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
-
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   @@unique([roleId, permissionId])
@@ -221,9 +307,7 @@ model UserPermission {
 
   scopeType RoleScopeType @default(GLOBAL)
   scopeId   String?       @db.Uuid
-
-  // GLOBAL, STORE:<uuid>, ORGANIZATION:<uuid>
-  scopeKey String @default("GLOBAL")
+  scopeKey  String        @default("GLOBAL")
 
   assignedBy String?   @db.Uuid
   expiresAt  DateTime?
@@ -231,8 +315,7 @@ model UserPermission {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  user       AuthUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
   permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   @@unique([userId, permissionId, scopeKey])

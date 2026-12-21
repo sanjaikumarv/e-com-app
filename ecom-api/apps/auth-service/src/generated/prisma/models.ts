@@ -9,10 +9,13 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/AuthUser.js'
+export type * from './models/UserProfile.js'
+export type * from './models/UserAddress.js'
 export type * from './models/UserIdentity.js'
 export type * from './models/AuthCredential.js'
 export type * from './models/AuthSession.js'
 export type * from './models/RefreshToken.js'
+export type * from './models/AuthToken.js'
 export type * from './models/Role.js'
 export type * from './models/Permission.js'
 export type * from './models/UserRole.js'

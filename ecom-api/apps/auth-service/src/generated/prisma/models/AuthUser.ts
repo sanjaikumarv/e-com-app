@@ -28,6 +28,10 @@ export type AuthUserMinAggregateOutputType = {
   id: string | null
   email: string | null
   phone: string | null
+  isEmailVerified: boolean | null
+  emailVerifiedAt: Date | null
+  isPhoneVerified: boolean | null
+  phoneVerifiedAt: Date | null
   status: $Enums.UserStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -37,6 +41,10 @@ export type AuthUserMaxAggregateOutputType = {
   id: string | null
   email: string | null
   phone: string | null
+  isEmailVerified: boolean | null
+  emailVerifiedAt: Date | null
+  isPhoneVerified: boolean | null
+  phoneVerifiedAt: Date | null
   status: $Enums.UserStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +54,10 @@ export type AuthUserCountAggregateOutputType = {
   id: number
   email: number
   phone: number
+  isEmailVerified: number
+  emailVerifiedAt: number
+  isPhoneVerified: number
+  phoneVerifiedAt: number
   status: number
   createdAt: number
   updatedAt: number
@@ -57,6 +69,10 @@ export type AuthUserMinAggregateInputType = {
   id?: true
   email?: true
   phone?: true
+  isEmailVerified?: true
+  emailVerifiedAt?: true
+  isPhoneVerified?: true
+  phoneVerifiedAt?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -66,6 +82,10 @@ export type AuthUserMaxAggregateInputType = {
   id?: true
   email?: true
   phone?: true
+  isEmailVerified?: true
+  emailVerifiedAt?: true
+  isPhoneVerified?: true
+  phoneVerifiedAt?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -75,6 +95,10 @@ export type AuthUserCountAggregateInputType = {
   id?: true
   email?: true
   phone?: true
+  isEmailVerified?: true
+  emailVerifiedAt?: true
+  isPhoneVerified?: true
+  phoneVerifiedAt?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +181,10 @@ export type AuthUserGroupByOutputType = {
   id: string
   email: string | null
   phone: string | null
+  isEmailVerified: boolean
+  emailVerifiedAt: Date | null
+  isPhoneVerified: boolean
+  phoneVerifiedAt: Date | null
   status: $Enums.UserStatus
   createdAt: Date
   updatedAt: Date
@@ -187,28 +215,42 @@ export type AuthUserWhereInput = {
   id?: Prisma.UuidFilter<"AuthUser"> | string
   email?: Prisma.StringNullableFilter<"AuthUser"> | string | null
   phone?: Prisma.StringNullableFilter<"AuthUser"> | string | null
+  isEmailVerified?: Prisma.BoolFilter<"AuthUser"> | boolean
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"AuthUser"> | Date | string | null
+  isPhoneVerified?: Prisma.BoolFilter<"AuthUser"> | boolean
+  phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"AuthUser"> | Date | string | null
   status?: Prisma.EnumUserStatusFilter<"AuthUser"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
+  profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
+  addresses?: Prisma.UserAddressListRelationFilter
   identities?: Prisma.UserIdentityListRelationFilter
-  credentials?: Prisma.AuthCredentialListRelationFilter
+  credentials?: Prisma.XOR<Prisma.AuthCredentialNullableScalarRelationFilter, Prisma.AuthCredentialWhereInput> | null
   sessions?: Prisma.AuthSessionListRelationFilter
   userRoles?: Prisma.UserRoleListRelationFilter
   permissions?: Prisma.UserPermissionListRelationFilter
+  authTokens?: Prisma.AuthTokenListRelationFilter
 }
 
 export type AuthUserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  isEmailVerified?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPhoneVerified?: Prisma.SortOrder
+  phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  profile?: Prisma.UserProfileOrderByWithRelationInput
+  addresses?: Prisma.UserAddressOrderByRelationAggregateInput
   identities?: Prisma.UserIdentityOrderByRelationAggregateInput
-  credentials?: Prisma.AuthCredentialOrderByRelationAggregateInput
+  credentials?: Prisma.AuthCredentialOrderByWithRelationInput
   sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
   userRoles?: Prisma.UserRoleOrderByRelationAggregateInput
   permissions?: Prisma.UserPermissionOrderByRelationAggregateInput
+  authTokens?: Prisma.AuthTokenOrderByRelationAggregateInput
 }
 
 export type AuthUserWhereUniqueInput = Prisma.AtLeast<{
@@ -218,20 +260,31 @@ export type AuthUserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuthUserWhereInput | Prisma.AuthUserWhereInput[]
   OR?: Prisma.AuthUserWhereInput[]
   NOT?: Prisma.AuthUserWhereInput | Prisma.AuthUserWhereInput[]
+  isEmailVerified?: Prisma.BoolFilter<"AuthUser"> | boolean
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"AuthUser"> | Date | string | null
+  isPhoneVerified?: Prisma.BoolFilter<"AuthUser"> | boolean
+  phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"AuthUser"> | Date | string | null
   status?: Prisma.EnumUserStatusFilter<"AuthUser"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AuthUser"> | Date | string
+  profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
+  addresses?: Prisma.UserAddressListRelationFilter
   identities?: Prisma.UserIdentityListRelationFilter
-  credentials?: Prisma.AuthCredentialListRelationFilter
+  credentials?: Prisma.XOR<Prisma.AuthCredentialNullableScalarRelationFilter, Prisma.AuthCredentialWhereInput> | null
   sessions?: Prisma.AuthSessionListRelationFilter
   userRoles?: Prisma.UserRoleListRelationFilter
   permissions?: Prisma.UserPermissionListRelationFilter
+  authTokens?: Prisma.AuthTokenListRelationFilter
 }, "id" | "email" | "phone">
 
 export type AuthUserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  isEmailVerified?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPhoneVerified?: Prisma.SortOrder
+  phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -247,6 +300,10 @@ export type AuthUserScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"AuthUser"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"AuthUser"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"AuthUser"> | string | null
+  isEmailVerified?: Prisma.BoolWithAggregatesFilter<"AuthUser"> | boolean
+  emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AuthUser"> | Date | string | null
+  isPhoneVerified?: Prisma.BoolWithAggregatesFilter<"AuthUser"> | boolean
+  phoneVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AuthUser"> | Date | string | null
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"AuthUser"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AuthUser"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AuthUser"> | Date | string
@@ -256,62 +313,94 @@ export type AuthUserCreateInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserCreateManyInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -321,6 +410,10 @@ export type AuthUserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -330,6 +423,10 @@ export type AuthUserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -339,6 +436,10 @@ export type AuthUserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  isEmailVerified?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  isPhoneVerified?: Prisma.SortOrder
+  phoneVerifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -348,6 +449,10 @@ export type AuthUserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  isEmailVerified?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  isPhoneVerified?: Prisma.SortOrder
+  phoneVerifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -357,6 +462,10 @@ export type AuthUserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  isEmailVerified?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  isPhoneVerified?: Prisma.SortOrder
+  phoneVerifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -375,12 +484,48 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type EnumUserStatusFieldUpdateOperationsInput = {
   set?: $Enums.UserStatus
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type AuthUserCreateNestedOneWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutProfileInput, Prisma.AuthUserUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutProfileInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+}
+
+export type AuthUserUpdateOneRequiredWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutProfileInput, Prisma.AuthUserUncheckedCreateWithoutProfileInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutProfileInput
+  upsert?: Prisma.AuthUserUpsertWithoutProfileInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutProfileInput, Prisma.AuthUserUpdateWithoutProfileInput>, Prisma.AuthUserUncheckedUpdateWithoutProfileInput>
+}
+
+export type AuthUserCreateNestedOneWithoutAddressesInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutAddressesInput, Prisma.AuthUserUncheckedCreateWithoutAddressesInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutAddressesInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+}
+
+export type AuthUserUpdateOneRequiredWithoutAddressesNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutAddressesInput, Prisma.AuthUserUncheckedCreateWithoutAddressesInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutAddressesInput
+  upsert?: Prisma.AuthUserUpsertWithoutAddressesInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutAddressesInput, Prisma.AuthUserUpdateWithoutAddressesInput>, Prisma.AuthUserUncheckedUpdateWithoutAddressesInput>
 }
 
 export type AuthUserCreateNestedOneWithoutIdentitiesInput = {
@@ -425,6 +570,20 @@ export type AuthUserUpdateOneRequiredWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutSessionsInput, Prisma.AuthUserUpdateWithoutSessionsInput>, Prisma.AuthUserUncheckedUpdateWithoutSessionsInput>
 }
 
+export type AuthUserCreateNestedOneWithoutAuthTokensInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutAuthTokensInput, Prisma.AuthUserUncheckedCreateWithoutAuthTokensInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutAuthTokensInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+}
+
+export type AuthUserUpdateOneRequiredWithoutAuthTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthUserCreateWithoutAuthTokensInput, Prisma.AuthUserUncheckedCreateWithoutAuthTokensInput>
+  connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutAuthTokensInput
+  upsert?: Prisma.AuthUserUpsertWithoutAuthTokensInput
+  connect?: Prisma.AuthUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutAuthTokensInput, Prisma.AuthUserUpdateWithoutAuthTokensInput>, Prisma.AuthUserUncheckedUpdateWithoutAuthTokensInput>
+}
+
 export type AuthUserCreateNestedOneWithoutUserRolesInput = {
   create?: Prisma.XOR<Prisma.AuthUserCreateWithoutUserRolesInput, Prisma.AuthUserUncheckedCreateWithoutUserRolesInput>
   connectOrCreate?: Prisma.AuthUserCreateOrConnectWithoutUserRolesInput
@@ -453,30 +612,236 @@ export type AuthUserUpdateOneRequiredWithoutPermissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AuthUserUpdateToOneWithWhereWithoutPermissionsInput, Prisma.AuthUserUpdateWithoutPermissionsInput>, Prisma.AuthUserUncheckedUpdateWithoutPermissionsInput>
 }
 
+export type AuthUserCreateWithoutProfileInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserUncheckedCreateWithoutProfileInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserCreateOrConnectWithoutProfileInput = {
+  where: Prisma.AuthUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutProfileInput, Prisma.AuthUserUncheckedCreateWithoutProfileInput>
+}
+
+export type AuthUserUpsertWithoutProfileInput = {
+  update: Prisma.XOR<Prisma.AuthUserUpdateWithoutProfileInput, Prisma.AuthUserUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutProfileInput, Prisma.AuthUserUncheckedCreateWithoutProfileInput>
+  where?: Prisma.AuthUserWhereInput
+}
+
+export type AuthUserUpdateToOneWithWhereWithoutProfileInput = {
+  where?: Prisma.AuthUserWhereInput
+  data: Prisma.XOR<Prisma.AuthUserUpdateWithoutProfileInput, Prisma.AuthUserUncheckedUpdateWithoutProfileInput>
+}
+
+export type AuthUserUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserUncheckedUpdateWithoutProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserCreateWithoutAddressesInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserUncheckedCreateWithoutAddressesInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserCreateOrConnectWithoutAddressesInput = {
+  where: Prisma.AuthUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutAddressesInput, Prisma.AuthUserUncheckedCreateWithoutAddressesInput>
+}
+
+export type AuthUserUpsertWithoutAddressesInput = {
+  update: Prisma.XOR<Prisma.AuthUserUpdateWithoutAddressesInput, Prisma.AuthUserUncheckedUpdateWithoutAddressesInput>
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutAddressesInput, Prisma.AuthUserUncheckedCreateWithoutAddressesInput>
+  where?: Prisma.AuthUserWhereInput
+}
+
+export type AuthUserUpdateToOneWithWhereWithoutAddressesInput = {
+  where?: Prisma.AuthUserWhereInput
+  data: Prisma.XOR<Prisma.AuthUserUpdateWithoutAddressesInput, Prisma.AuthUserUncheckedUpdateWithoutAddressesInput>
+}
+
+export type AuthUserUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserUncheckedUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type AuthUserCreateWithoutIdentitiesInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  credentials?: Prisma.AuthCredentialCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutIdentitiesInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  credentials?: Prisma.AuthCredentialUncheckedCreateNestedManyWithoutUserInput
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutIdentitiesInput = {
@@ -499,52 +864,80 @@ export type AuthUserUpdateWithoutIdentitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  credentials?: Prisma.AuthCredentialUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutIdentitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  credentials?: Prisma.AuthCredentialUncheckedUpdateManyWithoutUserNestedInput
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserCreateWithoutCredentialsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutCredentialsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutCredentialsInput = {
@@ -567,52 +960,80 @@ export type AuthUserUpdateWithoutCredentialsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutCredentialsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserCreateWithoutSessionsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutSessionsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutSessionsInput = {
@@ -635,24 +1056,134 @@ export type AuthUserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserCreateWithoutAuthTokensInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserUncheckedCreateWithoutAuthTokensInput = {
+  id?: string
+  email?: string | null
+  phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type AuthUserCreateOrConnectWithoutAuthTokensInput = {
+  where: Prisma.AuthUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutAuthTokensInput, Prisma.AuthUserUncheckedCreateWithoutAuthTokensInput>
+}
+
+export type AuthUserUpsertWithoutAuthTokensInput = {
+  update: Prisma.XOR<Prisma.AuthUserUpdateWithoutAuthTokensInput, Prisma.AuthUserUncheckedUpdateWithoutAuthTokensInput>
+  create: Prisma.XOR<Prisma.AuthUserCreateWithoutAuthTokensInput, Prisma.AuthUserUncheckedCreateWithoutAuthTokensInput>
+  where?: Prisma.AuthUserWhereInput
+}
+
+export type AuthUserUpdateToOneWithWhereWithoutAuthTokensInput = {
+  where?: Prisma.AuthUserWhereInput
+  data: Prisma.XOR<Prisma.AuthUserUpdateWithoutAuthTokensInput, Prisma.AuthUserUncheckedUpdateWithoutAuthTokensInput>
+}
+
+export type AuthUserUpdateWithoutAuthTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+}
+
+export type AuthUserUncheckedUpdateWithoutAuthTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -661,26 +1192,40 @@ export type AuthUserCreateWithoutUserRolesInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutUserRolesInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutUserRolesInput = {
@@ -703,52 +1248,80 @@ export type AuthUserUpdateWithoutUserRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutUserRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserCreateWithoutPermissionsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserUncheckedCreateWithoutPermissionsInput = {
   id?: string
   email?: string | null
   phone?: string | null
+  isEmailVerified?: boolean
+  emailVerifiedAt?: Date | string | null
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: Date | string | null
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credentials?: Prisma.AuthCredentialUncheckedCreateNestedManyWithoutUserInput
+  credentials?: Prisma.AuthCredentialUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  authTokens?: Prisma.AuthTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type AuthUserCreateOrConnectWithoutPermissionsInput = {
@@ -771,26 +1344,40 @@ export type AuthUserUpdateWithoutPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUpdateManyWithoutUserNestedInput
 }
 
 export type AuthUserUncheckedUpdateWithoutPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPhoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credentials?: Prisma.AuthCredentialUncheckedUpdateManyWithoutUserNestedInput
+  credentials?: Prisma.AuthCredentialUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  authTokens?: Prisma.AuthTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -799,19 +1386,21 @@ export type AuthUserUncheckedUpdateWithoutPermissionsInput = {
  */
 
 export type AuthUserCountOutputType = {
+  addresses: number
   identities: number
-  credentials: number
   sessions: number
   userRoles: number
   permissions: number
+  authTokens: number
 }
 
 export type AuthUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  addresses?: boolean | AuthUserCountOutputTypeCountAddressesArgs
   identities?: boolean | AuthUserCountOutputTypeCountIdentitiesArgs
-  credentials?: boolean | AuthUserCountOutputTypeCountCredentialsArgs
   sessions?: boolean | AuthUserCountOutputTypeCountSessionsArgs
   userRoles?: boolean | AuthUserCountOutputTypeCountUserRolesArgs
   permissions?: boolean | AuthUserCountOutputTypeCountPermissionsArgs
+  authTokens?: boolean | AuthUserCountOutputTypeCountAuthTokensArgs
 }
 
 /**
@@ -827,15 +1416,15 @@ export type AuthUserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * AuthUserCountOutputType without action
  */
-export type AuthUserCountOutputTypeCountIdentitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserIdentityWhereInput
+export type AuthUserCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserAddressWhereInput
 }
 
 /**
  * AuthUserCountOutputType without action
  */
-export type AuthUserCountOutputTypeCountCredentialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AuthCredentialWhereInput
+export type AuthUserCountOutputTypeCountIdentitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserIdentityWhereInput
 }
 
 /**
@@ -859,19 +1448,33 @@ export type AuthUserCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.
   where?: Prisma.UserPermissionWhereInput
 }
 
+/**
+ * AuthUserCountOutputType without action
+ */
+export type AuthUserCountOutputTypeCountAuthTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthTokenWhereInput
+}
+
 
 export type AuthUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
   phone?: boolean
+  isEmailVerified?: boolean
+  emailVerifiedAt?: boolean
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  profile?: boolean | Prisma.AuthUser$profileArgs<ExtArgs>
+  addresses?: boolean | Prisma.AuthUser$addressesArgs<ExtArgs>
   identities?: boolean | Prisma.AuthUser$identitiesArgs<ExtArgs>
   credentials?: boolean | Prisma.AuthUser$credentialsArgs<ExtArgs>
   sessions?: boolean | Prisma.AuthUser$sessionsArgs<ExtArgs>
   userRoles?: boolean | Prisma.AuthUser$userRolesArgs<ExtArgs>
   permissions?: boolean | Prisma.AuthUser$permissionsArgs<ExtArgs>
+  authTokens?: boolean | Prisma.AuthUser$authTokensArgs<ExtArgs>
   _count?: boolean | Prisma.AuthUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["authUser"]>
 
@@ -879,6 +1482,10 @@ export type AuthUserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   email?: boolean
   phone?: boolean
+  isEmailVerified?: boolean
+  emailVerifiedAt?: boolean
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -888,6 +1495,10 @@ export type AuthUserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   email?: boolean
   phone?: boolean
+  isEmailVerified?: boolean
+  emailVerifiedAt?: boolean
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -897,18 +1508,25 @@ export type AuthUserSelectScalar = {
   id?: boolean
   email?: boolean
   phone?: boolean
+  isEmailVerified?: boolean
+  emailVerifiedAt?: boolean
+  isPhoneVerified?: boolean
+  phoneVerifiedAt?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AuthUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["authUser"]>
+export type AuthUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "isEmailVerified" | "emailVerifiedAt" | "isPhoneVerified" | "phoneVerifiedAt" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["authUser"]>
 export type AuthUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  profile?: boolean | Prisma.AuthUser$profileArgs<ExtArgs>
+  addresses?: boolean | Prisma.AuthUser$addressesArgs<ExtArgs>
   identities?: boolean | Prisma.AuthUser$identitiesArgs<ExtArgs>
   credentials?: boolean | Prisma.AuthUser$credentialsArgs<ExtArgs>
   sessions?: boolean | Prisma.AuthUser$sessionsArgs<ExtArgs>
   userRoles?: boolean | Prisma.AuthUser$userRolesArgs<ExtArgs>
   permissions?: boolean | Prisma.AuthUser$permissionsArgs<ExtArgs>
+  authTokens?: boolean | Prisma.AuthUser$authTokensArgs<ExtArgs>
   _count?: boolean | Prisma.AuthUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AuthUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -917,16 +1535,23 @@ export type AuthUserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $AuthUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AuthUser"
   objects: {
+    profile: Prisma.$UserProfilePayload<ExtArgs> | null
+    addresses: Prisma.$UserAddressPayload<ExtArgs>[]
     identities: Prisma.$UserIdentityPayload<ExtArgs>[]
-    credentials: Prisma.$AuthCredentialPayload<ExtArgs>[]
+    credentials: Prisma.$AuthCredentialPayload<ExtArgs> | null
     sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
     userRoles: Prisma.$UserRolePayload<ExtArgs>[]
     permissions: Prisma.$UserPermissionPayload<ExtArgs>[]
+    authTokens: Prisma.$AuthTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string | null
     phone: string | null
+    isEmailVerified: boolean
+    emailVerifiedAt: Date | null
+    isPhoneVerified: boolean
+    phoneVerifiedAt: Date | null
     status: $Enums.UserStatus
     createdAt: Date
     updatedAt: Date
@@ -1324,11 +1949,14 @@ readonly fields: AuthUserFieldRefs;
  */
 export interface Prisma__AuthUserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  profile<T extends Prisma.AuthUser$profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$profileArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  addresses<T extends Prisma.AuthUser$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   identities<T extends Prisma.AuthUser$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  credentials<T extends Prisma.AuthUser$credentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$credentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  credentials<T extends Prisma.AuthUser$credentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$credentialsArgs<ExtArgs>>): Prisma.Prisma__AuthCredentialClient<runtime.Types.Result.GetResult<Prisma.$AuthCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sessions<T extends Prisma.AuthUser$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userRoles<T extends Prisma.AuthUser$userRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   permissions<T extends Prisma.AuthUser$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  authTokens<T extends Prisma.AuthUser$authTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AuthUser$authTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1361,6 +1989,10 @@ export interface AuthUserFieldRefs {
   readonly id: Prisma.FieldRef<"AuthUser", 'String'>
   readonly email: Prisma.FieldRef<"AuthUser", 'String'>
   readonly phone: Prisma.FieldRef<"AuthUser", 'String'>
+  readonly isEmailVerified: Prisma.FieldRef<"AuthUser", 'Boolean'>
+  readonly emailVerifiedAt: Prisma.FieldRef<"AuthUser", 'DateTime'>
+  readonly isPhoneVerified: Prisma.FieldRef<"AuthUser", 'Boolean'>
+  readonly phoneVerifiedAt: Prisma.FieldRef<"AuthUser", 'DateTime'>
   readonly status: Prisma.FieldRef<"AuthUser", 'UserStatus'>
   readonly createdAt: Prisma.FieldRef<"AuthUser", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AuthUser", 'DateTime'>
@@ -1757,6 +2389,49 @@ export type AuthUserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * AuthUser.profile
+ */
+export type AuthUser$profileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserProfile
+   */
+  select?: Prisma.UserProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserProfile
+   */
+  omit?: Prisma.UserProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserProfileInclude<ExtArgs> | null
+  where?: Prisma.UserProfileWhereInput
+}
+
+/**
+ * AuthUser.addresses
+ */
+export type AuthUser$addressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserAddress
+   */
+  select?: Prisma.UserAddressSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserAddress
+   */
+  omit?: Prisma.UserAddressOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserAddressInclude<ExtArgs> | null
+  where?: Prisma.UserAddressWhereInput
+  orderBy?: Prisma.UserAddressOrderByWithRelationInput | Prisma.UserAddressOrderByWithRelationInput[]
+  cursor?: Prisma.UserAddressWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserAddressScalarFieldEnum | Prisma.UserAddressScalarFieldEnum[]
+}
+
+/**
  * AuthUser.identities
  */
 export type AuthUser$identitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1797,11 +2472,6 @@ export type AuthUser$credentialsArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.AuthCredentialInclude<ExtArgs> | null
   where?: Prisma.AuthCredentialWhereInput
-  orderBy?: Prisma.AuthCredentialOrderByWithRelationInput | Prisma.AuthCredentialOrderByWithRelationInput[]
-  cursor?: Prisma.AuthCredentialWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AuthCredentialScalarFieldEnum | Prisma.AuthCredentialScalarFieldEnum[]
 }
 
 /**
@@ -1874,6 +2544,30 @@ export type AuthUser$permissionsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.UserPermissionScalarFieldEnum | Prisma.UserPermissionScalarFieldEnum[]
+}
+
+/**
+ * AuthUser.authTokens
+ */
+export type AuthUser$authTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthToken
+   */
+  select?: Prisma.AuthTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthToken
+   */
+  omit?: Prisma.AuthTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthTokenInclude<ExtArgs> | null
+  where?: Prisma.AuthTokenWhereInput
+  orderBy?: Prisma.AuthTokenOrderByWithRelationInput | Prisma.AuthTokenOrderByWithRelationInput[]
+  cursor?: Prisma.AuthTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthTokenScalarFieldEnum | Prisma.AuthTokenScalarFieldEnum[]
 }
 
 /**
