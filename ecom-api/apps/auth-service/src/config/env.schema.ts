@@ -1,9 +1,15 @@
 import { z } from 'zod';
+import { REFRESH_TOKEN_COOKIE_NAME } from '../common/constants/auth.constants';
 
 const booleanFromEnv = z
   .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
   .transform((value) => value === true || value === 'true' || value === '1')
   .default(true);
+
+const optionalBooleanFromEnv = z
+  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
+  .transform((value) => value === true || value === 'true' || value === '1')
+  .optional();
 
 export const envSchema = z.object({
   NODE_ENV: z
@@ -20,6 +26,13 @@ export const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   PASSWORD_RESET_EXPIRES_IN: z.string().default('30m'),
+
+  // Refresh token cookie configuration
+  REFRESH_TOKEN_COOKIE_NAME: z.string().min(1).default(REFRESH_TOKEN_COOKIE_NAME),
+  COOKIE_SECURE: optionalBooleanFromEnv,
+  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+  COOKIE_DOMAIN: z.string().min(1).optional(),
+  COOKIE_PATH: z.string().min(1).default('/api/auth'),
 
   // Redis cache configuration
   REDIS_ENABLED: booleanFromEnv,

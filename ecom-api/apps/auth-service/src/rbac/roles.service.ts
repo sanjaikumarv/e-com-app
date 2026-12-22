@@ -19,7 +19,7 @@ import {
   PermissionRepository,
   RolePermissionRepository,
   RoleRepository,
-} from '../repositories/abstract/index';
+} from '../repositories/index';
 
 @Injectable()
 export class RolesService {

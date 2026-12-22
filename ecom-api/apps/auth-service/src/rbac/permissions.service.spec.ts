@@ -8,7 +8,7 @@ import type {
   RolePermissionRepository,
   UserPermissionRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index';
+} from '../repositories/index';
 import { UserPermissionsService } from './user-permissions.service';
 
 describe('UserPermissionsService', () => {

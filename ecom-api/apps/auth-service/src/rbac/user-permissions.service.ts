@@ -17,7 +17,7 @@ import {
   RolePermissionRepository,
   UserPermissionRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index';
+} from '../repositories/index';
 
 @Injectable()
 export class UserPermissionsService {

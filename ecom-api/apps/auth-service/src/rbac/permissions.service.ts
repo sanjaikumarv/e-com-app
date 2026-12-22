@@ -15,7 +15,7 @@ import type {
 } from '../dto/index';
 import { RoleScopeType, type Permission } from '../generated/prisma/client';
 import { CacheKeys, RedisService } from '../redis/index';
-import { PermissionRepository } from '../repositories/abstract/index';
+import { PermissionRepository } from '../repositories/index';
 import { UserPermissionsService } from './user-permissions.service';
 
 @Injectable()

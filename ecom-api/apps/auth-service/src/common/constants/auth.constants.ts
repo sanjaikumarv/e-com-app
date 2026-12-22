@@ -3,6 +3,8 @@ export const ROLES_KEY = 'roles';
 export const PERMISSIONS_KEY = 'permissions';
 export const RESPONSE_MESSAGE_KEY = 'responseMessage';
 
+export const REFRESH_TOKEN_COOKIE_NAME = 'refreshToken';
+
 export const SYSTEM_ROLE_CODES = {
   CUSTOMER: 'CUSTOMER',
   SELLER: 'SELLER',

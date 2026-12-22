@@ -22,7 +22,7 @@ import {
   AuthTokenRepository,
   AuthUserRepository,
   RefreshTokenRepository,
-} from '../../repositories/abstract/index';
+} from '../../repositories/index';
 
 @Injectable()
 export class AuthPasswordService {

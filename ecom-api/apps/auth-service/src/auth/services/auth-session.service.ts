@@ -13,7 +13,7 @@ import { CacheKeys, RedisService } from '../../redis/index';
 import {
   AuthSessionRepository,
   RefreshTokenRepository,
-} from '../../repositories/abstract/index';
+} from '../../repositories/index';
 
 @Injectable()
 export class AuthSessionService {
@@ -51,6 +51,37 @@ export class AuthSessionService {
     return { message: 'Logged out successfully' };
   }
 
+  async revokeSessionById(
+    user: AuthenticatedUser,
+    sessionId: string,
+  ): Promise<RevokedSessionsResponseDto> {
+    const now = new Date();
+    const target = await this.authSessionRepo.findById(sessionId);
+    if (!target || target.userId !== user.sub) {
+      throw new NotFoundException('Session not found');
+    }
+
+    const revokedSessions = await this.prisma.runInTransaction(async (tx) => {
+      await this.refreshTokenRepo.revokeAllBySessionId(target.id, now, tx);
+      return this.authSessionRepo.revokeByIdAndUserId(
+        target.id,
+        user.sub,
+        now,
+        tx,
+      );
+    });
+
+    await this.redisService.del(
+      CacheKeys.session(target.id),
+      CacheKeys.userActiveSessions(user.sub),
+    );
+
+    return {
+      message: 'Logged out from the specified device session',
+      revokedSessions,
+    };
+  }
+
   async logoutCurrentDevice(
     user: AuthenticatedUser,
     dto: LogoutCurrentDeviceDto,
@@ -58,30 +89,7 @@ export class AuthSessionService {
     const now = new Date();
 
     if (dto.sessionId) {
-      const target = await this.authSessionRepo.findById(dto.sessionId);
-      if (!target || target.userId !== user.sub) {
-        throw new NotFoundException('Session not found');
-      }
-
-      const revokedSessions = await this.prisma.runInTransaction(async (tx) => {
-        await this.refreshTokenRepo.revokeAllBySessionId(target.id, now, tx);
-        return this.authSessionRepo.revokeByIdAndUserId(
-          target.id,
-          user.sub,
-          now,
-          tx,
-        );
-      });
-
-      await this.redisService.del(
-        CacheKeys.session(target.id),
-        CacheKeys.userActiveSessions(user.sub),
-      );
-
-      return {
-        message: 'Logged out from the specified device session',
-        revokedSessions,
-      };
+      return this.revokeSessionById(user, dto.sessionId);
     }
 
     if (dto.deviceId) {
@@ -140,6 +148,42 @@ export class AuthSessionService {
 
     return {
       message: 'Logged out from the current device',
+      revokedSessions,
+    };
+  }
+
+  async logoutOtherDevices(
+    user: AuthenticatedUser,
+  ): Promise<RevokedSessionsResponseDto> {
+    const now = new Date();
+    const activeSessions = await this.authSessionRepo.findActiveByUserId(
+      user.sub,
+      now,
+    );
+    const otherSessions = activeSessions.filter((s) => s.id !== user.sid);
+
+    const revokedSessions = await this.prisma.runInTransaction(async (tx) => {
+      await this.refreshTokenRepo.revokeAllByUserIdExceptSessionId(
+        user.sub,
+        user.sid,
+        now,
+        tx,
+      );
+      return this.authSessionRepo.revokeAllByUserIdExceptSessionId(
+        user.sub,
+        user.sid,
+        now,
+        tx,
+      );
+    });
+
+    await this.redisService.del(
+      ...otherSessions.map((s) => CacheKeys.session(s.id)),
+      CacheKeys.userActiveSessions(user.sub),
+    );
+
+    return {
+      message: 'Logged out from all other devices',
       revokedSessions,
     };
   }

@@ -1,23 +1,32 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
+  Param,
+  ParseUUIDPipe,
   Post,
   Req,
+  Res,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
-import type { Request } from 'express';
+import { ConfigService } from '@nestjs/config';
+import type { Request, Response } from 'express';
 import {
+  clearRefreshTokenCookie,
   CurrentRefreshUser,
   CurrentUser,
   JwtRefreshGuard,
   Public,
   ResponseMessage,
+  setRefreshTokenCookie,
   type AuthenticatedUser,
   type RefreshTokenUser,
 } from '../common/index';
+import type { AuthEnv } from '../config/env.schema';
 import {
   ForgotPasswordDto,
   LoginDto,
@@ -48,6 +57,7 @@ function getRequestMeta(req: Request): RequestMeta {
 @Controller('auth')
 export class AuthController {
   constructor(
+    private readonly configService: ConfigService<AuthEnv, true>,
     private readonly authService: AuthService,
     private readonly authTokenService: AuthTokenService,
     private readonly authSessionService: AuthSessionService,
@@ -57,32 +67,62 @@ export class AuthController {
   @Public()
   @Post('register/customer')
   @ResponseMessage('Customer registered successfully')
-  registerCustomer(
+  async registerCustomer(
     @Body() dto: RegisterCustomerDto,
     @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerCustomer(dto, getRequestMeta(req));
+    const result = await this.authService.registerCustomer(
+      dto,
+      getRequestMeta(req),
+    );
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
   @Public()
   @Post('register/seller')
   @ResponseMessage('Seller registered successfully')
-  registerSeller(
+  async registerSeller(
     @Body() dto: RegisterSellerDto,
     @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerSeller(dto, getRequestMeta(req));
+    const result = await this.authService.registerSeller(
+      dto,
+      getRequestMeta(req),
+    );
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Login successful')
-  login(
+  async login(
     @Body() dto: LoginDto,
     @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.login(dto, getRequestMeta(req));
+    const result = await this.authService.login(dto, getRequestMeta(req));
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
   @Public()
@@ -90,11 +130,26 @@ export class AuthController {
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Tokens refreshed successfully')
-  refresh(
+  async refresh(
     @Body() _dto: RefreshTokenDto,
     @CurrentRefreshUser() refreshUser: RefreshTokenUser,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authTokenService.refresh(refreshUser);
+    try {
+      const result = await this.authTokenService.refresh(refreshUser);
+      setRefreshTokenCookie(
+        res,
+        result.refreshToken,
+        result.refreshTokenExpiresIn,
+        this.configService,
+      );
+      return result;
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        clearRefreshTokenCookie(res, this.configService);
+      }
+      throw error;
+    }
   }
 
   @Public()
@@ -118,27 +173,53 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Logged out successfully')
-  logout(@CurrentUser() user: AuthenticatedUser): Promise<MessageResponseDto> {
-    return this.authSessionService.logout(user);
+  async logout(
+    @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<MessageResponseDto> {
+    const result = await this.authSessionService.logout(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
   }
 
   @Post('logout/current-device')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Logged out from the current device')
-  logoutCurrentDevice(
+  async logoutCurrentDevice(
     @CurrentUser() user: AuthenticatedUser,
     @Body() dto: LogoutCurrentDeviceDto = {},
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutCurrentDevice(user, dto);
+    const result = await this.authSessionService.logoutCurrentDevice(user, dto);
+    const logsOutCurrentSession =
+      (!dto.sessionId && !dto.deviceId) ||
+      dto.sessionId === user.sid ||
+      (Boolean(dto.deviceId) && dto.deviceId === user.deviceId);
+    if (logsOutCurrentSession) {
+      clearRefreshTokenCookie(res, this.configService);
+    }
+    return result;
+  }
+
+  @Post('logout/other-devices')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from all other devices')
+  logoutOtherDevices(
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<RevokedSessionsResponseDto> {
+    return this.authSessionService.logoutOtherDevices(user);
   }
 
   @Post('logout/all-devices')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Logged out from all devices')
-  logoutAllDevices(
+  async logoutAllDevices(
     @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutAllDevices(user);
+    const result = await this.authSessionService.logoutAllDevices(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
   }
 
   @Get('sessions')
@@ -147,5 +228,23 @@ export class AuthController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<ActiveSessionResponseDto[]> {
     return this.authSessionService.listActiveSessions(user);
+  }
+
+  @Delete('sessions/:sessionId')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from the specified device session')
+  async revokeSession(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('sessionId', new ParseUUIDPipe()) sessionId: string,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<RevokedSessionsResponseDto> {
+    const result = await this.authSessionService.revokeSessionById(
+      user,
+      sessionId,
+    );
+    if (sessionId === user.sid) {
+      clearRefreshTokenCookie(res, this.configService);
+    }
+    return result;
   }
 }

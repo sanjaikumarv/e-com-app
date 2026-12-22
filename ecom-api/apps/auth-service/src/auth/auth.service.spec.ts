@@ -1,8 +1,18 @@
-import { BadRequestException, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  InternalServerErrorException,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import argon2 from 'argon2';
+import type { Request, Response } from 'express';
 import { vi } from 'vitest';
+import {
+  clearRefreshTokenCookie,
+  setRefreshTokenCookie,
+} from '../common/utils/cookie.util';
 import { sha256 } from '../common/utils/hash.util';
 import type { AuthEnv } from '../config/env.schema';
 import { AuthTokenType, UserStatus } from '../generated/prisma/client';
@@ -18,14 +28,17 @@ import type {
   UserIdentityRepository,
   UserProfileRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index';
+} from '../repositories/index';
 import { AuthService } from './auth.service';
 import { AuthPasswordService } from './services/auth-password.service';
 import { AuthSessionService } from './services/auth-session.service';
 import { AuthTokenService } from './services/auth-token.service';
 import { JwtTokenService } from './services/jwt-token.service';
+import { extractRefreshToken } from './strategies/jwt-refresh.strategy';
 
-function createConfigService(): ConfigService<AuthEnv, true> {
+function createConfigService(
+  overrides: Partial<AuthEnv> = {},
+): ConfigService<AuthEnv, true> {
   const values: AuthEnv = {
     NODE_ENV: 'test',
     PORT: 3000,
@@ -35,6 +48,11 @@ function createConfigService(): ConfigService<AuthEnv, true> {
     JWT_ACCESS_EXPIRES_IN: '15m',
     JWT_REFRESH_EXPIRES_IN: '7d',
     PASSWORD_RESET_EXPIRES_IN: '30m',
+    REFRESH_TOKEN_COOKIE_NAME: 'refreshToken',
+    COOKIE_SECURE: undefined,
+    COOKIE_SAME_SITE: 'lax',
+    COOKIE_DOMAIN: undefined,
+    COOKIE_PATH: '/api/auth',
     REDIS_ENABLED: false,
     REDIS_URL: 'redis://localhost:6379',
     REDIS_KEY_PREFIX: 'auth-service:',
@@ -42,6 +60,7 @@ function createConfigService(): ConfigService<AuthEnv, true> {
     REDIS_SESSION_TTL_SECONDS: 60,
     REDIS_PROFILE_TTL_SECONDS: 300,
     REDIS_RBAC_TTL_SECONDS: 600,
+    ...overrides,
   };
   return {
     get: (key: keyof AuthEnv) => values[key],
@@ -64,13 +83,16 @@ describe('Auth services', () => {
       findByEmailWithCredentialsAndRoles: vi.fn(),
       createSession: vi.fn(),
       findActiveSessionsByUserId: vi.fn().mockResolvedValue([]),
+      findSessionById: vi.fn(),
       revokeSessionById: vi.fn().mockResolvedValue(1),
       revokeSessionByIdAndUserId: vi.fn().mockResolvedValue(1),
       revokeAllSessionsByUserId: vi.fn().mockResolvedValue(2),
+      revokeAllSessionsByUserIdExceptSessionId: vi.fn().mockResolvedValue(2),
       createRefreshToken: vi.fn(),
       findRefreshByTokenHashWithSession: vi.fn(),
       revokeAllRefreshBySessionId: vi.fn().mockResolvedValue(1),
       revokeAllRefreshByUserId: vi.fn().mockResolvedValue(2),
+      revokeAllRefreshByUserIdExceptSessionId: vi.fn().mockResolvedValue(2),
       upsertPassword: vi.fn(),
       findValidAuthToken: vi.fn(),
       markAuthTokenUsed: vi.fn(),
@@ -78,6 +100,9 @@ describe('Auth services', () => {
       redisGetOrSet: vi.fn(
         async (_key: string, factory: () => Promise<unknown>) => factory(),
       ),
+      findRoleByCode: vi.fn(),
+      assignRole: vi.fn().mockResolvedValue({}),
+      createUser: vi.fn(),
     };
 
     const redisService = {
@@ -92,17 +117,19 @@ describe('Auth services', () => {
         mocks.findByEmailWithCredentialsAndRoles,
       findByPhoneWithCredentialsAndRoles: vi.fn(),
       findByIdWithProfileAndRoles: vi.fn(),
-      create: vi.fn(),
+      create: mocks.createUser,
     } as unknown as AuthUserRepository;
 
     const authSessionRepo = {
       create: mocks.createSession,
       update: vi.fn(),
-      findById: vi.fn(),
+      findById: mocks.findSessionById,
       findActiveByUserId: mocks.findActiveSessionsByUserId,
       revokeById: mocks.revokeSessionById,
       revokeByIdAndUserId: mocks.revokeSessionByIdAndUserId,
       revokeAllByUserId: mocks.revokeAllSessionsByUserId,
+      revokeAllByUserIdExceptSessionId:
+        mocks.revokeAllSessionsByUserIdExceptSessionId,
     } as unknown as AuthSessionRepository;
 
     const refreshTokenRepo = {
@@ -111,6 +138,8 @@ describe('Auth services', () => {
       markReplaced: vi.fn(),
       revokeAllBySessionId: mocks.revokeAllRefreshBySessionId,
       revokeAllByUserId: mocks.revokeAllRefreshByUserId,
+      revokeAllByUserIdExceptSessionId:
+        mocks.revokeAllRefreshByUserIdExceptSessionId,
     } as unknown as RefreshTokenRepository;
 
     const authTokenRepo = {
@@ -161,8 +190,8 @@ describe('Auth services', () => {
       { create: vi.fn() } as unknown as UserProfileRepository,
       { create: vi.fn() } as unknown as UserIdentityRepository,
       authCredentialRepo,
-      { upsertByCode: vi.fn() } as unknown as RoleRepository,
-      { assignRole: vi.fn() } as unknown as UserRoleRepository,
+      { findByCode: mocks.findRoleByCode } as unknown as RoleRepository,
+      { assignRole: mocks.assignRole } as unknown as UserRoleRepository,
     );
 
     return {
@@ -388,6 +417,195 @@ describe('Auth services', () => {
       'session:session-2',
       'session:session-1',
       'sessions:user:user-1',
+    );
+  });
+
+  it('logs out all other devices while keeping the current session active', async () => {
+    const { sessionService, mocks } = buildServices();
+    mocks.findActiveSessionsByUserId.mockResolvedValueOnce([
+      { id: 'session-phone' },
+      { id: 'session-mac' },
+      { id: 'session-windows' },
+    ]);
+
+    const res = await sessionService.logoutOtherDevices({
+      sub: 'user-1',
+      email: 'alice@example.com',
+      sid: 'session-phone',
+      deviceId: 'dev-phone',
+      roles: ['CUSTOMER'],
+    });
+
+    expect(res).toEqual({
+      message: 'Logged out from all other devices',
+      revokedSessions: 2,
+    });
+    expect(mocks.revokeAllRefreshByUserIdExceptSessionId).toHaveBeenCalledWith(
+      'user-1',
+      'session-phone',
+      expect.any(Date),
+      expect.anything(),
+    );
+    expect(mocks.revokeAllSessionsByUserIdExceptSessionId).toHaveBeenCalledWith(
+      'user-1',
+      'session-phone',
+      expect.any(Date),
+      expect.anything(),
+    );
+    expect(mocks.redisDel).toHaveBeenCalledWith(
+      'session:session-mac',
+      'session:session-windows',
+      'sessions:user:user-1',
+    );
+  });
+
+  it('revokes only the specified owned session and rejects foreign/missing sessions', async () => {
+    const { sessionService, mocks } = buildServices();
+    const caller = {
+      sub: 'user-1',
+      email: 'alice@example.com',
+      sid: 'session-phone',
+      deviceId: 'dev-phone',
+      roles: ['CUSTOMER'],
+    };
+
+    mocks.findSessionById.mockResolvedValueOnce({
+      id: 'session-mac',
+      userId: 'user-1',
+    });
+
+    const res = await sessionService.revokeSessionById(caller, 'session-mac');
+    expect(res).toEqual({
+      message: 'Logged out from the specified device session',
+      revokedSessions: 1,
+    });
+    expect(mocks.revokeAllRefreshBySessionId).toHaveBeenCalledWith(
+      'session-mac',
+      expect.any(Date),
+      expect.anything(),
+    );
+    expect(mocks.revokeSessionByIdAndUserId).toHaveBeenCalledWith(
+      'session-mac',
+      'user-1',
+      expect.any(Date),
+      expect.anything(),
+    );
+    expect(mocks.redisDel).toHaveBeenCalledWith(
+      'session:session-mac',
+      'sessions:user:user-1',
+    );
+
+    mocks.findSessionById.mockResolvedValueOnce({
+      id: 'session-other-user',
+      userId: 'user-2',
+    });
+    await expect(
+      sessionService.revokeSessionById(caller, 'session-other-user'),
+    ).rejects.toThrow(NotFoundException);
+  });
+
+  it('sets and clears httpOnly refresh token cookies with configured options', () => {
+    const cookie = vi.fn();
+    const clearCookie = vi.fn();
+    const res = { cookie, clearCookie } as unknown as Response;
+    const prodConfig = createConfigService({
+      NODE_ENV: 'production',
+      COOKIE_SAME_SITE: 'none',
+      COOKIE_DOMAIN: '.example.com',
+    });
+
+    setRefreshTokenCookie(res, 'rt-value', 3600, prodConfig);
+    expect(cookie).toHaveBeenCalledWith('refreshToken', 'rt-value', {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'none',
+      path: '/api/auth',
+      domain: '.example.com',
+      maxAge: 3_600_000,
+    });
+
+    clearRefreshTokenCookie(res, prodConfig);
+    expect(clearCookie).toHaveBeenCalledWith('refreshToken', {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'none',
+      path: '/api/auth',
+      domain: '.example.com',
+    });
+  });
+
+  it('extracts refresh token from cookie first, then body, then bearer header', () => {
+    const reqFromCookie = {
+      cookies: { refreshToken: 'cookie-rt' },
+      body: { refreshToken: 'body-rt' },
+      headers: { authorization: 'Bearer header-rt' },
+    } as unknown as Request;
+    expect(extractRefreshToken(reqFromCookie, 'refreshToken')).toBe(
+      'cookie-rt',
+    );
+
+    const reqFromBody = {
+      cookies: {},
+      body: { refreshToken: 'body-rt' },
+      headers: { authorization: 'Bearer header-rt' },
+    } as unknown as Request;
+    expect(extractRefreshToken(reqFromBody, 'refreshToken')).toBe('body-rt');
+
+    const reqFromHeader = {
+      cookies: {},
+      body: {},
+      headers: { authorization: 'Bearer header-rt' },
+    } as unknown as Request;
+    expect(extractRefreshToken(reqFromHeader, 'refreshToken')).toBe(
+      'header-rt',
+    );
+
+    const reqMissing = {
+      cookies: {},
+      body: {},
+      headers: {},
+    } as unknown as Request;
+    expect(extractRefreshToken(reqMissing, 'refreshToken')).toBeNull();
+  });
+
+  it('assigns an existing seeded role on registration and fails if role is missing', async () => {
+    const { authService, mocks } = buildServices();
+    mocks.createUser.mockResolvedValue({
+      id: 'user-new',
+      email: 'new@example.com',
+      phone: null,
+      status: UserStatus.ACTIVE,
+    });
+    mocks.createSession.mockResolvedValue({ id: 'session-new' });
+    mocks.createRefreshToken.mockResolvedValue({});
+
+    mocks.findRoleByCode.mockResolvedValueOnce(null);
+    await expect(
+      authService.registerCustomer(
+        { email: 'new@example.com', password: 'StrongPassword123!' },
+        meta,
+      ),
+    ).rejects.toThrow(InternalServerErrorException);
+    expect(mocks.assignRole).not.toHaveBeenCalled();
+
+    mocks.findRoleByCode.mockResolvedValueOnce({
+      id: 'role-customer',
+      code: 'CUSTOMER',
+      isActive: true,
+    });
+    const result = await authService.registerCustomer(
+      { email: 'new@example.com', password: 'StrongPassword123!' },
+      meta,
+    );
+    expect(result.user.roles).toEqual(['CUSTOMER']);
+    expect(mocks.assignRole).toHaveBeenCalledWith(
+      {
+        userId: 'user-new',
+        roleId: 'role-customer',
+        scopeType: 'GLOBAL',
+        scopeKey: 'GLOBAL',
+      },
+      expect.anything(),
     );
   });
 });

@@ -5,5 +5,6 @@ export * from './guards/index';
 export * from './interceptors/index';
 export * from './interfaces/api-response.interface';
 export * from './interfaces/jwt-payload.interface';
+export * from './utils/cookie.util';
 export * from './utils/hash.util';
 export * from './utils/scope.util';

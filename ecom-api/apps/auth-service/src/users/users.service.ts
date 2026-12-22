@@ -19,7 +19,7 @@ import {
   PermissionRepository,
   UserPermissionRepository,
   UserProfileRepository,
-} from '../repositories/abstract/index.js';
+} from '../repositories/index.js';
 import { PermissionsService } from '../rbac/permissions.service.js';
 
 @Injectable()

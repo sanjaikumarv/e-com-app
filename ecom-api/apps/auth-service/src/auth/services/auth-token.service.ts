@@ -8,7 +8,7 @@ import {
   AuthSessionRepository,
   AuthUserRepository,
   RefreshTokenRepository,
-} from '../../repositories/abstract/index';
+} from '../../repositories/index';
 import { JwtTokenService } from './jwt-token.service';
 
 export interface RequestMeta {

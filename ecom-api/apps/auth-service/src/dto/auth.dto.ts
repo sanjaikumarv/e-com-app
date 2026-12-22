@@ -88,9 +88,10 @@ export class LoginDto extends DeviceInfoDto {
 }
 
 export class RefreshTokenDto {
+  @IsOptional()
   @IsString()
-  @IsNotEmpty({ message: 'refreshToken is required' })
-  refreshToken!: string;
+  @IsNotEmpty({ message: 'refreshToken must not be empty' })
+  refreshToken?: string;
 }
 
 export class ForgotPasswordDto {

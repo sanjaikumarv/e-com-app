@@ -2,6 +2,7 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  InternalServerErrorException,
   UnauthorizedException,
 } from '@nestjs/common';
 import argon2 from 'argon2';
@@ -21,7 +22,7 @@ import {
   UserIdentityRepository,
   UserProfileRepository,
   UserRoleRepository,
-} from '../repositories/abstract/index';
+} from '../repositories/index';
 import {
   AuthTokenService,
   type RequestMeta,
@@ -46,19 +47,14 @@ export class AuthService {
     dto: RegisterCustomerDto,
     meta: RequestMeta,
   ): Promise<AuthTokensResponseDto> {
-    return this.registerWithRole(
-      dto,
-      SYSTEM_ROLE_CODES.CUSTOMER,
-      'Customer',
-      meta,
-    );
+    return this.registerWithRole(dto, SYSTEM_ROLE_CODES.CUSTOMER, meta);
   }
 
   registerSeller(
     dto: RegisterSellerDto,
     meta: RequestMeta,
   ): Promise<AuthTokensResponseDto> {
-    return this.registerWithRole(dto, SYSTEM_ROLE_CODES.SELLER, 'Seller', meta);
+    return this.registerWithRole(dto, SYSTEM_ROLE_CODES.SELLER, meta);
   }
 
   async login(
@@ -113,7 +109,6 @@ export class AuthService {
   private async registerWithRole(
     dto: RegisterCustomerDto,
     roleCode: string,
-    roleName: string,
     meta: RequestMeta,
   ): Promise<AuthTokensResponseDto> {
     const existingEmail = await this.authUserRepo.findByEmail(dto.email);
@@ -167,16 +162,12 @@ export class AuthService {
         tx,
       );
 
-      const role = await this.roleRepo.upsertByCode(
-        {
-          code: roleCode,
-          name: roleName,
-          description: `Default system ${roleName.toLowerCase()} role`,
-          isSystem: true,
-          isActive: true,
-        },
-        tx,
-      );
+      const role = await this.roleRepo.findByCode(roleCode, tx);
+      if (!role || !role.isActive) {
+        throw new InternalServerErrorException(
+          `Default role "${roleCode}" is not configured. Please run the auth seeder.`,
+        );
+      }
 
       await this.userRoleRepo.assignRole(
         {

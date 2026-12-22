@@ -12,7 +12,7 @@ import { CacheKeys, RedisService } from '../../redis/index';
 import {
   AuthSessionRepository,
   AuthUserRepository,
-} from '../../repositories/abstract/index';
+} from '../../repositories/index';
 
 interface CachedSession {
   id: string;
