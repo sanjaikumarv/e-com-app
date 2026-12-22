@@ -1,4 +1,4 @@
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsEnum,
   IsInt,
@@ -12,6 +12,7 @@ import {
   Min,
   MinLength,
   ValidateIf,
+  ValidateNested,
 } from 'class-validator';
 import {
   AddressType,
@@ -20,6 +21,8 @@ import {
   RoleScopeType,
   UserStatus,
 } from '../generated/prisma/client';
+import { PaginationQueryDto } from './common.dto';
+import { Pagination } from '../utils/search/pagination.mapper';
 
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
@@ -77,7 +80,9 @@ export class AssignUserPermissionDto {
   @IsEnum(RoleScopeType)
   scopeType: RoleScopeType = RoleScopeType.GLOBAL;
 
-  @ValidateIf((o: AssignUserPermissionDto) => o.scopeType !== RoleScopeType.GLOBAL)
+  @ValidateIf(
+    (o: AssignUserPermissionDto) => o.scopeType !== RoleScopeType.GLOBAL,
+  )
   @IsUUID()
   scopeId?: string;
 
@@ -100,6 +105,17 @@ export interface UserAddressResponseDto {
   country: string;
   postalCode: string;
   isDefault: boolean;
+}
+
+export interface UserListDto {
+  status: UserStatus;
+  email: string | null;
+  id: string;
+  phone: string | null;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface UserProfileResponseDto {
@@ -129,6 +145,12 @@ export interface UserProfileResponseDto {
   addresses: UserAddressResponseDto[];
 }
 
+export interface UserListResponseDto {
+  data: UserListDto[];
+  total: number;
+  pagination: Pagination;
+}
+
 export interface EffectivePermissionItemDto {
   id: string;
   code: string;
@@ -147,4 +169,24 @@ export interface UserPermissionsResponseDto {
   permissions: string[];
   details: EffectivePermissionItemDto[];
   denied: string[];
+}
+
+export type UserFilterInputType = GetUserListFilterDto & {
+  createdAt?: {
+    gte: Date;
+    lte: Date;
+  };
+};
+
+export class UserListInput {
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => GetUserListFilterDto)
+  filter?: GetUserListFilterDto;
+}
+
+export class GetUserListFilterDto {
+  @IsOptional()
+  @IsEnum(UserStatus)
+  status?: UserStatus;
 }

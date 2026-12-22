@@ -10,9 +10,12 @@ import type {
   AssignUserPermissionDto,
   ScopeQueryDto,
   UpdateProfileDto,
+  UserListResponseDto,
   UserPermissionsResponseDto,
   UserProfileResponseDto,
-} from '../dto/index.js';
+  UserListInput,
+  UserFilterInputType,
+} from '../dto';
 import { CacheKeys, RedisService } from '../redis/index.js';
 import {
   AuthUserRepository,
@@ -21,6 +24,10 @@ import {
   UserProfileRepository,
 } from '../repositories/index.js';
 import { PermissionsService } from '../rbac/permissions.service.js';
+import { SearchInputDto } from '../utils/search/search.input.dto';
+import { PaginationMapper } from '../utils/search/pagination.mapper';
+import { OrderMapper } from '../utils/search/order.mapper';
+import { FilterMapper } from '../utils/search/filter.mapper';
 
 @Injectable()
 export class UsersService {
@@ -181,5 +188,39 @@ export class UsersService {
       scopeType: dto.scopeType,
       scopeId: dto.scopeId,
     });
+  }
+
+  async getUserList(
+    dto: UserListInput,
+    query: SearchInputDto,
+  ): Promise<UserListResponseDto> {
+    const pagination = PaginationMapper(query);
+    const orderBy = OrderMapper(query);
+    const filterInput = this.buildFilter(dto);
+
+    const where = FilterMapper(filterInput, query);
+    const [data, total] = await Promise.all([
+      this.authUserRepo.findMany({
+        where,
+        skip: pagination.skip,
+        take: pagination.take,
+        orderBy,
+      }),
+      this.authUserRepo.count(where),
+    ]);
+
+    return {
+      data,
+      total,
+      pagination,
+    };
+  }
+
+  private buildFilter(body: UserListInput): UserFilterInputType {
+    const filterInput: UserFilterInputType = body.filter
+      ? { ...body.filter }
+      : {};
+
+    return filterInput;
   }
 }
