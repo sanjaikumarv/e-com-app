@@ -1,5 +1,6 @@
 export type NavIconKey =
   | 'dashboard'
+  | 'users'
   | 'staff'
   | 'sessions'
   | 'profile'

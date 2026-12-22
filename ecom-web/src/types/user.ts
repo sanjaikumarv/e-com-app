@@ -92,3 +92,44 @@ export interface UserPermissionsResponse {
   details: EffectivePermissionItem[];
   denied: string[];
 }
+
+export interface PaginationMetaDto {
+  per_page: number;
+  page: number;
+  found: number;
+  total: number;
+  total_pages: number;
+}
+
+export type UserSortField = 'createdAt' | 'email' | 'status';
+
+export interface ListUsersQuery {
+  page: number;
+  limit: number;
+  search?: string;
+  role?: string;
+  status?: UserStatus;
+  isEmailVerified?: boolean;
+  sortBy?: UserSortField;
+  sortOrder?: 'asc' | 'desc';
+}
+
+export interface AdminUserListItem {
+  id: string;
+  email: string | null;
+  phone: string | null;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  status: UserStatus;
+  firstName: string | null;
+  lastName: string | null;
+  avatarUrl: string | null;
+  roles: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaginatedUsersResponse {
+  items: AdminUserListItem[];
+  pagination: PaginationMetaDto;
+}

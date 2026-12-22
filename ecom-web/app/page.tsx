@@ -1,4 +1,4 @@
-import LandingPage from '@/src/components/LandingPage';
+import LandingPage from '@/src/components/landing-page';
 
 export default function HomePage() {
   return <LandingPage />;

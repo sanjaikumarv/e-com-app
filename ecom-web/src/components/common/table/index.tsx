@@ -8,11 +8,11 @@ import {
   type LegacyColumnDef,
 } from '@tanstack/react-table/legacy';
 import { cn } from '@/src/utils';
-import SearchFilter from './SearchFilter';
-import TableBody from './TableBody';
-import TableHeader from './TableHeader';
-import TablePagination, { type PaginationMeta } from './TablePagination';
-import TableSkeleton from './TableSkeleton';
+import SearchFilter from './search-filter';
+import TableBody from './table-body';
+import TableHeader from './table-header';
+import TablePagination, { type PaginationMeta } from './table-pagination';
+import TableSkeleton from './table-skeleton';
 
 export interface DataTableProps<TData extends object> {
   columns: LegacyColumnDef<TData, unknown>[];
@@ -91,14 +91,14 @@ export function DataTable<TData extends object>({
   );
 }
 
-export { default as SearchFilter } from './SearchFilter';
-export { default as TableBody } from './TableBody';
-export { default as TableHeader } from './TableHeader';
-export { default as TablePagination } from './TablePagination';
-export { default as TableSkeleton } from './TableSkeleton';
-export type { SearchFilterProps } from './SearchFilter';
-export type { TableBodyProps } from './TableBody';
-export type { TableHeaderProps } from './TableHeader';
-export type { PaginationMeta, TablePaginationProps } from './TablePagination';
-export type { TableSkeletonProps } from './TableSkeleton';
+export { default as SearchFilter } from './search-filter';
+export { default as TableBody } from './table-body';
+export { default as TableHeader } from './table-header';
+export { default as TablePagination } from './table-pagination';
+export { default as TableSkeleton } from './table-skeleton';
+export type { SearchFilterProps } from './search-filter';
+export type { TableBodyProps } from './table-body';
+export type { TableHeaderProps } from './table-header';
+export type { PaginationMeta, TablePaginationProps } from './table-pagination';
+export type { TableSkeletonProps } from './table-skeleton';
 export default memo(DataTable) as typeof DataTable;

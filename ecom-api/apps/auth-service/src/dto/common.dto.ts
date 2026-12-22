@@ -43,3 +43,11 @@ export interface RevokedSessionsResponseDto {
   message: string;
   revokedSessions: number;
 }
+
+export interface PaginationMetaDto {
+  per_page: number;
+  page: number;
+  found: number;
+  total: number;
+  total_pages: number;
+}

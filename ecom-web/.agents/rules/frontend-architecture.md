@@ -16,7 +16,15 @@ These rules apply to every feature and component inside `ecom-web`.
 - Wrap client components reading URL search params (e.g., `useSearchParams`) in `<Suspense>`.
 - Use `loading.tsx` for route-level loading states.
 
-## 3. Component Style
+## 3. Component Style & Naming Convention
+- **All files and folders must use `kebab-case`** (e.g., `number-input.tsx`, `sidebar-nav-item.tsx`, `use-login.ts`, `use-debounce.ts`, `landing-page/`, `super-admin/`).
+- **Group feature components by user role/action**:
+  - `src/components/super-admin/` — `super-admin-dashboard.tsx`, `rbac/`, `users/`
+  - `src/components/admin/` — `admin-dashboard.tsx`
+  - `src/components/seller/` — `seller-dashboard.tsx`, `seller-staff/`
+  - `src/components/seller-staff/` — `seller-staff-dashboard.tsx`
+  - `src/components/customer/` — `customer-dashboard.tsx`
+  - Shared modules: `common/`, `authentication/`, `profile/`, `landing-page/`, `layout/`, `hoc/`, `providers/`
 - **Always use regular `function` declarations** for React components (e.g. `export default function LoginForm(...) {}` or `function RoleList(...) {}`).
 - **Never use arrow functions** to define React components.
 - Wrap pure list/accordion row components with `memo(...)` when receiving stable callbacks.

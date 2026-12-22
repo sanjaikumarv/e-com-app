@@ -27,6 +27,11 @@ export type AuthUserWithCredentialsAndRoles = AuthUser & {
   userRoles: (UserRole & { role: Role })[];
 };
 
+export type AuthUserListRecord = AuthUser & {
+  profile: UserProfile | null;
+  userRoles: (UserRole & { role: Role })[];
+};
+
 @Injectable()
 export class AuthUserRepository extends BaseRepository<
   AuthUser,
@@ -120,5 +125,34 @@ export class AuthUserRepository extends BaseRepository<
         },
       },
     });
+  }
+
+  async findPaginatedWithProfileAndRoles(
+    options: {
+      where: Prisma.AuthUserWhereInput;
+      orderBy: Prisma.AuthUserOrderByWithRelationInput;
+      skip: number;
+      take: number;
+    },
+    tx?: Prisma.TransactionClient,
+  ): Promise<{ items: AuthUserListRecord[]; total: number }> {
+    const client = this.getClient(tx);
+    const [items, total] = await Promise.all([
+      client.authUser.findMany({
+        where: options.where,
+        orderBy: options.orderBy,
+        skip: options.skip,
+        take: options.take,
+        include: {
+          profile: true,
+          userRoles: {
+            include: { role: true },
+          },
+        },
+      }),
+      client.authUser.count({ where: options.where }),
+    ]);
+
+    return { items, total };
   }
 }

@@ -1,4 +1,4 @@
-import { CustomerDashboard } from '@/src/components/dashboards';
+import CustomerDashboard from '@/src/components/customer/customer-dashboard';
 
 export default function CustomerDashboardPage() {
   return <CustomerDashboard />;

@@ -3,6 +3,7 @@ export const QUERY_KEYS = {
     SESSIONS: ['auth', 'sessions'] as const,
   },
   USERS: {
+    LIST: (encodedQuery: string) => ['users', 'list', encodedQuery] as const,
     ME_PROFILE: ['users', 'me', 'profile'] as const,
     ME_PERMISSIONS: (scopeType: string, scopeId?: string) =>
       ['users', 'me', 'permissions', scopeType, scopeId ?? 'GLOBAL'] as const,

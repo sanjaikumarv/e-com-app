@@ -1,2 +1,2 @@
-export { AuthProvider, useAuth } from './AuthContext';
-export type { AuthContextValue, AuthProviderProps } from './AuthContext';
+export { AuthProvider, useAuth } from './auth-context';
+export type { AuthContextValue, AuthProviderProps } from './auth-context';

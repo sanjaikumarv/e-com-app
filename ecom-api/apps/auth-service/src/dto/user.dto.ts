@@ -1,6 +1,8 @@
 import { Transform, Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsISO8601,
   IsOptional,
@@ -21,11 +23,61 @@ import {
   RoleScopeType,
   UserStatus,
 } from '../generated/prisma/client';
-import { PaginationQueryDto } from './common.dto';
+import { PaginationQueryDto, type PaginationMetaDto } from './common.dto';
 import { Pagination } from '../utils/search/pagination.mapper';
 
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
+
+const trimUpperString = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim().toUpperCase() : value;
+
+const booleanQueryTransform = ({ value }: { value: unknown }) => {
+  if (value === undefined || value === null || value === '') {
+    return undefined;
+  }
+  if (value === true || value === 'true' || value === '1') {
+    return true;
+  }
+  if (value === false || value === 'false' || value === '0') {
+    return false;
+  }
+  return value;
+};
+
+export const USER_SORT_FIELDS = ['createdAt', 'email', 'status'] as const;
+export type UserSortField = (typeof USER_SORT_FIELDS)[number];
+
+export class ListUsersQueryDto extends PaginationQueryDto {
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MaxLength(120)
+  search?: string;
+
+  @IsOptional()
+  @Transform(trimUpperString)
+  @IsString()
+  @MaxLength(100)
+  role?: string;
+
+  @IsOptional()
+  @IsEnum(UserStatus)
+  status?: UserStatus;
+
+  @IsOptional()
+  @Transform(booleanQueryTransform)
+  @IsBoolean()
+  isEmailVerified?: boolean;
+
+  @IsOptional()
+  @IsIn(USER_SORT_FIELDS)
+  sortBy: UserSortField = 'createdAt';
+
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  sortOrder: 'asc' | 'desc' = 'desc';
+}
 
 export class UpdateProfileDto {
   @IsOptional()
@@ -171,6 +223,26 @@ export interface UserPermissionsResponseDto {
   denied: string[];
 }
 
+export interface AdminUserListItemDto {
+  id: string;
+  email: string | null;
+  phone: string | null;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  status: UserStatus;
+  firstName: string | null;
+  lastName: string | null;
+  avatarUrl: string | null;
+  roles: string[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface PaginatedUsersResponseDto {
+  items: AdminUserListItemDto[];
+  pagination: PaginationMetaDto;
+}
+
 export type UserFilterInputType = GetUserListFilterDto & {
   createdAt?: {
     gte: Date;
@@ -178,15 +250,15 @@ export type UserFilterInputType = GetUserListFilterDto & {
   };
 };
 
+export class GetUserListFilterDto {
+  @IsOptional()
+  @IsEnum(UserStatus)
+  status?: UserStatus;
+}
+
 export class UserListInput {
   @IsOptional()
   @ValidateNested()
   @Type(() => GetUserListFilterDto)
   filter?: GetUserListFilterDto;
-}
-
-export class GetUserListFilterDto {
-  @IsOptional()
-  @IsEnum(UserStatus)
-  status?: UserStatus;
 }

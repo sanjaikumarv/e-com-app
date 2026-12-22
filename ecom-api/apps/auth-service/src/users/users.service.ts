@@ -8,6 +8,8 @@ import type { AuthEnv } from '../config/env.schema';
 import { buildScopeKey } from '../common/utils/scope.util';
 import type {
   AssignUserPermissionDto,
+  ListUsersQueryDto,
+  PaginatedUsersResponseDto,
   ScopeQueryDto,
   UpdateProfileDto,
   UserListResponseDto,
@@ -16,6 +18,7 @@ import type {
   UserListInput,
   UserFilterInputType,
 } from '../dto';
+import type { Prisma } from '../generated/prisma/client.js';
 import { CacheKeys, RedisService } from '../redis/index.js';
 import {
   AuthUserRepository,
@@ -45,6 +48,95 @@ export class UsersService {
     this.profileCacheTtlSec = configService.get('REDIS_PROFILE_TTL_SECONDS', {
       infer: true,
     });
+  }
+
+  async listUsers(
+    query: ListUsersQueryDto,
+  ): Promise<PaginatedUsersResponseDto> {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 10;
+    const skip = (page - 1) * limit;
+
+    const where: Prisma.AuthUserWhereInput = {};
+
+    if (query.status) {
+      where.status = query.status;
+    }
+
+    if (query.isEmailVerified !== undefined) {
+      where.isEmailVerified = query.isEmailVerified;
+    }
+
+    if (query.role) {
+      where.userRoles = {
+        some: {
+          role: {
+            code: query.role,
+            isActive: true,
+          },
+        },
+      };
+    }
+
+    if (query.search) {
+      const search = query.search;
+      where.OR = [
+        { email: { contains: search, mode: 'insensitive' } },
+        { phone: { contains: search, mode: 'insensitive' } },
+        {
+          profile: {
+            firstName: { contains: search, mode: 'insensitive' },
+          },
+        },
+        {
+          profile: {
+            lastName: { contains: search, mode: 'insensitive' },
+          },
+        },
+      ];
+    }
+
+    const orderBy: Prisma.AuthUserOrderByWithRelationInput = {
+      [query.sortBy ?? 'createdAt']: query.sortOrder ?? 'desc',
+    };
+
+    const { items, total } =
+      await this.authUserRepo.findPaginatedWithProfileAndRoles({
+        where,
+        orderBy,
+        skip,
+        take: limit,
+      });
+
+    return {
+      items: items.map((user) => ({
+        id: user.id,
+        email: user.email,
+        phone: user.phone,
+        isEmailVerified: user.isEmailVerified,
+        isPhoneVerified: user.isPhoneVerified,
+        status: user.status,
+        firstName: user.profile?.firstName ?? null,
+        lastName: user.profile?.lastName ?? null,
+        avatarUrl: user.profile?.avatarUrl ?? null,
+        roles: [
+          ...new Set(
+            user.userRoles
+              .filter((ur) => ur.role.isActive)
+              .map((ur) => ur.role.code),
+          ),
+        ],
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      })),
+      pagination: {
+        per_page: limit,
+        page,
+        found: items.length,
+        total,
+        total_pages: total === 0 ? 0 : Math.ceil(total / limit),
+      },
+    };
   }
 
   getProfile(userId: string): Promise<UserProfileResponseDto> {

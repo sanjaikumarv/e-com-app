@@ -15,6 +15,7 @@ export const API_ENDPOINTS = {
     SESSION_BY_ID: (sessionId: string) => `/auth/sessions/${sessionId}`,
   },
   USERS: {
+    ROOT: '/users',
     ME_PROFILE: '/users/me/profile',
     ME_PERMISSIONS: '/users/me/permissions',
     USER_PERMISSIONS: (userId: string) => `/users/${userId}/permissions`,

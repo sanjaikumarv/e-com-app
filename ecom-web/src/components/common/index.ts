@@ -1,7 +1,7 @@
-export { default as Alert } from './Alert';
-export { default as Badge } from './Badge';
-export { default as Button } from './Button';
-export { default as Card } from './Card';
+export { default as Alert } from "./alert";
+export { default as Badge } from "./badge";
+export { default as Button } from "./button";
+export { default as Card } from "./card";
 export {
   default as DataTable,
   SearchFilter,
@@ -9,19 +9,21 @@ export {
   TableHeader,
   TablePagination,
   TableSkeleton,
-} from './table';
-export { default as IconWrapper } from './IconWrapper';
-export { default as Input } from './Input';
-export { default as NumberInput } from './NumberInput';
-export { default as PageLoader } from './PageLoader';
-export { default as PopupModalWrapper } from './PopupModalWrapper';
-export { default as ProtectedHeader } from './ProtectedHeader';
-export { default as Sidebar } from './Sidebar';
-export { default as SidebarNavItem } from './SidebarNavItem';
-export type { AlertProps, AlertVariant } from './Alert';
-export type { BadgeProps, BadgeVariant } from './Badge';
-export type { ButtonProps, ButtonSize, ButtonVariant } from './Button';
-export type { CardProps } from './Card';
+} from "./table";
+export { default as IconWrapper } from "./icon-wrapper";
+export { default as Input } from "./input";
+export { default as NumberInput } from "./number-input";
+export { default as PageLoader } from "./page-loader";
+export { default as PopupModalWrapper } from "./popup-modal-wrapper";
+export { default as ProtectedHeader } from "./protected-header";
+export { default as Sidebar } from "./sidebar";
+export { default as SidebarNavItem } from "./sidebar-nav-item";
+export { default as DashboardHeader } from "./dashboard-header";
+export { default as DashboardActionCard } from "./dashboard-action-card";
+export type { AlertProps, AlertVariant } from "./alert";
+export type { BadgeProps, BadgeVariant } from "./badge";
+export type { ButtonProps, ButtonSize, ButtonVariant } from "./button";
+export type { CardProps } from "./card";
 export type {
   DataTableProps,
   PaginationMeta,
@@ -30,12 +32,12 @@ export type {
   TableHeaderProps,
   TablePaginationProps,
   TableSkeletonProps,
-} from './table';
-export type { IconWrapperProps } from './IconWrapper';
-export type { InputProps } from './Input';
-export type { NumberInputProps } from './NumberInput';
-export type { PageLoaderProps } from './PageLoader';
-export type { PopupModalWrapperProps } from './PopupModalWrapper';
-export type { ProtectedHeaderProps } from './ProtectedHeader';
-export type { SidebarProps } from './Sidebar';
-export type { SidebarNavItemProps } from './SidebarNavItem';
+} from "./table";
+export type { IconWrapperProps } from "./icon-wrapper";
+export type { InputProps } from "./input";
+export type { NumberInputProps } from "./number-input";
+export type { PageLoaderProps } from "./page-loader";
+export type { PopupModalWrapperProps } from "./popup-modal-wrapper";
+export type { ProtectedHeaderProps } from "./protected-header";
+export type { SidebarProps } from "./sidebar";
+export type { SidebarNavItemProps } from "./sidebar-nav-item";

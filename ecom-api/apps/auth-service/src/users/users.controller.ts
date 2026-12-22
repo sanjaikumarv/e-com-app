@@ -15,21 +15,40 @@ import {
   PermissionsGuard,
   RequirePermissions,
   ResponseMessage,
+  Roles,
   RolesGuard,
+  SYSTEM_ROLE_CODES,
+  USER_PERMISSION_CODES,
   type AuthenticatedUser,
 } from '../common';
 import {
   AssignUserPermissionDto,
+  ListUsersQueryDto,
   ScopeQueryDto,
   UpdateProfileDto,
+  UserListDto,
+  UserListInput,
+  type PaginatedUsersResponseDto,
   type UserPermissionsResponseDto,
   type UserProfileResponseDto,
 } from '../dto';
 import { UsersService } from './users.service';
+import { SearchInputDto } from '../utils/search/search.input.dto';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
+
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @Roles(SYSTEM_ROLE_CODES.ADMIN, SYSTEM_ROLE_CODES.SUPER_ADMIN)
+  @RequirePermissions(USER_PERMISSION_CODES.READ)
+  @Get()
+  @ResponseMessage('Users retrieved successfully')
+  listUsers(
+    @Query() query: ListUsersQueryDto,
+  ): Promise<PaginatedUsersResponseDto> {
+    return this.usersService.listUsers(query);
+  }
 
   @Get('me/profile')
   @ResponseMessage('User profile retrieved successfully')
@@ -78,5 +97,12 @@ export class UsersController {
     @CurrentUser() actor: AuthenticatedUser,
   ): Promise<UserPermissionsResponseDto> {
     return this.usersService.assignUserPermission(userId, dto, actor.sub);
+  }
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.PRODUCTS_READ)
+  @Post('/list')
+  @ResponseMessage('User list fetched successfully')
+  userList(@Body() dto: UserListInput, @Query() query: SearchInputDto) {
+    return this.usersService.getUserList(dto, query);
   }
 }

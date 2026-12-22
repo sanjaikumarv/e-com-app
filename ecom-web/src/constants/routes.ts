@@ -96,6 +96,7 @@ export const NAVIGATION_OPTIONS: Record<RoleCode, NavigationItem[]> = {
   ],
   [ROLE_CODES.ADMIN]: [
     { label: 'Dashboard', href: '/admin/dashboard', icon: 'dashboard' },
+    { label: 'Users', href: '/admin/users', icon: 'users' },
     { label: 'Roles & Permissions', href: '/admin/rbac', icon: 'rbac' },
     { label: 'Active Sessions', href: '/admin/sessions', icon: 'sessions' },
     { label: 'My Profile', href: '/admin/profile', icon: 'profile' },
@@ -106,6 +107,7 @@ export const NAVIGATION_OPTIONS: Record<RoleCode, NavigationItem[]> = {
       href: '/super-admin/dashboard',
       icon: 'dashboard',
     },
+    { label: 'Users', href: '/super-admin/users', icon: 'users' },
     { label: 'Roles & Permissions', href: '/super-admin/rbac', icon: 'rbac' },
     {
       label: 'Active Sessions',

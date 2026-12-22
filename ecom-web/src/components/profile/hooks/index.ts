@@ -1,1 +1,1 @@
-export * from './useProfileState';
+export * from './use-profile-state';

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import type { NavigationItem } from '@/src/types';
 import { cn } from '@/src/utils';
 import { LogOutIcon, ShoppingBagIcon } from './icons';
-import SidebarNavItem from './SidebarNavItem';
+import SidebarNavItem from './sidebar-nav-item';
 
 export interface SidebarProps {
   open: boolean;
