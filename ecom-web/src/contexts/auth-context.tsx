@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   createContext,
@@ -8,10 +8,10 @@ import {
   useMemo,
   useState,
   type ReactNode,
-} from 'react';
-import { useRouter } from 'next/navigation';
-import { useQueryClient } from '@tanstack/react-query';
-import { API_ENDPOINTS, APP_ROUTES } from '@/src/constants';
+} from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { API_ENDPOINTS, APP_ROUTES } from "@/src/constants";
 import {
   isUserMarkedLoggedIn,
   makeSessionRefreshWithPayload,
@@ -19,13 +19,14 @@ import {
   registerAuthListeners,
   setLoggedInFlag,
   tokenStorage,
-} from '@/src/lib';
+} from "@/src/lib";
 import type {
   AuthTokensResponse,
   AuthUserSummary,
   MessageResponse,
   RevokedSessionsResponse,
-} from '@/src/types';
+} from "@/src/types";
+import { LoaderIcon } from "../components/common/icons";
 
 export interface AuthContextValue {
   user: AuthUserSummary | null;
@@ -161,13 +162,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
     ],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {isBootstrapping ? (
+        <LoaderIcon className="animate-spin" width={30} height={30} />
+      ) : (
+        children
+      )}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used inside AuthProvider');
+    throw new Error("useAuth must be used inside AuthProvider");
   }
   return context;
 }

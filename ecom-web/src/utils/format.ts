@@ -32,19 +32,34 @@ export function getBrowserDeviceInfo(): {
     return { deviceName: 'Server', deviceId: 'ssr' };
   }
   const userAgent = window.navigator.userAgent;
-  const platform =
-    userAgent.includes('Mac')
-      ? 'macOS Browser'
-      : userAgent.includes('Win')
-        ? 'Windows Browser'
-        : userAgent.includes('Android')
-          ? 'Android Browser'
-          : userAgent.includes('iPhone') || userAgent.includes('iPad')
-            ? 'iOS Browser'
-            : 'Web Browser';
 
-  return {
-    deviceName: platform,
-    deviceId: `${platform.toLowerCase().replace(/\s+/g, '-')}-web`,
-  };
+  const os = userAgent.includes('Android')
+    ? 'Android'
+    : userAgent.includes('iPhone') || userAgent.includes('iPad')
+      ? 'iOS'
+      : userAgent.includes('Mac')
+        ? 'macOS'
+        : userAgent.includes('Win')
+          ? 'Windows'
+          : userAgent.includes('Linux')
+            ? 'Linux'
+            : 'Unknown OS';
+
+  const browser =
+    userAgent.includes('Edg/') || userAgent.includes('Edge/')
+      ? 'Edge'
+      : userAgent.includes('OPR/') || userAgent.includes('Opera')
+        ? 'Opera'
+        : userAgent.includes('Firefox/')
+          ? 'Firefox'
+          : userAgent.includes('Chrome/') || userAgent.includes('CriOS/')
+            ? 'Chrome'
+            : userAgent.includes('Safari/')
+              ? 'Safari'
+              : 'Browser';
+
+  const deviceName = `${browser} on ${os}`;
+  const deviceId = `${browser}-${os}-web`.toLowerCase().replace(/\s+/g, '-');
+
+  return { deviceName, deviceId };
 }
