@@ -1,6 +1,7 @@
-import { Controller, UnauthorizedException } from '@nestjs/common';
+import { Controller, UnauthorizedException, UseFilters } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { AUTH_RPC_PATTERNS } from '../common/constants/auth-patterns.constants';
+import { RpcExceptionsFilter } from '../common/filters/rpc-exceptions.filter';
 import type { AuthenticatedUser } from '../common/index';
 import { PermissionsService } from '../rbac/permissions.service';
 import { JwtTokenService } from './services/jwt-token.service';
@@ -10,6 +11,7 @@ import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
  * Internal TCP microservice controller used for service-to-service
  * and API Gateway auth verification only (NOT for proxying REST APIs).
  */
+@UseFilters(new RpcExceptionsFilter())
 @Controller()
 export class AuthRpcController {
   constructor(

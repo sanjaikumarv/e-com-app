@@ -5,7 +5,6 @@ import { Transport, type MicroserviceOptions } from '@nestjs/microservices';
 import cookieParser from 'cookie-parser';
 import { AuthModule } from './auth/auth.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
-import { RpcExceptionsFilter } from './common/filters/rpc-exceptions.filter.js';
 import type { AuthEnv } from './config/env.schema.js';
 
 async function bootstrap() {
@@ -33,18 +32,20 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
 
   // Internal TCP microservice for token/RBAC verification & service-to-service RPC
-  const rpcApp = app.connectMicroservice<MicroserviceOptions>({
+  // (RpcExceptionsFilter is scoped directly on AuthRpcController to avoid
+  // NestJS 12 hybrid app init-order warnings and keep HTTP filters isolated.)
+  app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.TCP,
     options: {
       host: tcpHost,
       port: tcpPort,
     },
   });
-  rpcApp.useGlobalFilters(new RpcExceptionsFilter());
 
   await app.startAllMicroservices();
   await app.listen(httpPort);
 
+  Logger.log('Microservice started successfully', 'AuthService');
   Logger.log(
     `Auth service HTTP listening on http://127.0.0.1:${httpPort}`,
     'AuthService',

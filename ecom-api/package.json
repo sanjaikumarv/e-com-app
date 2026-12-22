@@ -60,6 +60,7 @@
     "@rspack/core": "^2.1.10",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.0",
+    "@types/lodash": "^4.17.28",
     "@types/node": "^24.0.0",
     "@types/passport": "^1.0.17",
     "@types/passport-jwt": "^4.0.2",
