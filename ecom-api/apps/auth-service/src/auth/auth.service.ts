@@ -6,14 +6,20 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import argon2 from 'argon2';
-import { SYSTEM_ROLE_CODES } from '../common/index';
+import { buildScopeKey, SYSTEM_ROLE_CODES } from '../common/index';
 import type {
   AuthTokensResponseDto,
+  CreatedStaffResponseDto,
+  CreateSellerStaffDto,
   LoginDto,
   RegisterCustomerDto,
   RegisterSellerDto,
 } from '../dto/index';
-import { AuthProvider, UserStatus } from '../generated/prisma/client';
+import {
+  AuthProvider,
+  RoleScopeType,
+  UserStatus,
+} from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import {
   AuthCredentialRepository,
@@ -55,6 +61,99 @@ export class AuthService {
     meta: RequestMeta,
   ): Promise<AuthTokensResponseDto> {
     return this.registerWithRole(dto, SYSTEM_ROLE_CODES.SELLER, meta);
+  }
+
+  async createSellerStaff(
+    dto: CreateSellerStaffDto,
+    assignedByUserId: string,
+  ): Promise<CreatedStaffResponseDto> {
+    const existingEmail = await this.authUserRepo.findByEmail(dto.email);
+    if (existingEmail) {
+      throw new ConflictException('Email is already registered');
+    }
+
+    if (dto.phone) {
+      const existingPhone = await this.authUserRepo.findByPhone(dto.phone);
+      if (existingPhone) {
+        throw new ConflictException('Phone number is already registered');
+      }
+    }
+
+    const passwordHash = await argon2.hash(dto.password);
+    const scopeType = dto.storeId ? RoleScopeType.STORE : RoleScopeType.GLOBAL;
+    const scopeKey = buildScopeKey(scopeType, dto.storeId ?? null);
+
+    return this.prisma.runInTransaction(async (tx) => {
+      const user = await this.authUserRepo.create(
+        {
+          email: dto.email,
+          phone: dto.phone ?? null,
+          status: UserStatus.ACTIVE,
+        },
+        tx,
+      );
+
+      await this.userProfileRepo.create(
+        {
+          user: { connect: { id: user.id } },
+          firstName: dto.firstName ?? null,
+          lastName: dto.lastName ?? null,
+        },
+        tx,
+      );
+
+      await this.authCredentialRepo.create(
+        {
+          user: { connect: { id: user.id } },
+          passwordHash,
+          passwordChangedAt: new Date(),
+        },
+        tx,
+      );
+
+      await this.userIdentityRepo.create(
+        {
+          user: { connect: { id: user.id } },
+          provider: AuthProvider.LOCAL,
+          providerSubject: user.id,
+        },
+        tx,
+      );
+
+      const role = await this.roleRepo.findByCode(
+        SYSTEM_ROLE_CODES.SELLER_STAFF,
+        tx,
+      );
+      if (!role || !role.isActive) {
+        throw new InternalServerErrorException(
+          `Default role "${SYSTEM_ROLE_CODES.SELLER_STAFF}" is not configured. Please run the auth seeder.`,
+        );
+      }
+
+      await this.userRoleRepo.assignRole(
+        {
+          userId: user.id,
+          roleId: role.id,
+          scopeType,
+          scopeId: dto.storeId ?? null,
+          scopeKey,
+          assignedBy: assignedByUserId,
+        },
+        tx,
+      );
+
+      return {
+        id: user.id,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        firstName: dto.firstName ?? null,
+        lastName: dto.lastName ?? null,
+        roles: [role.code],
+        assignedBy: assignedByUserId,
+        storeId: dto.storeId ?? null,
+      };
+    });
   }
 
   async login(

@@ -608,4 +608,53 @@ describe('Auth services', () => {
       expect.anything(),
     );
   });
+
+  it('creates a SELLER_STAFF user assigned by the seller without issuing a login session', async () => {
+    const { authService, mocks } = buildServices();
+    mocks.createUser.mockResolvedValueOnce({
+      id: 'user-staff',
+      email: 'staff@example.com',
+      phone: null,
+      status: UserStatus.ACTIVE,
+    });
+    mocks.findRoleByCode.mockResolvedValueOnce({
+      id: 'role-seller-staff',
+      code: 'SELLER_STAFF',
+      isActive: true,
+    });
+
+    const staff = await authService.createSellerStaff(
+      {
+        email: 'staff@example.com',
+        password: 'StrongPassword123!',
+        firstName: 'Sam',
+        storeId: '11111111-1111-4111-8111-111111111111',
+      },
+      'seller-1',
+    );
+
+    expect(staff).toEqual({
+      id: 'user-staff',
+      email: 'staff@example.com',
+      phone: null,
+      status: UserStatus.ACTIVE,
+      firstName: 'Sam',
+      lastName: null,
+      roles: ['SELLER_STAFF'],
+      assignedBy: 'seller-1',
+      storeId: '11111111-1111-4111-8111-111111111111',
+    });
+    expect(mocks.createSession).not.toHaveBeenCalled();
+    expect(mocks.assignRole).toHaveBeenCalledWith(
+      {
+        userId: 'user-staff',
+        roleId: 'role-seller-staff',
+        scopeType: 'STORE',
+        scopeId: '11111111-1111-4111-8111-111111111111',
+        scopeKey: 'STORE:11111111-1111-4111-8111-111111111111',
+        assignedBy: 'seller-1',
+      },
+      expect.anything(),
+    );
+  });
 });

@@ -70,6 +70,12 @@ export class RegisterCustomerDto extends BaseRegisterDto {}
 
 export class RegisterSellerDto extends BaseRegisterDto {}
 
+export class CreateSellerStaffDto extends BaseRegisterDto {
+  @IsOptional()
+  @IsUUID()
+  storeId?: string;
+}
+
 export class LoginDto extends DeviceInfoDto {
   @ValidateIf((o: LoginDto) => !o.phone || o.email !== undefined)
   @Transform(trimLowerString)
@@ -158,4 +164,9 @@ export interface ActiveSessionResponseDto {
   userAgent: string | null;
   expiresAt: Date;
   createdAt: Date;
+}
+
+export interface CreatedStaffResponseDto extends AuthUserSummaryDto {
+  assignedBy: string;
+  storeId: string | null;
 }

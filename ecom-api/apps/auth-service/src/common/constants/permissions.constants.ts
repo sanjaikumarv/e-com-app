@@ -1,0 +1,136 @@
+export const RBAC_PERMISSION_CODES = {
+  PERMISSIONS_CREATE: 'permissions:create',
+  PERMISSIONS_READ: 'permissions:read',
+  PERMISSIONS_UPDATE: 'permissions:update',
+  ROLES_CREATE: 'roles:create',
+  ROLES_READ: 'roles:read',
+  ROLES_MANAGE_PERMISSIONS: 'roles:manage_permissions',
+  USERS_READ_PERMISSIONS: 'users:read_permissions',
+  USERS_MANAGE_PERMISSIONS: 'users:manage_permissions',
+} as const;
+
+export const SELLER_STAFF_PERMISSION_CODES = {
+  CREATE: 'seller_staff:create',
+  READ: 'seller_staff:read',
+  UPDATE: 'seller_staff:update',
+  DELETE: 'seller_staff:delete',
+} as const;
+
+export const USER_PERMISSION_CODES = {
+  READ: 'users:read',
+  UPDATE: 'users:update',
+} as const;
+
+export const PROFILE_PERMISSION_CODES = {
+  READ: 'profile:read',
+  UPDATE: 'profile:update',
+} as const;
+
+export const ADDRESS_PERMISSION_CODES = {
+  CREATE: 'addresses:create',
+  READ: 'addresses:read',
+  UPDATE: 'addresses:update',
+  DELETE: 'addresses:delete',
+} as const;
+
+export const STORE_PERMISSION_CODES = {
+  CREATE: 'stores:create',
+  READ: 'stores:read',
+  UPDATE: 'stores:update',
+  DELETE: 'stores:delete',
+} as const;
+
+export const CATEGORY_PERMISSION_CODES = {
+  CREATE: 'categories:create',
+  READ: 'categories:read',
+  UPDATE: 'categories:update',
+  DELETE: 'categories:delete',
+} as const;
+
+export const PRODUCT_PERMISSION_CODES = {
+  CREATE: 'products:create',
+  READ: 'products:read',
+  UPDATE: 'products:update',
+  DELETE: 'products:delete',
+} as const;
+
+export const INVENTORY_PERMISSION_CODES = {
+  READ: 'inventory:read',
+  UPDATE: 'inventory:update',
+} as const;
+
+export const CART_PERMISSION_CODES = {
+  READ: 'cart:read',
+  UPDATE: 'cart:update',
+} as const;
+
+export const ORDER_PERMISSION_CODES = {
+  CREATE: 'orders:create',
+  READ: 'orders:read',
+  UPDATE: 'orders:update',
+  CANCEL: 'orders:cancel',
+} as const;
+
+export const PAYMENT_PERMISSION_CODES = {
+  CREATE: 'payments:create',
+  READ: 'payments:read',
+  REFUND: 'payments:refund',
+} as const;
+
+export const REVIEW_PERMISSION_CODES = {
+  CREATE: 'reviews:create',
+  READ: 'reviews:read',
+  UPDATE: 'reviews:update',
+  DELETE: 'reviews:delete',
+} as const;
+
+/**
+ * Global combined permission map composed from all domain permission objects.
+ * Prefer importing individual domain objects (e.g. `STORE_PERMISSION_CODES`) when
+ * only a specific feature's permissions are needed.
+ */
+export const PERMISSION_CODES = {
+  ...RBAC_PERMISSION_CODES,
+  SELLER_STAFF_CREATE: SELLER_STAFF_PERMISSION_CODES.CREATE,
+  SELLER_STAFF_READ: SELLER_STAFF_PERMISSION_CODES.READ,
+  SELLER_STAFF_UPDATE: SELLER_STAFF_PERMISSION_CODES.UPDATE,
+  SELLER_STAFF_DELETE: SELLER_STAFF_PERMISSION_CODES.DELETE,
+  USERS_READ: USER_PERMISSION_CODES.READ,
+  USERS_UPDATE: USER_PERMISSION_CODES.UPDATE,
+  PROFILE_READ: PROFILE_PERMISSION_CODES.READ,
+  PROFILE_UPDATE: PROFILE_PERMISSION_CODES.UPDATE,
+  ADDRESSES_CREATE: ADDRESS_PERMISSION_CODES.CREATE,
+  ADDRESSES_READ: ADDRESS_PERMISSION_CODES.READ,
+  ADDRESSES_UPDATE: ADDRESS_PERMISSION_CODES.UPDATE,
+  ADDRESSES_DELETE: ADDRESS_PERMISSION_CODES.DELETE,
+  STORES_CREATE: STORE_PERMISSION_CODES.CREATE,
+  STORES_READ: STORE_PERMISSION_CODES.READ,
+  STORES_UPDATE: STORE_PERMISSION_CODES.UPDATE,
+  STORES_DELETE: STORE_PERMISSION_CODES.DELETE,
+  CATEGORIES_CREATE: CATEGORY_PERMISSION_CODES.CREATE,
+  CATEGORIES_READ: CATEGORY_PERMISSION_CODES.READ,
+  CATEGORIES_UPDATE: CATEGORY_PERMISSION_CODES.UPDATE,
+  CATEGORIES_DELETE: CATEGORY_PERMISSION_CODES.DELETE,
+  PRODUCTS_CREATE: PRODUCT_PERMISSION_CODES.CREATE,
+  PRODUCTS_READ: PRODUCT_PERMISSION_CODES.READ,
+  PRODUCTS_UPDATE: PRODUCT_PERMISSION_CODES.UPDATE,
+  PRODUCTS_DELETE: PRODUCT_PERMISSION_CODES.DELETE,
+  INVENTORY_READ: INVENTORY_PERMISSION_CODES.READ,
+  INVENTORY_UPDATE: INVENTORY_PERMISSION_CODES.UPDATE,
+  CART_READ: CART_PERMISSION_CODES.READ,
+  CART_UPDATE: CART_PERMISSION_CODES.UPDATE,
+  ORDERS_CREATE: ORDER_PERMISSION_CODES.CREATE,
+  ORDERS_READ: ORDER_PERMISSION_CODES.READ,
+  ORDERS_UPDATE: ORDER_PERMISSION_CODES.UPDATE,
+  ORDERS_CANCEL: ORDER_PERMISSION_CODES.CANCEL,
+  PAYMENTS_CREATE: PAYMENT_PERMISSION_CODES.CREATE,
+  PAYMENTS_READ: PAYMENT_PERMISSION_CODES.READ,
+  PAYMENTS_REFUND: PAYMENT_PERMISSION_CODES.REFUND,
+  REVIEWS_CREATE: REVIEW_PERMISSION_CODES.CREATE,
+  REVIEWS_READ: REVIEW_PERMISSION_CODES.READ,
+  REVIEWS_UPDATE: REVIEW_PERMISSION_CODES.UPDATE,
+  REVIEWS_DELETE: REVIEW_PERMISSION_CODES.DELETE,
+} as const;
+
+export type PermissionCode =
+  (typeof PERMISSION_CODES)[keyof typeof PERMISSION_CODES];

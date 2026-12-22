@@ -20,14 +20,19 @@ import {
   CurrentRefreshUser,
   CurrentUser,
   JwtRefreshGuard,
+  PERMISSION_CODES,
+  PermissionsGuard,
   Public,
+  RequirePermissions,
   ResponseMessage,
+  RolesGuard,
   setRefreshTokenCookie,
   type AuthenticatedUser,
   type RefreshTokenUser,
 } from '../common/index';
 import type { AuthEnv } from '../config/env.schema';
 import {
+  CreateSellerStaffDto,
   ForgotPasswordDto,
   LoginDto,
   LogoutCurrentDeviceDto,
@@ -37,6 +42,7 @@ import {
   ResetPasswordDto,
   type ActiveSessionResponseDto,
   type AuthTokensResponseDto,
+  type CreatedStaffResponseDto,
   type ForgotPasswordResponseDto,
   type MessageResponseDto,
   type RevokedSessionsResponseDto,
@@ -104,6 +110,17 @@ export class AuthController {
       this.configService,
     );
     return result;
+  }
+
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.SELLER_STAFF_CREATE)
+  @Post('seller/staff')
+  @ResponseMessage('Seller staff created successfully')
+  createSellerStaff(
+    @Body() dto: CreateSellerStaffDto,
+    @CurrentUser() actor: AuthenticatedUser,
+  ): Promise<CreatedStaffResponseDto> {
+    return this.authService.createSellerStaff(dto, actor.sub);
   }
 
   @Public()
