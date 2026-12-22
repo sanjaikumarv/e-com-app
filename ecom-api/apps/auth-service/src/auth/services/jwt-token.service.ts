@@ -72,4 +72,16 @@ export class JwtTokenService {
 
     return { accessToken, refreshToken };
   }
+
+  async verifyAccessToken(token: string): Promise<AccessTokenPayload> {
+    return this.jwtService.verifyAsync<AccessTokenPayload>(token, {
+      secret: this.accessSecret,
+    });
+  }
+
+  async verifyRefreshToken(token: string): Promise<RefreshTokenPayload> {
+    return this.jwtService.verifyAsync<RefreshTokenPayload>(token, {
+      secret: this.refreshSecret,
+    });
+  }
 }

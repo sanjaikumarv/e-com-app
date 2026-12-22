@@ -1,30 +1,31 @@
-import { ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import cookieParser from 'cookie-parser';
+import { Transport, type MicroserviceOptions } from '@nestjs/microservices';
 import { AuthModule } from './auth/auth.module.js';
-import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { RpcExceptionsFilter } from './common/filters/rpc-exceptions.filter.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AuthModule);
+  const host = process.env.AUTH_SERVICE_HOST ?? '127.0.0.1';
+  const port = Number(process.env.AUTH_SERVICE_PORT ?? 4001);
 
-  app.setGlobalPrefix('api');
-
-  app.use(cookieParser());
-
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
+    AuthModule,
+    {
+      transport: Transport.TCP,
+      options: {
+        host,
+        port,
       },
-    }),
+    },
   );
 
-  app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalFilters(new RpcExceptionsFilter());
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen();
+  Logger.log(
+    `Auth microservice is listening on TCP ${host}:${port}`,
+    'AuthMicroservice',
+  );
 }
 
 await bootstrap();

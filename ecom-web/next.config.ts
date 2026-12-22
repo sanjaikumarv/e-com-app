@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
-const authServiceUrl = process.env.AUTH_SERVICE_URL ?? 'http://localhost:3000';
+const apiGatewayUrl =
+  process.env.API_GATEWAY_URL ??
+  process.env.AUTH_SERVICE_URL ??
+  'http://localhost:3000';
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -20,7 +23,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: `${authServiceUrl}/api/:path*`,
+        destination: `${apiGatewayUrl}/api/:path*`,
       },
     ];
   },

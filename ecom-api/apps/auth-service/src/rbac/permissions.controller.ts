@@ -1,64 +1,40 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  ParseUUIDPipe,
-  Patch,
-  Post,
-  UseGuards,
-} from '@nestjs/common';
-import {
-  PERMISSION_CODES,
-  PermissionsGuard,
-  RequirePermissions,
-  ResponseMessage,
-  RolesGuard,
-} from '../common/index';
-import {
+import { Controller } from '@nestjs/common';
+import { MessagePattern, Payload } from '@nestjs/microservices';
+import { AUTH_PATTERNS } from '../common/constants/auth-patterns.constants';
+import type {
   CreatePermissionDto,
   UpdatePermissionDto,
-  type PermissionResponseDto,
+  PermissionResponseDto,
 } from '../dto/index';
 import { PermissionsService } from './permissions.service';
 
-@UseGuards(RolesGuard, PermissionsGuard)
-@Controller('permissions')
+@Controller()
 export class PermissionsController {
   constructor(private readonly permissionsService: PermissionsService) {}
 
-  @RequirePermissions(PERMISSION_CODES.PERMISSIONS_CREATE)
-  @Post()
-  @ResponseMessage('Permission created successfully')
+  @MessagePattern(AUTH_PATTERNS.PERMISSIONS_CREATE)
   createPermission(
-    @Body() dto: CreatePermissionDto,
+    @Payload() dto: CreatePermissionDto,
   ): Promise<PermissionResponseDto> {
     return this.permissionsService.createPermission(dto);
   }
 
-  @RequirePermissions(PERMISSION_CODES.PERMISSIONS_READ)
-  @Get()
-  @ResponseMessage('Permissions retrieved successfully')
+  @MessagePattern(AUTH_PATTERNS.PERMISSIONS_LIST)
   listPermissions(): Promise<PermissionResponseDto[]> {
     return this.permissionsService.listPermissions();
   }
 
-  @RequirePermissions(PERMISSION_CODES.PERMISSIONS_READ)
-  @Get(':id')
-  @ResponseMessage('Permission retrieved successfully')
+  @MessagePattern(AUTH_PATTERNS.PERMISSIONS_GET_BY_ID)
   getPermission(
-    @Param('id', ParseUUIDPipe) id: string,
+    @Payload() payload: { id: string },
   ): Promise<PermissionResponseDto> {
-    return this.permissionsService.getPermissionById(id);
+    return this.permissionsService.getPermissionById(payload.id);
   }
 
-  @RequirePermissions(PERMISSION_CODES.PERMISSIONS_UPDATE)
-  @Patch(':id')
-  @ResponseMessage('Permission updated successfully')
+  @MessagePattern(AUTH_PATTERNS.PERMISSIONS_UPDATE)
   updatePermission(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: UpdatePermissionDto,
+    @Payload() payload: { id: string; dto: UpdatePermissionDto },
   ): Promise<PermissionResponseDto> {
-    return this.permissionsService.updatePermission(id, dto);
+    return this.permissionsService.updatePermission(payload.id, payload.dto);
   }
 }
