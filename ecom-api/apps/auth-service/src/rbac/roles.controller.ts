@@ -1,49 +1,73 @@
-import { Controller } from '@nestjs/common';
-import { MessagePattern, Payload } from '@nestjs/microservices';
-import { AUTH_PATTERNS } from '../common/constants/auth-patterns.constants';
-import type {
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  PERMISSION_CODES,
+  PermissionsGuard,
+  RequirePermissions,
+  ResponseMessage,
+  RolesGuard,
+} from '../common/index';
+import {
   AddRolePermissionsDto,
   CreateRoleDto,
-  RolePermissionsResponseDto,
-  RoleResponseDto,
+  type RolePermissionsResponseDto,
+  type RoleResponseDto,
 } from '../dto/index';
 import { RolesService } from './roles.service';
 
-@Controller()
+@UseGuards(RolesGuard, PermissionsGuard)
+@Controller('roles')
 export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 
-  @MessagePattern(AUTH_PATTERNS.ROLES_CREATE)
-  createRole(@Payload() dto: CreateRoleDto): Promise<RoleResponseDto> {
+  @RequirePermissions(PERMISSION_CODES.ROLES_CREATE)
+  @Post()
+  @ResponseMessage('Role created successfully')
+  createRole(@Body() dto: CreateRoleDto): Promise<RoleResponseDto> {
     return this.rolesService.createRole(dto);
   }
 
-  @MessagePattern(AUTH_PATTERNS.ROLES_LIST)
+  @RequirePermissions(PERMISSION_CODES.ROLES_READ)
+  @Get()
+  @ResponseMessage('Roles retrieved successfully')
   listRoles(): Promise<RoleResponseDto[]> {
     return this.rolesService.listRoles();
   }
 
-  @MessagePattern(AUTH_PATTERNS.ROLES_ADD_PERMISSIONS)
+  @RequirePermissions(PERMISSION_CODES.ROLES_MANAGE_PERMISSIONS)
+  @Post(':roleId/permissions')
+  @ResponseMessage('Role permissions added successfully')
   addRolePermissions(
-    @Payload() payload: { roleId: string; dto: AddRolePermissionsDto },
+    @Param('roleId', ParseUUIDPipe) roleId: string,
+    @Body() dto: AddRolePermissionsDto,
   ): Promise<RolePermissionsResponseDto> {
-    return this.rolesService.addRolePermissions(payload.roleId, payload.dto);
+    return this.rolesService.addRolePermissions(roleId, dto);
   }
 
-  @MessagePattern(AUTH_PATTERNS.ROLES_GET_PERMISSIONS)
+  @RequirePermissions(PERMISSION_CODES.ROLES_READ)
+  @Get(':roleId/permissions')
+  @ResponseMessage('Role permissions retrieved successfully')
   getRolePermissions(
-    @Payload() payload: { roleId: string },
+    @Param('roleId', ParseUUIDPipe) roleId: string,
   ): Promise<RolePermissionsResponseDto> {
-    return this.rolesService.getRolePermissions(payload.roleId);
+    return this.rolesService.getRolePermissions(roleId);
   }
 
-  @MessagePattern(AUTH_PATTERNS.ROLES_REMOVE_PERMISSION)
+  @RequirePermissions(PERMISSION_CODES.ROLES_MANAGE_PERMISSIONS)
+  @Delete(':roleId/permissions/:permissionId')
+  @ResponseMessage('Role permission removed successfully')
   removeRolePermission(
-    @Payload() payload: { roleId: string; permissionId: string },
+    @Param('roleId', ParseUUIDPipe) roleId: string,
+    @Param('permissionId', ParseUUIDPipe) permissionId: string,
   ): Promise<RolePermissionsResponseDto> {
-    return this.rolesService.removeRolePermission(
-      payload.roleId,
-      payload.permissionId,
-    );
+    return this.rolesService.removeRolePermission(roleId, permissionId);
   }
 }

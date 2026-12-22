@@ -15,9 +15,9 @@ export const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
-  PORT: z.coerce.number().int().positive().default(3000),
+  PORT: z.coerce.number().int().positive().default(4001),
   AUTH_SERVICE_HOST: z.string().min(1).default('127.0.0.1'),
-  AUTH_SERVICE_PORT: z.coerce.number().int().positive().default(4001),
+  AUTH_SERVICE_TCP_PORT: z.coerce.number().int().positive().default(4101),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   JWT_ACCESS_SECRET: z
     .string()
@@ -34,7 +34,7 @@ export const envSchema = z.object({
   COOKIE_SECURE: optionalBooleanFromEnv,
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   COOKIE_DOMAIN: z.string().min(1).optional(),
-  COOKIE_PATH: z.string().min(1).default('/api/auth'),
+  COOKIE_PATH: z.string().min(1).default('/api/v1/auth-service/auth'),
 
   // Redis cache configuration
   REDIS_ENABLED: booleanFromEnv,

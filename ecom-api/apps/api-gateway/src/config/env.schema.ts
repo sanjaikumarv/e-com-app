@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-const optionalBooleanFromEnv = z
-  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
-  .transform((value) => value === true || value === 'true' || value === '1')
-  .optional();
-
 export const gatewayEnvSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
@@ -12,17 +7,16 @@ export const gatewayEnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   CORS_ORIGIN: z.string().optional(),
 
-  // Downstream TCP microservices
+  // Downstream HTTP proxy targets
+  AUTH_SERVICE_URL: z.string().url().default('http://127.0.0.1:4001'),
+
+  // Auth service internal TCP RPC (for token verification only)
   AUTH_SERVICE_HOST: z.string().min(1).default('127.0.0.1'),
-  AUTH_SERVICE_PORT: z.coerce.number().int().positive().default(4001),
+  AUTH_SERVICE_TCP_PORT: z.coerce.number().int().positive().default(4101),
   RPC_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
 
-  // Refresh token cookie configuration (owned by API Gateway)
-  REFRESH_TOKEN_COOKIE_NAME: z.string().min(1).default('refreshToken'),
-  COOKIE_SECURE: optionalBooleanFromEnv,
-  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
-  COOKIE_DOMAIN: z.string().min(1).optional(),
-  COOKIE_PATH: z.string().min(1).default('/api/auth'),
+  // Optional shared secret forwarded to downstream services as x-internal-gateway-key
+  INTERNAL_GATEWAY_KEY: z.string().min(1).optional(),
 });
 
 export type GatewayEnv = z.infer<typeof gatewayEnvSchema>;

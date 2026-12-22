@@ -1,74 +1,108 @@
-import { Controller } from '@nestjs/common';
-import { MessagePattern, Payload } from '@nestjs/microservices';
-import { AUTH_PATTERNS } from '../common/constants/auth-patterns.constants';
 import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  CurrentUser,
+  PERMISSION_CODES,
+  PermissionsGuard,
+  RequirePermissions,
+  ResponseMessage,
+  Roles,
+  RolesGuard,
+  SYSTEM_ROLE_CODES,
+  USER_PERMISSION_CODES,
+  type AuthenticatedUser,
+} from '../common';
+import {
+  AssignUserPermissionDto,
+  ListUsersQueryDto,
   ScopeQueryDto,
-  type AssignUserPermissionDto,
-  type ListUsersQueryDto,
-  type UpdateProfileDto,
-  type UserListInput,
+  UpdateProfileDto,
+  UserListInput,
   type PaginatedUsersResponseDto,
   type UserPermissionsResponseDto,
   type UserProfileResponseDto,
 } from '../dto';
-import type { SearchInputDto } from '../utils/search/search.input.dto';
+import { SearchInputDto } from '../utils/search/search.input.dto';
 import { UsersService } from './users.service';
 
-@Controller()
+@Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @MessagePattern(AUTH_PATTERNS.USERS_LIST)
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @Roles(SYSTEM_ROLE_CODES.ADMIN, SYSTEM_ROLE_CODES.SUPER_ADMIN)
+  @RequirePermissions(USER_PERMISSION_CODES.READ)
+  @Get()
+  @ResponseMessage('Users retrieved successfully')
   listUsers(
-    @Payload() query: ListUsersQueryDto,
+    @Query() query: ListUsersQueryDto,
   ): Promise<PaginatedUsersResponseDto> {
     return this.usersService.listUsers(query);
   }
 
-  @MessagePattern(AUTH_PATTERNS.USERS_GET_PROFILE)
+  @Get('me/profile')
+  @ResponseMessage('User profile retrieved successfully')
   getMyProfile(
-    @Payload() payload: { userId: string },
+    @CurrentUser('sub') userId: string,
   ): Promise<UserProfileResponseDto> {
-    return this.usersService.getProfile(payload.userId);
+    return this.usersService.getProfile(userId);
   }
 
-  @MessagePattern(AUTH_PATTERNS.USERS_UPDATE_PROFILE)
+  @Patch('me/profile')
+  @ResponseMessage('User profile updated successfully')
   updateMyProfile(
-    @Payload() payload: { userId: string; dto: UpdateProfileDto },
+    @CurrentUser('sub') userId: string,
+    @Body() dto: UpdateProfileDto,
   ): Promise<UserProfileResponseDto> {
-    return this.usersService.updateProfile(payload.userId, payload.dto);
+    return this.usersService.updateProfile(userId, dto);
   }
 
-  @MessagePattern(AUTH_PATTERNS.USERS_GET_PERMISSIONS)
+  @Get('me/permissions')
+  @ResponseMessage('User permissions retrieved successfully')
+  getMyPermissions(
+    @CurrentUser('sub') userId: string,
+    @Query() scope: ScopeQueryDto,
+  ): Promise<UserPermissionsResponseDto> {
+    return this.usersService.getUserPermissions(userId, scope);
+  }
+
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.USERS_READ_PERMISSIONS)
+  @Get(':userId/permissions')
+  @ResponseMessage('User permissions retrieved successfully')
   getUserPermissions(
-    @Payload() payload: { userId: string; scope?: ScopeQueryDto },
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Query() scope: ScopeQueryDto,
   ): Promise<UserPermissionsResponseDto> {
-    return this.usersService.getUserPermissions(
-      payload.userId,
-      payload.scope ?? new ScopeQueryDto(),
-    );
+    return this.usersService.getUserPermissions(userId, scope);
   }
 
-  @MessagePattern(AUTH_PATTERNS.USERS_ASSIGN_PERMISSION)
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.USERS_MANAGE_PERMISSIONS)
+  @Post(':userId/permissions')
+  @ResponseMessage('User permission updated successfully')
   assignUserPermission(
-    @Payload()
-    payload: {
-      userId: string;
-      dto: AssignUserPermissionDto;
-      actorId: string;
-    },
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Body() dto: AssignUserPermissionDto,
+    @CurrentUser() actor: AuthenticatedUser,
   ): Promise<UserPermissionsResponseDto> {
-    return this.usersService.assignUserPermission(
-      payload.userId,
-      payload.dto,
-      payload.actorId,
-    );
+    return this.usersService.assignUserPermission(userId, dto, actor.sub);
   }
 
-  @MessagePattern(AUTH_PATTERNS.USERS_FILTER_LIST)
-  userList(
-    @Payload() payload: { dto: UserListInput; query: SearchInputDto },
-  ) {
-    return this.usersService.getUserList(payload.dto, payload.query);
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.PRODUCTS_READ)
+  @Post('/list')
+  @ResponseMessage('User list fetched successfully')
+  userList(@Body() dto: UserListInput, @Query() query: SearchInputDto) {
+    return this.usersService.getUserList(dto, query);
   }
 }

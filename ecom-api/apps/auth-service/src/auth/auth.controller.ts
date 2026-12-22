@@ -1,209 +1,267 @@
-import { Controller, UnauthorizedException } from '@nestjs/common';
-import { MessagePattern, Payload } from '@nestjs/microservices';
-import { AUTH_PATTERNS } from '../common/constants/auth-patterns.constants';
-import type {
-  AuthenticatedUser,
-  RefreshTokenUser,
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Req,
+  Res,
+  UnauthorizedException,
+  UseGuards,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { Request, Response } from 'express';
+import {
+  clearRefreshTokenCookie,
+  CurrentRefreshUser,
+  CurrentUser,
+  JwtRefreshGuard,
+  PERMISSION_CODES,
+  PermissionsGuard,
+  Public,
+  RequirePermissions,
+  ResponseMessage,
+  RolesGuard,
+  setRefreshTokenCookie,
+  type AuthenticatedUser,
+  type RefreshTokenUser,
 } from '../common/index';
-import type {
+import type { AuthEnv } from '../config/env.schema';
+import {
   CreateSellerStaffDto,
   ForgotPasswordDto,
   LoginDto,
   LogoutCurrentDeviceDto,
+  RefreshTokenDto,
   RegisterCustomerDto,
   RegisterSellerDto,
   ResetPasswordDto,
-  ActiveSessionResponseDto,
-  AuthTokensResponseDto,
-  CreatedStaffResponseDto,
-  ForgotPasswordResponseDto,
-  MessageResponseDto,
-  RevokedSessionsResponseDto,
+  type ActiveSessionResponseDto,
+  type AuthTokensResponseDto,
+  type CreatedStaffResponseDto,
+  type ForgotPasswordResponseDto,
+  type MessageResponseDto,
+  type RevokedSessionsResponseDto,
 } from '../dto/index';
-import { PermissionsService } from '../rbac/permissions.service';
 import { AuthService, type RequestMeta } from './auth.service';
 import { AuthPasswordService } from './services/auth-password.service';
 import { AuthSessionService } from './services/auth-session.service';
 import { AuthTokenService } from './services/auth-token.service';
-import { JwtTokenService } from './services/jwt-token.service';
-import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
 
-@Controller()
+function getRequestMeta(req: Request): RequestMeta {
+  const userAgent = req.headers['user-agent'];
+  return {
+    ipAddress: req.ip ?? req.socket?.remoteAddress ?? null,
+    userAgent: typeof userAgent === 'string' ? userAgent : null,
+  };
+}
+
+@Controller('auth')
 export class AuthController {
   constructor(
+    private readonly configService: ConfigService<AuthEnv, true>,
     private readonly authService: AuthService,
     private readonly authTokenService: AuthTokenService,
     private readonly authSessionService: AuthSessionService,
     private readonly authPasswordService: AuthPasswordService,
-    private readonly jwtTokenService: JwtTokenService,
-    private readonly jwtAccessStrategy: JwtAccessStrategy,
-    private readonly permissionsService: PermissionsService,
   ) {}
 
-  @MessagePattern(AUTH_PATTERNS.REGISTER_CUSTOMER)
-  registerCustomer(
-    @Payload() payload: { dto: RegisterCustomerDto; meta?: RequestMeta },
+  @Public()
+  @Post('register/customer')
+  @ResponseMessage('Customer registered successfully')
+  async registerCustomer(
+    @Body() dto: RegisterCustomerDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerCustomer(
-      payload.dto,
-      payload.meta ?? { ipAddress: null, userAgent: null },
+    const result = await this.authService.registerCustomer(
+      dto,
+      getRequestMeta(req),
     );
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.REGISTER_SELLER)
-  registerSeller(
-    @Payload() payload: { dto: RegisterSellerDto; meta?: RequestMeta },
+  @Public()
+  @Post('register/seller')
+  @ResponseMessage('Seller registered successfully')
+  async registerSeller(
+    @Body() dto: RegisterSellerDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerSeller(
-      payload.dto,
-      payload.meta ?? { ipAddress: null, userAgent: null },
+    const result = await this.authService.registerSeller(
+      dto,
+      getRequestMeta(req),
     );
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.CREATE_SELLER_STAFF)
+  @UseGuards(RolesGuard, PermissionsGuard)
+  @RequirePermissions(PERMISSION_CODES.SELLER_STAFF_CREATE)
+  @Post('seller/staff')
+  @ResponseMessage('Seller staff created successfully')
   createSellerStaff(
-    @Payload() payload: { dto: CreateSellerStaffDto; actorId: string },
+    @Body() dto: CreateSellerStaffDto,
+    @CurrentUser() actor: AuthenticatedUser,
   ): Promise<CreatedStaffResponseDto> {
-    return this.authService.createSellerStaff(payload.dto, payload.actorId);
+    return this.authService.createSellerStaff(dto, actor.sub);
   }
 
-  @MessagePattern(AUTH_PATTERNS.LOGIN)
-  login(
-    @Payload() payload: { dto: LoginDto; meta?: RequestMeta },
+  @Public()
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Login successful')
+  async login(
+    @Body() dto: LoginDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.login(
-      payload.dto,
-      payload.meta ?? { ipAddress: null, userAgent: null },
+    const result = await this.authService.login(dto, getRequestMeta(req));
+    setRefreshTokenCookie(
+      res,
+      result.refreshToken,
+      result.refreshTokenExpiresIn,
+      this.configService,
     );
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.REFRESH)
+  @Public()
+  @UseGuards(JwtRefreshGuard)
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Tokens refreshed successfully')
   async refresh(
-    @Payload() payload: { refreshToken: string },
+    @Body() _dto: RefreshTokenDto,
+    @CurrentRefreshUser() refreshUser: RefreshTokenUser,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    if (!payload.refreshToken) {
-      throw new UnauthorizedException('Refresh token is missing');
-    }
-
-    let decoded;
     try {
-      decoded = await this.jwtTokenService.verifyRefreshToken(
-        payload.refreshToken,
+      const result = await this.authTokenService.refresh(refreshUser);
+      setRefreshTokenCookie(
+        res,
+        result.refreshToken,
+        result.refreshTokenExpiresIn,
+        this.configService,
       );
-    } catch {
-      throw new UnauthorizedException('Invalid or expired refresh token');
+      return result;
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        clearRefreshTokenCookie(res, this.configService);
+      }
+      throw error;
     }
-
-    if (
-      decoded.type !== 'refresh' ||
-      !decoded.sub ||
-      !decoded.sid ||
-      !decoded.jti
-    ) {
-      throw new UnauthorizedException('Invalid refresh token payload');
-    }
-
-    const refreshUser: RefreshTokenUser = {
-      ...decoded,
-      rawRefreshToken: payload.refreshToken,
-    };
-
-    return this.authTokenService.refresh(refreshUser);
   }
 
-  @MessagePattern(AUTH_PATTERNS.FORGOT_PASSWORD)
+  @Public()
+  @Post('forgot-password')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Password reset request processed')
   forgotPassword(
-    @Payload() dto: ForgotPasswordDto,
+    @Body() dto: ForgotPasswordDto,
   ): Promise<ForgotPasswordResponseDto> {
     return this.authPasswordService.forgotPassword(dto);
   }
 
-  @MessagePattern(AUTH_PATTERNS.RESET_PASSWORD)
-  resetPassword(@Payload() dto: ResetPasswordDto): Promise<MessageResponseDto> {
+  @Public()
+  @Post('reset-password')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Password reset successful')
+  resetPassword(@Body() dto: ResetPasswordDto): Promise<MessageResponseDto> {
     return this.authPasswordService.resetPassword(dto);
   }
 
-  @MessagePattern(AUTH_PATTERNS.LOGOUT)
-  logout(@Payload() user: AuthenticatedUser): Promise<MessageResponseDto> {
-    return this.authSessionService.logout(user);
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out successfully')
+  async logout(
+    @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<MessageResponseDto> {
+    const result = await this.authSessionService.logout(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.LOGOUT_CURRENT_DEVICE)
-  logoutCurrentDevice(
-    @Payload()
-    payload: {
-      user: AuthenticatedUser;
-      dto?: LogoutCurrentDeviceDto;
-    },
+  @Post('logout/current-device')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from the current device')
+  async logoutCurrentDevice(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: LogoutCurrentDeviceDto = {},
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutCurrentDevice(
-      payload.user,
-      payload.dto ?? {},
-    );
+    const result = await this.authSessionService.logoutCurrentDevice(user, dto);
+    const logsOutCurrentSession =
+      (!dto.sessionId && !dto.deviceId) ||
+      dto.sessionId === user.sid ||
+      (Boolean(dto.deviceId) && dto.deviceId === user.deviceId);
+    if (logsOutCurrentSession) {
+      clearRefreshTokenCookie(res, this.configService);
+    }
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.LOGOUT_OTHER_DEVICES)
+  @Post('logout/other-devices')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from all other devices')
   logoutOtherDevices(
-    @Payload() user: AuthenticatedUser,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<RevokedSessionsResponseDto> {
     return this.authSessionService.logoutOtherDevices(user);
   }
 
-  @MessagePattern(AUTH_PATTERNS.LOGOUT_ALL_DEVICES)
-  logoutAllDevices(
-    @Payload() user: AuthenticatedUser,
+  @Post('logout/all-devices')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from all devices')
+  async logoutAllDevices(
+    @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutAllDevices(user);
+    const result = await this.authSessionService.logoutAllDevices(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
   }
 
-  @MessagePattern(AUTH_PATTERNS.LIST_SESSIONS)
+  @Get('sessions')
+  @ResponseMessage('Active sessions retrieved successfully')
   listActiveSessions(
-    @Payload() user: AuthenticatedUser,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<ActiveSessionResponseDto[]> {
     return this.authSessionService.listActiveSessions(user);
   }
 
-  @MessagePattern(AUTH_PATTERNS.REVOKE_SESSION)
-  revokeSession(
-    @Payload() payload: { user: AuthenticatedUser; sessionId: string },
+  @Delete('sessions/:sessionId')
+  @HttpCode(HttpStatus.OK)
+  @ResponseMessage('Logged out from the specified device session')
+  async revokeSession(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('sessionId', new ParseUUIDPipe()) sessionId: string,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.revokeSessionById(
-      payload.user,
-      payload.sessionId,
+    const result = await this.authSessionService.revokeSessionById(
+      user,
+      sessionId,
     );
-  }
-
-  @MessagePattern(AUTH_PATTERNS.VALIDATE_ACCESS_TOKEN)
-  async validateAccessToken(
-    @Payload() payload: { token: string },
-  ): Promise<AuthenticatedUser> {
-    if (!payload.token) {
-      throw new UnauthorizedException('Access token is missing');
+    if (sessionId === user.sid) {
+      clearRefreshTokenCookie(res, this.configService);
     }
-
-    let decoded;
-    try {
-      decoded = await this.jwtTokenService.verifyAccessToken(payload.token);
-    } catch {
-      throw new UnauthorizedException('Invalid or expired access token');
-    }
-
-    return this.jwtAccessStrategy.validate(decoded);
-  }
-
-  @MessagePattern(AUTH_PATTERNS.CHECK_PERMISSIONS)
-  async checkPermissions(
-    @Payload() payload: { userId: string; requiredPermissions: string[] },
-  ): Promise<{ allowed: boolean; permissions: string[] }> {
-    const effective = await this.permissionsService.getEffectivePermissionCodes(
-      payload.userId,
-    );
-    const allowed = payload.requiredPermissions.every((code) =>
-      effective.has(code),
-    );
-    return {
-      allowed,
-      permissions: Array.from(effective),
-    };
+    return result;
   }
 }
