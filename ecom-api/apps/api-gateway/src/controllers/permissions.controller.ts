@@ -18,12 +18,11 @@ import {
 import {
   RequirePermissions,
   ResponseMessage,
-} from '../common/decorators/index';
-import { GatewayPermissionsGuard } from '../common/guards/gateway-permissions.guard';
-import { GatewayRolesGuard } from '../common/guards/gateway-roles.guard';
+} from '@app/common';
+import { PermissionGuard, RoleGuard } from '@app/common';
 import { sendRpc } from '../common/utils/rpc-client.util';
 
-@UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+@UseGuards(RoleGuard, PermissionGuard)
 @Controller('permissions')
 export class GatewayPermissionsController {
   constructor(

@@ -5,9 +5,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ApiGatewayController } from './api-gateway.controller.js';
 import { ApiGatewayService } from './api-gateway.service.js';
 import { AUTH_SERVICE_CLIENT } from './common/constants/services.constants.js';
-import { GatewayAuthGuard } from './common/guards/gateway-auth.guard.js';
-import { GatewayPermissionsGuard } from './common/guards/gateway-permissions.guard.js';
-import { GatewayRolesGuard } from './common/guards/gateway-roles.guard.js';
+import { AuthGuard, PermissionGuard, RoleGuard } from '@app/common';
 import { ResponseTransformInterceptor } from './common/interceptors/response-transform.interceptor.js';
 import {
   validateGatewayEnv,
@@ -48,11 +46,11 @@ import { GatewayUsersController } from './controllers/users.controller.js';
   ],
   providers: [
     ApiGatewayService,
-    GatewayRolesGuard,
-    GatewayPermissionsGuard,
+    RoleGuard,
+    PermissionGuard,
     {
       provide: APP_GUARD,
-      useClass: GatewayAuthGuard,
+      useClass: AuthGuard,
     },
     {
       provide: APP_INTERCEPTOR,

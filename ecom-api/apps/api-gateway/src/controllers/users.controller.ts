@@ -25,9 +25,8 @@ import {
   RequirePermissions,
   ResponseMessage,
   Roles,
-} from '../common/decorators/index';
-import { GatewayPermissionsGuard } from '../common/guards/gateway-permissions.guard';
-import { GatewayRolesGuard } from '../common/guards/gateway-roles.guard';
+} from '@app/common';
+import { PermissionGuard, RoleGuard } from '@app/common';
 import type { AuthenticatedUser } from '../common/interfaces/api.interface';
 import { sendRpc } from '../common/utils/rpc-client.util';
 
@@ -37,7 +36,7 @@ export class GatewayUsersController {
     @Inject(AUTH_SERVICE_CLIENT) private readonly authClient: ClientProxy,
   ) {}
 
-  @UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+  @UseGuards(RoleGuard, PermissionGuard)
   @Roles(SYSTEM_ROLE_CODES.ADMIN, SYSTEM_ROLE_CODES.SUPER_ADMIN)
   @RequirePermissions(USER_PERMISSION_CODES.READ)
   @Get()
@@ -78,7 +77,7 @@ export class GatewayUsersController {
     });
   }
 
-  @UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+  @UseGuards(RoleGuard, PermissionGuard)
   @RequirePermissions(PERMISSION_CODES.USERS_READ_PERMISSIONS)
   @Get(':userId/permissions')
   @ResponseMessage('User permissions retrieved successfully')
@@ -92,7 +91,7 @@ export class GatewayUsersController {
     });
   }
 
-  @UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+  @UseGuards(RoleGuard, PermissionGuard)
   @RequirePermissions(PERMISSION_CODES.USERS_MANAGE_PERMISSIONS)
   @Post(':userId/permissions')
   @ResponseMessage('User permission updated successfully')
@@ -108,7 +107,7 @@ export class GatewayUsersController {
     });
   }
 
-  @UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+  @UseGuards(RoleGuard, PermissionGuard)
   @RequirePermissions(PERMISSION_CODES.PRODUCTS_READ)
   @Post('/list')
   @ResponseMessage('User list fetched successfully')

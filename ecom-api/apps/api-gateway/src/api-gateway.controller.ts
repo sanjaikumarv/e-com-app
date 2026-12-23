@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiGatewayService } from './api-gateway.service.js';
-import { Public } from './common/decorators/index.js';
+import { Public } from '@app/common';
 
 @Controller()
 export class ApiGatewayController {

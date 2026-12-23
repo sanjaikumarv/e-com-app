@@ -27,13 +27,10 @@ import {
   Public,
   RequirePermissions,
   ResponseMessage,
-} from '../common/decorators/index';
-import { GatewayPermissionsGuard } from '../common/guards/gateway-permissions.guard';
-import { GatewayRolesGuard } from '../common/guards/gateway-roles.guard';
-import type {
-  AuthenticatedUser,
-  AuthTokensResponse,
-} from '../common/interfaces/api.interface';
+  PermissionGuard,
+  RoleGuard,
+} from '@app/common';
+import type { AuthenticatedUser, AuthTokensResponse } from '@app/common';
 import {
   clearRefreshTokenCookie,
   extractRefreshToken,
@@ -102,7 +99,7 @@ export class GatewayAuthController {
     return result;
   }
 
-  @UseGuards(GatewayRolesGuard, GatewayPermissionsGuard)
+  @UseGuards(RoleGuard, PermissionGuard)
   @RequirePermissions(PERMISSION_CODES.SELLER_STAFF_CREATE)
   @Post('seller/staff')
   @ResponseMessage('Seller staff created successfully')

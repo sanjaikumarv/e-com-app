@@ -9,7 +9,7 @@ import {
   RESPONSE_MESSAGE_KEY,
   ROLES_KEY,
 } from '../constants/auth.constants';
-import type { AuthenticatedUser } from '../interfaces/api.interface';
+import type { AuthenticatedUser } from '../interfaces/authenticated-user.interface';
 
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
 
