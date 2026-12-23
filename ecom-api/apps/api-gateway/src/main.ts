@@ -2,9 +2,9 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
-import { ApiGatewayModule } from './api-gateway.module.js';
-import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
-import type { GatewayEnv } from './config/env.schema.js';
+import { ApiGatewayModule } from './api-gateway.module';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import type { GatewayEnv } from './config/env.schema';
 
 async function bootstrap() {
   const app = await NestFactory.create(ApiGatewayModule);

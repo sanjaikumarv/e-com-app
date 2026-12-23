@@ -1,6 +1,6 @@
-import type { AxiosRequestConfig } from 'axios';
-import type { ApiResponse } from '@/src/types';
-import { axiosInstance } from './axios-client';
+import type { AxiosRequestConfig } from "axios";
+import type { ApiResponse } from "@/src/types";
+import { axiosInstance } from "./axios-client";
 
 export async function fetcher<TResponse>(
   url: string,

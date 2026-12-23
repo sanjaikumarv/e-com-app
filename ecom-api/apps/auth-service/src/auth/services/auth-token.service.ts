@@ -80,20 +80,15 @@ export class AuthTokenService {
 
     await this.redisService.del(CacheKeys.userActiveSessions(input.userId));
 
-    return this.buildResponse(
-      accessToken,
-      refreshToken,
-      session.id,
-      {
-        id: input.userId,
-        email: input.email,
-        phone: input.phone,
-        status: input.status,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        roles: input.roles,
-      },
-    );
+    return this.buildResponse(accessToken, refreshToken, session.id, {
+      id: input.userId,
+      email: input.email,
+      phone: input.phone,
+      status: input.status,
+      firstName: input.firstName,
+      lastName: input.lastName,
+      roles: input.roles,
+    });
   }
 
   async refresh(refreshUser: RefreshTokenUser): Promise<AuthTokensResponseDto> {
@@ -194,15 +189,20 @@ export class AuthTokenService {
       CacheKeys.userActiveSessions(user.id),
     );
 
-    return this.buildResponse(accessToken, refreshToken, existingToken.sessionId, {
-      id: user.id,
-      email: user.email,
-      phone: user.phone,
-      status: user.status,
-      firstName: user.profile?.firstName ?? null,
-      lastName: user.profile?.lastName ?? null,
-      roles,
-    });
+    return this.buildResponse(
+      accessToken,
+      refreshToken,
+      existingToken.sessionId,
+      {
+        id: user.id,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        firstName: user.profile?.firstName ?? null,
+        lastName: user.profile?.lastName ?? null,
+        roles,
+      },
+    );
   }
 
   private buildResponse(

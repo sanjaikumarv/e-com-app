@@ -1,11 +1,11 @@
-import type { NavigationItem } from '@/src/types';
+import type { NavigationItem } from "@/src/types";
 
 export const ROLE_CODES = {
-  CUSTOMER: 'CUSTOMER',
-  SELLER: 'SELLER',
-  SELLER_STAFF: 'SELLER_STAFF',
-  ADMIN: 'ADMIN',
-  SUPER_ADMIN: 'SUPER_ADMIN',
+  CUSTOMER: "CUSTOMER",
+  SELLER: "SELLER",
+  SELLER_STAFF: "SELLER_STAFF",
+  ADMIN: "ADMIN",
+  SUPER_ADMIN: "SUPER_ADMIN",
 } as const;
 
 export type RoleCode = (typeof ROLE_CODES)[keyof typeof ROLE_CODES];
@@ -19,18 +19,13 @@ export const ROLE_PRIORITY: readonly RoleCode[] = [
 ];
 
 export const APP_ROUTES = {
-  HOME: '/',
-  LOGIN: '/login',
-  REGISTER: '/register',
-  REGISTER_CUSTOMER: '/register/customer',
-  REGISTER_SELLER: '/register/seller',
-  FORGOT_PASSWORD: '/forgot-password',
-  RESET_PASSWORD: '/reset-password',
-  CUSTOMER_DASHBOARD: '/customer/dashboard',
-  SELLER_DASHBOARD: '/seller/dashboard',
-  SELLER_STAFF_DASHBOARD: '/seller-staff/dashboard',
-  ADMIN_DASHBOARD: '/admin/dashboard',
-  SUPER_ADMIN_DASHBOARD: '/super-admin/dashboard',
+  HOME: "/",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  REGISTER_CUSTOMER: "/register/customer",
+  REGISTER_SELLER: "/register/seller",
+  FORGOT_PASSWORD: "/forgot-password",
+  RESET_PASSWORD: "/reset-password",
 } as const;
 
 export const BASE_ROUTES = {
@@ -44,19 +39,54 @@ export const BASE_ROUTES = {
 } as const;
 
 export const USER_ROLE_REDIRECT: Record<RoleCode, string> = {
-  [ROLE_CODES.CUSTOMER]: '/customer',
-  [ROLE_CODES.SELLER]: '/seller',
-  [ROLE_CODES.SELLER_STAFF]: '/seller-staff',
-  [ROLE_CODES.ADMIN]: '/admin',
-  [ROLE_CODES.SUPER_ADMIN]: '/super-admin',
+  [ROLE_CODES.CUSTOMER]: "/customer",
+  [ROLE_CODES.SELLER]: "/seller",
+  [ROLE_CODES.SELLER_STAFF]: "/seller-staff",
+  [ROLE_CODES.ADMIN]: "/admin",
+  [ROLE_CODES.SUPER_ADMIN]: "/super-admin",
+};
+
+const CUSTOMER_ROUTES = {
+  DASHBOARD: "/customer/dashboard",
+  ACTIVE_SESSIONS: "/customer/sessions",
+  MY_PROFILE: "/customer/profile",
+};
+
+const SELLER_ROUTES = {
+  DASHBOARD: "/seller/dashboard",
+  STAFF: "/seller/staff",
+  ACTIVE_SESSIONS: "/seller/sessions",
+  MY_PROFILE: "/seller/profile",
+};
+
+const SELLER_STAFF_ROUTES = {
+  DASHBOARD: "/seller-staff/dashboard",
+  ACTIVE_SESSIONS: "/seller-staff/sessions",
+  MY_PROFILE: "/seller-staff/profile",
+};
+
+const ADMIN_ROUTES = {
+  DASHBOARD: "/admin/dashboard",
+  USERS: "/admin/users",
+  RBAC: "/admin/rbac",
+  SESSIONS: "/admin/sessions",
+  PROFILE: "/admin/profile",
+};
+
+const SUPER_ADMIN_ROUTES = {
+  DASHBOARD: "/super-admin/dashboard",
+  USERS: "/super-admin/users",
+  RBAC: "/super-admin/rbac",
+  SESSIONS: "/super-admin/sessions",
+  PROFILE: "/super-admin/profile",
 };
 
 export const LOGIN_REDIRECT_ROUTES: Record<RoleCode, string> = {
-  [ROLE_CODES.CUSTOMER]: APP_ROUTES.CUSTOMER_DASHBOARD,
-  [ROLE_CODES.SELLER]: APP_ROUTES.SELLER_DASHBOARD,
-  [ROLE_CODES.SELLER_STAFF]: APP_ROUTES.SELLER_STAFF_DASHBOARD,
-  [ROLE_CODES.ADMIN]: APP_ROUTES.ADMIN_DASHBOARD,
-  [ROLE_CODES.SUPER_ADMIN]: APP_ROUTES.SUPER_ADMIN_DASHBOARD,
+  [ROLE_CODES.CUSTOMER]: CUSTOMER_ROUTES.DASHBOARD,
+  [ROLE_CODES.SELLER]: SELLER_ROUTES.DASHBOARD,
+  [ROLE_CODES.SELLER_STAFF]: SELLER_STAFF_ROUTES.DASHBOARD,
+  [ROLE_CODES.ADMIN]: ADMIN_ROUTES.DASHBOARD,
+  [ROLE_CODES.SUPER_ADMIN]: SUPER_ADMIN_ROUTES.DASHBOARD,
 };
 
 export const DEFAULT_ROUTES: readonly string[] = [
@@ -71,49 +101,69 @@ export const DEFAULT_ROUTES: readonly string[] = [
 
 export const NAVIGATION_OPTIONS: Record<RoleCode, NavigationItem[]> = {
   [ROLE_CODES.CUSTOMER]: [
-    { label: 'Dashboard', href: '/customer/dashboard', icon: 'dashboard' },
-    { label: 'Active Sessions', href: '/customer/sessions', icon: 'sessions' },
-    { label: 'My Profile', href: '/customer/profile', icon: 'profile' },
+    { label: "Dashboard", href: CUSTOMER_ROUTES.DASHBOARD, icon: "dashboard" },
+    {
+      label: "Active Sessions",
+      href: CUSTOMER_ROUTES.ACTIVE_SESSIONS,
+      icon: "sessions",
+    },
+    { label: "My Profile", href: CUSTOMER_ROUTES.MY_PROFILE, icon: "profile" },
   ],
   [ROLE_CODES.SELLER]: [
-    { label: 'Dashboard', href: '/seller/dashboard', icon: 'dashboard' },
-    { label: 'Staff', href: '/seller/staff', icon: 'staff' },
-    { label: 'Active Sessions', href: '/seller/sessions', icon: 'sessions' },
-    { label: 'My Profile', href: '/seller/profile', icon: 'profile' },
+    { label: "Dashboard", href: SELLER_ROUTES.DASHBOARD, icon: "dashboard" },
+    { label: "Staff", href: SELLER_ROUTES.STAFF, icon: "staff" },
+    {
+      label: "Active Sessions",
+      href: SELLER_ROUTES.ACTIVE_SESSIONS,
+      icon: "sessions",
+    },
+    { label: "My Profile", href: SELLER_ROUTES.MY_PROFILE, icon: "profile" },
   ],
   [ROLE_CODES.SELLER_STAFF]: [
     {
-      label: 'Dashboard',
-      href: '/seller-staff/dashboard',
-      icon: 'dashboard',
+      label: "Dashboard",
+      href: SELLER_STAFF_ROUTES.DASHBOARD,
+      icon: "dashboard",
     },
     {
-      label: 'Active Sessions',
-      href: '/seller-staff/sessions',
-      icon: 'sessions',
+      label: "Active Sessions",
+      href: SELLER_STAFF_ROUTES.ACTIVE_SESSIONS,
+      icon: "sessions",
     },
-    { label: 'My Profile', href: '/seller-staff/profile', icon: 'profile' },
+    {
+      label: "My Profile",
+      href: SELLER_STAFF_ROUTES.MY_PROFILE,
+      icon: "profile",
+    },
   ],
   [ROLE_CODES.ADMIN]: [
-    { label: 'Dashboard', href: '/admin/dashboard', icon: 'dashboard' },
-    { label: 'Users', href: '/admin/users', icon: 'users' },
-    { label: 'Roles & Permissions', href: '/admin/rbac', icon: 'rbac' },
-    { label: 'Active Sessions', href: '/admin/sessions', icon: 'sessions' },
-    { label: 'My Profile', href: '/admin/profile', icon: 'profile' },
+    { label: "Dashboard", href: ADMIN_ROUTES.DASHBOARD, icon: "dashboard" },
+    { label: "Users", href: ADMIN_ROUTES.USERS, icon: "users" },
+    { label: "Roles & Permissions", href: ADMIN_ROUTES.RBAC, icon: "rbac" },
+    { label: "Active Sessions", href: ADMIN_ROUTES.SESSIONS, icon: "sessions" },
+    { label: "My Profile", href: "/admin/profile", icon: "profile" },
   ],
   [ROLE_CODES.SUPER_ADMIN]: [
     {
-      label: 'Dashboard',
-      href: '/super-admin/dashboard',
-      icon: 'dashboard',
+      label: "Dashboard",
+      href: SUPER_ADMIN_ROUTES.DASHBOARD,
+      icon: "dashboard",
     },
-    { label: 'Users', href: '/super-admin/users', icon: 'users' },
-    { label: 'Roles & Permissions', href: '/super-admin/rbac', icon: 'rbac' },
+    { label: "Users", href: SUPER_ADMIN_ROUTES.USERS, icon: "users" },
     {
-      label: 'Active Sessions',
-      href: '/super-admin/sessions',
-      icon: 'sessions',
+      label: "Roles & Permissions",
+      href: SUPER_ADMIN_ROUTES.RBAC,
+      icon: "rbac",
     },
-    { label: 'My Profile', href: '/super-admin/profile', icon: 'profile' },
+    {
+      label: "Active Sessions",
+      href: SUPER_ADMIN_ROUTES.SESSIONS,
+      icon: "sessions",
+    },
+    {
+      label: "My Profile",
+      href: SUPER_ADMIN_ROUTES.PROFILE,
+      icon: "profile",
+    },
   ],
 };

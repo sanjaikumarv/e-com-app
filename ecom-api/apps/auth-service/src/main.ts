@@ -1,29 +1,31 @@
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { Transport, type MicroserviceOptions } from '@nestjs/microservices';
+import { Transport } from '@nestjs/microservices';
 import { AuthModule } from './auth/auth.module.js';
-import { RpcExceptionsFilter } from './common/filters/rpc-exceptions.filter.js';
+import { RpcExceptionsFilter } from './common/filters/rpc-exceptions.filter';
+import { ConfigService } from '@nestjs/config';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
-  const host = process.env.AUTH_SERVICE_HOST ?? '127.0.0.1';
-  const port = Number(process.env.AUTH_SERVICE_PORT ?? 4001);
-
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
-    AuthModule,
-    {
-      transport: Transport.TCP,
-      options: {
-        host,
-        port,
-      },
+  const app = await NestFactory.create(AuthModule);
+  const configService = app.get(ConfigService);
+  const tcpHost = configService.get('TCP_HOST');
+  const tcpPort = configService.get('TCP_PORT');
+  app.connectMicroservice({
+    transport: Transport.TCP,
+    options: {
+      host: tcpHost,
+      port: tcpPort,
     },
-  );
+  });
+  app.use(cookieParser());
 
   app.useGlobalFilters(new RpcExceptionsFilter());
+  app.useLogger(app.get(Logger));
 
-  await app.listen();
+  await app.listen(configService.get('PORT') as number);
   Logger.log(
-    `Auth microservice is listening on TCP ${host}:${port}`,
+    `Auth microservice is listening on TCP ${tcpHost}:${tcpPort}`,
     'AuthMicroservice',
   );
 }
