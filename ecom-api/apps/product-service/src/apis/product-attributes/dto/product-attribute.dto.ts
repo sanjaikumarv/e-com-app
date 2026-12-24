@@ -1,17 +1,32 @@
-import { IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  ValidateIf,
+} from 'class-validator';
 
 export class CreateProductAttributeDto {
   @IsUUID()
   @IsNotEmpty()
   productId: string;
 
+  @IsOptional()
   @IsUUID()
+  attributeId?: string;
+
+  @ValidateIf((o: CreateProductAttributeDto) => !o.attributeId)
+  @IsString()
   @IsNotEmpty()
-  attributeId: string;
+  name?: string;
 
   @IsOptional()
   @IsUUID()
   attributeValueId?: string;
+
+  @IsOptional()
+  @IsString()
+  value?: string;
 
   @IsOptional()
   @IsString()

@@ -1,15 +1,29 @@
 import {
+  IsArray,
   IsBoolean,
   IsEnum,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Min,
+  ValidateIf,
+  ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { WeightUnit } from '../../../generated/prisma/client';
+
+export class VariantSpecInputDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  value: string;
+}
 
 export class CreateVariantDto {
   @IsUUID()
@@ -45,6 +59,21 @@ export class CreateVariantDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @IsOptional()
+  @IsArray()
+  @IsUUID(undefined, { each: true })
+  attributeValueIds?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => VariantSpecInputDto)
+  specs?: VariantSpecInputDto[];
+
+  @IsOptional()
+  @IsUrl()
+  imageUrl?: string;
 }
 
 export class UpdateVariantDto {
@@ -79,4 +108,35 @@ export class UpdateVariantDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @IsOptional()
+  @IsArray()
+  @IsUUID(undefined, { each: true })
+  attributeValueIds?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => VariantSpecInputDto)
+  specs?: VariantSpecInputDto[];
+
+  @IsOptional()
+  @IsUrl()
+  imageUrl?: string;
+}
+
+export class AssignVariantAttributeDto {
+  @IsOptional()
+  @IsUUID()
+  attributeValueId?: string;
+
+  @ValidateIf((o: AssignVariantAttributeDto) => !o.attributeValueId)
+  @IsString()
+  @IsNotEmpty()
+  name?: string;
+
+  @ValidateIf((o: AssignVariantAttributeDto) => !o.attributeValueId)
+  @IsString()
+  @IsNotEmpty()
+  value?: string;
 }

@@ -79,6 +79,7 @@ export class PermissionGuard implements CanActivate, OnModuleInit {
         const result = await firstValueFrom(
           this.authGrpcService.getUserPermissions({ userId: user.sub }),
         );
+        console.log('result', result);
         userPermissions = result?.permissions ?? [];
         if (this.redisService) {
           const ttl = Number(

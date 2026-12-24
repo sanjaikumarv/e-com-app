@@ -4,14 +4,18 @@ import {
   Injectable,
   NestInterceptor,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { RESPONSE_MESSAGE_KEY } from '../constants/auth.constants';
 import type { ApiResponse } from '../interfaces/authenticated-user.interface';
 
 @Injectable()
 export class ResponseInterceptor<T>
   implements NestInterceptor<T, ApiResponse<T>>
 {
+  constructor(private readonly reflector: Reflector = new Reflector()) {}
+
   intercept(
     context: ExecutionContext,
     next: CallHandler<T>,
@@ -19,6 +23,11 @@ export class ResponseInterceptor<T>
     if (context.getType() !== 'http') {
       return next.handle() as unknown as Observable<ApiResponse<T>>;
     }
+
+    const customMessage = this.reflector.getAllAndOverride<string>(
+      RESPONSE_MESSAGE_KEY,
+      [context.getHandler(), context.getClass()],
+    );
 
     return next.handle().pipe(
       map((res: unknown) => {
@@ -35,7 +44,7 @@ export class ResponseInterceptor<T>
           };
           return {
             success: typed.success ?? true,
-            message: typed.message,
+            message: customMessage ?? typed.message,
             data: typed.data,
           };
         }
@@ -48,14 +57,14 @@ export class ResponseInterceptor<T>
           const hasDataKeys = Object.keys(rest).length > 0;
           return {
             success: true,
-            message,
+            message: customMessage ?? message,
             data: (hasDataKeys ? rest : null) as T,
           };
         }
 
         return {
           success: true,
-          message: 'Success',
+          message: customMessage ?? 'Success',
           data: res as T,
         };
       }),

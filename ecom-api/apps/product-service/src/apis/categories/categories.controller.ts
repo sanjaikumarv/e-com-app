@@ -8,7 +8,12 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { PermissionGuard, Public, RequirePermissions } from '@app/common';
+import {
+  PermissionGuard,
+  Public,
+  RequirePermissions,
+  ResponseMessage,
+} from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { CATEGORY_PERMISSION_CODES } from '../../constants';
 import { CategoriesService } from './categories.service';
@@ -23,37 +28,40 @@ import {
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
-  @Public()
   @Post('list')
+  @ResponseMessage('Categories fetched successfully')
   list(@Body() dto: ListCategoriesDto) {
     return this.categoriesService.list(dto);
   }
 
-  @Public()
   @Get()
+  @ResponseMessage('Categories fetched successfully')
   findAll() {
     return this.categoriesService.findAll();
   }
 
-  @Public()
   @Get(':id')
+  @ResponseMessage('Category fetched successfully')
   findOne(@Param('id') id: string) {
     return this.categoriesService.findOne(id);
   }
 
   @Post()
+  @ResponseMessage('Category created successfully')
   @RequirePermissions(CATEGORY_PERMISSION_CODES.CREATE)
   create(@Body() data: CreateCategoryDto) {
     return this.categoriesService.create(data);
   }
 
   @Patch(':id')
+  @ResponseMessage('Category updated successfully')
   @RequirePermissions(CATEGORY_PERMISSION_CODES.UPDATE)
   update(@Param('id') id: string, @Body() data: UpdateCategoryDto) {
     return this.categoriesService.update(id, data);
   }
 
   @Delete(':id')
+  @ResponseMessage('Category deleted successfully')
   @RequirePermissions(CATEGORY_PERMISSION_CODES.DELETE)
   remove(@Param('id') id: string) {
     return this.categoriesService.remove(id);

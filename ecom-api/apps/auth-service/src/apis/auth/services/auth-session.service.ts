@@ -4,8 +4,10 @@ import type { AuthEnv } from '../../../config/env.schema';
 import type { AuthenticatedUser } from '../../../common/index';
 import type {
   ActiveSessionResponseDto,
+  ListSessionsQueryDto,
   LogoutCurrentDeviceDto,
   MessageResponseDto,
+  PaginatedSessionsResponseDto,
   RevokedSessionsResponseDto,
 } from '../../../dto/index';
 import { PrismaService } from '../../../prisma/prisma.service';
@@ -214,10 +216,17 @@ export class AuthSessionService {
     };
   }
 
-  listActiveSessions(
+  async listActiveSessions(
     user: AuthenticatedUser,
-  ): Promise<ActiveSessionResponseDto[]> {
-    return this.redisService.getOrSet(
+    query?: ListSessionsQueryDto,
+  ): Promise<PaginatedSessionsResponseDto> {
+    const page = query?.page ?? 1;
+    const limit = query?.limit ?? 10;
+    const skip = (page - 1) * limit;
+
+    const allSessions = await this.redisService.getOrSet<
+      ActiveSessionResponseDto[]
+    >(
       CacheKeys.userActiveSessions(user.sub),
       async () => {
         const sessions = await this.authSessionRepo.findActiveByUserId(
@@ -235,5 +244,19 @@ export class AuthSessionService {
       },
       this.sessionCacheTtlSec,
     );
+
+    const total = allSessions.length;
+    const items = allSessions.slice(skip, skip + limit);
+
+    return {
+      items,
+      pagination: {
+        per_page: limit,
+        page,
+        found: items.length,
+        total,
+        total_pages: Math.ceil(total / limit),
+      },
+    };
   }
 }

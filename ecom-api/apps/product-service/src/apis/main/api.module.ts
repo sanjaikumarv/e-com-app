@@ -27,6 +27,7 @@ import { VariantPricesController } from '../variant-prices/variant-prices.contro
 import { VariantPricesService } from '../variant-prices/variant-prices.service';
 import { VariantsController } from '../variants/variants.controller';
 import { VariantsService } from '../variants/variants.service';
+import { HealthController } from './health.controller';
 
 @Module({
   imports: [
@@ -52,6 +53,7 @@ import { VariantsService } from '../variants/variants.service';
     ]),
   ],
   controllers: [
+    HealthController,
     CategoriesController,
     BrandsController,
     AttributesController,

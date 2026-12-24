@@ -8,11 +8,13 @@ import SessionList from './session-list';
 export default function SessionsPanel() {
   const {
     sessions,
+    pagination,
     currentSessionId,
     isLoading,
     isLoggingOutOthers,
     revokingId,
     feedback,
+    setPage,
     refetch,
     handleRevokeSession,
     handleLogoutOtherDevices,
@@ -75,6 +77,8 @@ export default function SessionsPanel() {
 
       <SessionList
         sessions={sessions}
+        pagination={pagination}
+        onPageChange={setPage}
         currentSessionId={currentSessionId}
         isLoading={isLoading}
         revokingId={revokingId}

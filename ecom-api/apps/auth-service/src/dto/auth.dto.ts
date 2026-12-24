@@ -11,6 +11,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { UserStatus } from '../generated/prisma/client';
+import { PaginationQueryDto, type PaginationMetaDto } from './common.dto';
 
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
@@ -168,6 +169,13 @@ export interface ActiveSessionResponseDto {
   userAgent: string | null;
   expiresAt: Date;
   createdAt: Date;
+}
+
+export class ListSessionsQueryDto extends PaginationQueryDto {}
+
+export interface PaginatedSessionsResponseDto {
+  items: ActiveSessionResponseDto[];
+  pagination: PaginationMetaDto;
 }
 
 export interface CreatedStaffResponseDto {

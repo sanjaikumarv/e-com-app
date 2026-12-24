@@ -57,9 +57,9 @@ export const ModelName = {
   AttributeValue: 'AttributeValue',
   Product: 'Product',
   ProductStatusHistory: 'ProductStatusHistory',
-  ProductAttribute: 'ProductAttribute',
+  ProductAttributeValues: 'ProductAttributeValues',
   ProductVariant: 'ProductVariant',
-  VariantAttributeValue: 'VariantAttributeValue',
+  VariantAttributeValues: 'VariantAttributeValues',
   ProductImage: 'ProductImage',
   VariantImage: 'VariantImage',
   VarientPrice: 'VarientPrice'
@@ -179,17 +179,15 @@ export const ProductStatusHistoryScalarFieldEnum = {
 export type ProductStatusHistoryScalarFieldEnum = (typeof ProductStatusHistoryScalarFieldEnum)[keyof typeof ProductStatusHistoryScalarFieldEnum]
 
 
-export const ProductAttributeScalarFieldEnum = {
+export const ProductAttributeValuesScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
-  attributeId: 'attributeId',
   attributeValueId: 'attributeValueId',
-  customValue: 'customValue',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ProductAttributeScalarFieldEnum = (typeof ProductAttributeScalarFieldEnum)[keyof typeof ProductAttributeScalarFieldEnum]
+export type ProductAttributeValuesScalarFieldEnum = (typeof ProductAttributeValuesScalarFieldEnum)[keyof typeof ProductAttributeValuesScalarFieldEnum]
 
 
 export const ProductVariantScalarFieldEnum = {
@@ -209,14 +207,15 @@ export const ProductVariantScalarFieldEnum = {
 export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
 
 
-export const VariantAttributeValueScalarFieldEnum = {
+export const VariantAttributeValuesScalarFieldEnum = {
   id: 'id',
   variantId: 'variantId',
   attributeValueId: 'attributeValueId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type VariantAttributeValueScalarFieldEnum = (typeof VariantAttributeValueScalarFieldEnum)[keyof typeof VariantAttributeValueScalarFieldEnum]
+export type VariantAttributeValuesScalarFieldEnum = (typeof VariantAttributeValuesScalarFieldEnum)[keyof typeof VariantAttributeValuesScalarFieldEnum]
 
 
 export const ProductImageScalarFieldEnum = {

@@ -3,16 +3,22 @@
 import { useState } from "react";
 import { useDebounce } from "@/src/hooks";
 import type { Product, ProductStatus } from "@/src/types";
+import type { WizardSection } from "../product-listing-wizard";
+
+export type CatalogTab = "products" | "categories" | "brands" | "attributes";
 
 export function useProductsManagementState() {
+  const [activeTab, setActiveTab] = useState<CatalogTab>("products");
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
   const [statusFilter, setStatusFilter] = useState<ProductStatus | "">("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [brandFilter, setBrandFilter] = useState("");
   const [page, setPage] = useState(1);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [wizardOpen, setWizardOpen] = useState(false);
+  const [wizardProduct, setWizardProduct] = useState<Product | null>(null);
+  const [wizardSection, setWizardSection] = useState<WizardSection>("vital");
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -29,34 +35,50 @@ export function useProductsManagementState() {
     setPage(1);
   };
 
-  const openCreateModal = () => {
-    setEditingProduct(null);
-    setIsModalOpen(true);
+  const handleBrandChange = (value: string) => {
+    setBrandFilter(value);
+    setPage(1);
   };
 
-  const openEditModal = (product: Product) => {
-    setEditingProduct(product);
-    setIsModalOpen(true);
+  const openCreateWizard = () => {
+    setWizardProduct(null);
+    setWizardSection("vital");
+    setWizardOpen(true);
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
+  const openEditWizard = (
+    product: Product,
+    section: WizardSection = "vital",
+  ) => {
+    setWizardProduct(product);
+    setWizardSection(section);
+    setWizardOpen(true);
+  };
+
+  const closeWizard = () => {
+    setWizardOpen(false);
+    setWizardProduct(null);
   };
 
   return {
+    activeTab,
+    setActiveTab,
     search,
     debouncedSearch,
     statusFilter,
     categoryFilter,
+    brandFilter,
     page,
     setPage,
-    isModalOpen,
-    editingProduct,
+    wizardOpen,
+    wizardProduct,
+    wizardSection,
     handleSearchChange,
     handleStatusChange,
     handleCategoryChange,
-    openCreateModal,
-    openEditModal,
-    closeModal,
+    handleBrandChange,
+    openCreateWizard,
+    openEditWizard,
+    closeWizard,
   };
 }

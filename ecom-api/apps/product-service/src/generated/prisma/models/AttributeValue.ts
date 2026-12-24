@@ -233,8 +233,8 @@ export type AttributeValueWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AttributeValue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttributeValue"> | Date | string
   attribute?: Prisma.XOR<Prisma.AttributeScalarRelationFilter, Prisma.AttributeWhereInput>
-  productAttributes?: Prisma.ProductAttributeListRelationFilter
-  variantValues?: Prisma.VariantAttributeValueListRelationFilter
+  productAttributeValues?: Prisma.ProductAttributeValuesListRelationFilter
+  variantAttributeValues?: Prisma.VariantAttributeValuesListRelationFilter
 }
 
 export type AttributeValueOrderByWithRelationInput = {
@@ -246,8 +246,8 @@ export type AttributeValueOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   attribute?: Prisma.AttributeOrderByWithRelationInput
-  productAttributes?: Prisma.ProductAttributeOrderByRelationAggregateInput
-  variantValues?: Prisma.VariantAttributeValueOrderByRelationAggregateInput
+  productAttributeValues?: Prisma.ProductAttributeValuesOrderByRelationAggregateInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesOrderByRelationAggregateInput
 }
 
 export type AttributeValueWhereUniqueInput = Prisma.AtLeast<{
@@ -263,8 +263,8 @@ export type AttributeValueWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AttributeValue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttributeValue"> | Date | string
   attribute?: Prisma.XOR<Prisma.AttributeScalarRelationFilter, Prisma.AttributeWhereInput>
-  productAttributes?: Prisma.ProductAttributeListRelationFilter
-  variantValues?: Prisma.VariantAttributeValueListRelationFilter
+  productAttributeValues?: Prisma.ProductAttributeValuesListRelationFilter
+  variantAttributeValues?: Prisma.VariantAttributeValuesListRelationFilter
 }, "id" | "attributeId_value">
 
 export type AttributeValueOrderByWithAggregationInput = {
@@ -303,8 +303,8 @@ export type AttributeValueCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attribute: Prisma.AttributeCreateNestedOneWithoutValuesInput
-  productAttributes?: Prisma.ProductAttributeCreateNestedManyWithoutAttributeValueInput
-  variantValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesCreateNestedManyWithoutAttributeValueInput
 }
 
 export type AttributeValueUncheckedCreateInput = {
@@ -315,8 +315,8 @@ export type AttributeValueUncheckedCreateInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedCreateNestedManyWithoutAttributeValueInput
-  variantValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
 }
 
 export type AttributeValueUpdateInput = {
@@ -327,8 +327,8 @@ export type AttributeValueUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attribute?: Prisma.AttributeUpdateOneRequiredWithoutValuesNestedInput
-  productAttributes?: Prisma.ProductAttributeUpdateManyWithoutAttributeValueNestedInput
-  variantValues?: Prisma.VariantAttributeValueUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUpdateManyWithoutAttributeValueNestedInput
 }
 
 export type AttributeValueUncheckedUpdateInput = {
@@ -339,8 +339,8 @@ export type AttributeValueUncheckedUpdateInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedUpdateManyWithoutAttributeValueNestedInput
-  variantValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
 }
 
 export type AttributeValueCreateManyInput = {
@@ -425,11 +425,6 @@ export type AttributeValueSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
-export type AttributeValueNullableScalarRelationFilter = {
-  is?: Prisma.AttributeValueWhereInput | null
-  isNot?: Prisma.AttributeValueWhereInput | null
-}
-
 export type AttributeValueScalarRelationFilter = {
   is?: Prisma.AttributeValueWhereInput
   isNot?: Prisma.AttributeValueWhereInput
@@ -477,34 +472,32 @@ export type AttributeValueUncheckedUpdateManyWithoutAttributeNestedInput = {
   deleteMany?: Prisma.AttributeValueScalarWhereInput | Prisma.AttributeValueScalarWhereInput[]
 }
 
-export type AttributeValueCreateNestedOneWithoutProductAttributesInput = {
-  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributesInput>
-  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutProductAttributesInput
+export type AttributeValueCreateNestedOneWithoutProductAttributeValuesInput = {
+  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributeValuesInput>
+  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutProductAttributeValuesInput
   connect?: Prisma.AttributeValueWhereUniqueInput
 }
 
-export type AttributeValueUpdateOneWithoutProductAttributesNestedInput = {
-  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributesInput>
-  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutProductAttributesInput
-  upsert?: Prisma.AttributeValueUpsertWithoutProductAttributesInput
-  disconnect?: Prisma.AttributeValueWhereInput | boolean
-  delete?: Prisma.AttributeValueWhereInput | boolean
+export type AttributeValueUpdateOneRequiredWithoutProductAttributeValuesNestedInput = {
+  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributeValuesInput>
+  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutProductAttributeValuesInput
+  upsert?: Prisma.AttributeValueUpsertWithoutProductAttributeValuesInput
   connect?: Prisma.AttributeValueWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AttributeValueUpdateToOneWithWhereWithoutProductAttributesInput, Prisma.AttributeValueUpdateWithoutProductAttributesInput>, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttributeValueUpdateToOneWithWhereWithoutProductAttributeValuesInput, Prisma.AttributeValueUpdateWithoutProductAttributeValuesInput>, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributeValuesInput>
 }
 
-export type AttributeValueCreateNestedOneWithoutVariantValuesInput = {
-  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantValuesInput>
-  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutVariantValuesInput
+export type AttributeValueCreateNestedOneWithoutVariantAttributeValuesInput = {
+  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantAttributeValuesInput>
+  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutVariantAttributeValuesInput
   connect?: Prisma.AttributeValueWhereUniqueInput
 }
 
-export type AttributeValueUpdateOneRequiredWithoutVariantValuesNestedInput = {
-  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantValuesInput>
-  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutVariantValuesInput
-  upsert?: Prisma.AttributeValueUpsertWithoutVariantValuesInput
+export type AttributeValueUpdateOneRequiredWithoutVariantAttributeValuesNestedInput = {
+  create?: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantAttributeValuesInput>
+  connectOrCreate?: Prisma.AttributeValueCreateOrConnectWithoutVariantAttributeValuesInput
+  upsert?: Prisma.AttributeValueUpsertWithoutVariantAttributeValuesInput
   connect?: Prisma.AttributeValueWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AttributeValueUpdateToOneWithWhereWithoutVariantValuesInput, Prisma.AttributeValueUpdateWithoutVariantValuesInput>, Prisma.AttributeValueUncheckedUpdateWithoutVariantValuesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttributeValueUpdateToOneWithWhereWithoutVariantAttributeValuesInput, Prisma.AttributeValueUpdateWithoutVariantAttributeValuesInput>, Prisma.AttributeValueUncheckedUpdateWithoutVariantAttributeValuesInput>
 }
 
 export type AttributeValueCreateWithoutAttributeInput = {
@@ -514,8 +507,8 @@ export type AttributeValueCreateWithoutAttributeInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  productAttributes?: Prisma.ProductAttributeCreateNestedManyWithoutAttributeValueInput
-  variantValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesCreateNestedManyWithoutAttributeValueInput
 }
 
 export type AttributeValueUncheckedCreateWithoutAttributeInput = {
@@ -525,8 +518,8 @@ export type AttributeValueUncheckedCreateWithoutAttributeInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedCreateNestedManyWithoutAttributeValueInput
-  variantValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
 }
 
 export type AttributeValueCreateOrConnectWithoutAttributeInput = {
@@ -568,7 +561,7 @@ export type AttributeValueScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AttributeValue"> | Date | string
 }
 
-export type AttributeValueCreateWithoutProductAttributesInput = {
+export type AttributeValueCreateWithoutProductAttributeValuesInput = {
   id?: string
   value: string
   displayValue?: string | null
@@ -576,10 +569,10 @@ export type AttributeValueCreateWithoutProductAttributesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attribute: Prisma.AttributeCreateNestedOneWithoutValuesInput
-  variantValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesCreateNestedManyWithoutAttributeValueInput
 }
 
-export type AttributeValueUncheckedCreateWithoutProductAttributesInput = {
+export type AttributeValueUncheckedCreateWithoutProductAttributeValuesInput = {
   id?: string
   attributeId: string
   value: string
@@ -587,26 +580,26 @@ export type AttributeValueUncheckedCreateWithoutProductAttributesInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  variantValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutAttributeValueInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
 }
 
-export type AttributeValueCreateOrConnectWithoutProductAttributesInput = {
+export type AttributeValueCreateOrConnectWithoutProductAttributeValuesInput = {
   where: Prisma.AttributeValueWhereUniqueInput
-  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributesInput>
+  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributeValuesInput>
 }
 
-export type AttributeValueUpsertWithoutProductAttributesInput = {
-  update: Prisma.XOR<Prisma.AttributeValueUpdateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributesInput>
-  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributesInput>
+export type AttributeValueUpsertWithoutProductAttributeValuesInput = {
+  update: Prisma.XOR<Prisma.AttributeValueUpdateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributeValuesInput>
+  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutProductAttributeValuesInput>
   where?: Prisma.AttributeValueWhereInput
 }
 
-export type AttributeValueUpdateToOneWithWhereWithoutProductAttributesInput = {
+export type AttributeValueUpdateToOneWithWhereWithoutProductAttributeValuesInput = {
   where?: Prisma.AttributeValueWhereInput
-  data: Prisma.XOR<Prisma.AttributeValueUpdateWithoutProductAttributesInput, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributesInput>
+  data: Prisma.XOR<Prisma.AttributeValueUpdateWithoutProductAttributeValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutProductAttributeValuesInput>
 }
 
-export type AttributeValueUpdateWithoutProductAttributesInput = {
+export type AttributeValueUpdateWithoutProductAttributeValuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   displayValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -614,10 +607,10 @@ export type AttributeValueUpdateWithoutProductAttributesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attribute?: Prisma.AttributeUpdateOneRequiredWithoutValuesNestedInput
-  variantValues?: Prisma.VariantAttributeValueUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUpdateManyWithoutAttributeValueNestedInput
 }
 
-export type AttributeValueUncheckedUpdateWithoutProductAttributesInput = {
+export type AttributeValueUncheckedUpdateWithoutProductAttributeValuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   attributeId?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
@@ -625,10 +618,10 @@ export type AttributeValueUncheckedUpdateWithoutProductAttributesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  variantValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
 }
 
-export type AttributeValueCreateWithoutVariantValuesInput = {
+export type AttributeValueCreateWithoutVariantAttributeValuesInput = {
   id?: string
   value: string
   displayValue?: string | null
@@ -636,10 +629,10 @@ export type AttributeValueCreateWithoutVariantValuesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attribute: Prisma.AttributeCreateNestedOneWithoutValuesInput
-  productAttributes?: Prisma.ProductAttributeCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesCreateNestedManyWithoutAttributeValueInput
 }
 
-export type AttributeValueUncheckedCreateWithoutVariantValuesInput = {
+export type AttributeValueUncheckedCreateWithoutVariantAttributeValuesInput = {
   id?: string
   attributeId: string
   value: string
@@ -647,26 +640,26 @@ export type AttributeValueUncheckedCreateWithoutVariantValuesInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedCreateNestedManyWithoutAttributeValueInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedCreateNestedManyWithoutAttributeValueInput
 }
 
-export type AttributeValueCreateOrConnectWithoutVariantValuesInput = {
+export type AttributeValueCreateOrConnectWithoutVariantAttributeValuesInput = {
   where: Prisma.AttributeValueWhereUniqueInput
-  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantValuesInput>
+  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantAttributeValuesInput>
 }
 
-export type AttributeValueUpsertWithoutVariantValuesInput = {
-  update: Prisma.XOR<Prisma.AttributeValueUpdateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutVariantValuesInput>
-  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantValuesInput>
+export type AttributeValueUpsertWithoutVariantAttributeValuesInput = {
+  update: Prisma.XOR<Prisma.AttributeValueUpdateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutVariantAttributeValuesInput>
+  create: Prisma.XOR<Prisma.AttributeValueCreateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedCreateWithoutVariantAttributeValuesInput>
   where?: Prisma.AttributeValueWhereInput
 }
 
-export type AttributeValueUpdateToOneWithWhereWithoutVariantValuesInput = {
+export type AttributeValueUpdateToOneWithWhereWithoutVariantAttributeValuesInput = {
   where?: Prisma.AttributeValueWhereInput
-  data: Prisma.XOR<Prisma.AttributeValueUpdateWithoutVariantValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutVariantValuesInput>
+  data: Prisma.XOR<Prisma.AttributeValueUpdateWithoutVariantAttributeValuesInput, Prisma.AttributeValueUncheckedUpdateWithoutVariantAttributeValuesInput>
 }
 
-export type AttributeValueUpdateWithoutVariantValuesInput = {
+export type AttributeValueUpdateWithoutVariantAttributeValuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
   displayValue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -674,10 +667,10 @@ export type AttributeValueUpdateWithoutVariantValuesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attribute?: Prisma.AttributeUpdateOneRequiredWithoutValuesNestedInput
-  productAttributes?: Prisma.ProductAttributeUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUpdateManyWithoutAttributeValueNestedInput
 }
 
-export type AttributeValueUncheckedUpdateWithoutVariantValuesInput = {
+export type AttributeValueUncheckedUpdateWithoutVariantAttributeValuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   attributeId?: Prisma.StringFieldUpdateOperationsInput | string
   value?: Prisma.StringFieldUpdateOperationsInput | string
@@ -685,7 +678,7 @@ export type AttributeValueUncheckedUpdateWithoutVariantValuesInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
 }
 
 export type AttributeValueCreateManyAttributeInput = {
@@ -704,8 +697,8 @@ export type AttributeValueUpdateWithoutAttributeInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productAttributes?: Prisma.ProductAttributeUpdateManyWithoutAttributeValueNestedInput
-  variantValues?: Prisma.VariantAttributeValueUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUpdateManyWithoutAttributeValueNestedInput
 }
 
 export type AttributeValueUncheckedUpdateWithoutAttributeInput = {
@@ -715,8 +708,8 @@ export type AttributeValueUncheckedUpdateWithoutAttributeInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productAttributes?: Prisma.ProductAttributeUncheckedUpdateManyWithoutAttributeValueNestedInput
-  variantValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutAttributeValueNestedInput
+  productAttributeValues?: Prisma.ProductAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
+  variantAttributeValues?: Prisma.VariantAttributeValuesUncheckedUpdateManyWithoutAttributeValueNestedInput
 }
 
 export type AttributeValueUncheckedUpdateManyWithoutAttributeInput = {
@@ -734,13 +727,13 @@ export type AttributeValueUncheckedUpdateManyWithoutAttributeInput = {
  */
 
 export type AttributeValueCountOutputType = {
-  productAttributes: number
-  variantValues: number
+  productAttributeValues: number
+  variantAttributeValues: number
 }
 
 export type AttributeValueCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  productAttributes?: boolean | AttributeValueCountOutputTypeCountProductAttributesArgs
-  variantValues?: boolean | AttributeValueCountOutputTypeCountVariantValuesArgs
+  productAttributeValues?: boolean | AttributeValueCountOutputTypeCountProductAttributeValuesArgs
+  variantAttributeValues?: boolean | AttributeValueCountOutputTypeCountVariantAttributeValuesArgs
 }
 
 /**
@@ -756,15 +749,15 @@ export type AttributeValueCountOutputTypeDefaultArgs<ExtArgs extends runtime.Typ
 /**
  * AttributeValueCountOutputType without action
  */
-export type AttributeValueCountOutputTypeCountProductAttributesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProductAttributeWhereInput
+export type AttributeValueCountOutputTypeCountProductAttributeValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductAttributeValuesWhereInput
 }
 
 /**
  * AttributeValueCountOutputType without action
  */
-export type AttributeValueCountOutputTypeCountVariantValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.VariantAttributeValueWhereInput
+export type AttributeValueCountOutputTypeCountVariantAttributeValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VariantAttributeValuesWhereInput
 }
 
 
@@ -777,8 +770,8 @@ export type AttributeValueSelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdAt?: boolean
   updatedAt?: boolean
   attribute?: boolean | Prisma.AttributeDefaultArgs<ExtArgs>
-  productAttributes?: boolean | Prisma.AttributeValue$productAttributesArgs<ExtArgs>
-  variantValues?: boolean | Prisma.AttributeValue$variantValuesArgs<ExtArgs>
+  productAttributeValues?: boolean | Prisma.AttributeValue$productAttributeValuesArgs<ExtArgs>
+  variantAttributeValues?: boolean | Prisma.AttributeValue$variantAttributeValuesArgs<ExtArgs>
   _count?: boolean | Prisma.AttributeValueCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attributeValue"]>
 
@@ -817,8 +810,8 @@ export type AttributeValueSelectScalar = {
 export type AttributeValueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attributeId" | "value" | "displayValue" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["attributeValue"]>
 export type AttributeValueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attribute?: boolean | Prisma.AttributeDefaultArgs<ExtArgs>
-  productAttributes?: boolean | Prisma.AttributeValue$productAttributesArgs<ExtArgs>
-  variantValues?: boolean | Prisma.AttributeValue$variantValuesArgs<ExtArgs>
+  productAttributeValues?: boolean | Prisma.AttributeValue$productAttributeValuesArgs<ExtArgs>
+  variantAttributeValues?: boolean | Prisma.AttributeValue$variantAttributeValuesArgs<ExtArgs>
   _count?: boolean | Prisma.AttributeValueCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttributeValueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -832,8 +825,8 @@ export type $AttributeValuePayload<ExtArgs extends runtime.Types.Extensions.Inte
   name: "AttributeValue"
   objects: {
     attribute: Prisma.$AttributePayload<ExtArgs>
-    productAttributes: Prisma.$ProductAttributePayload<ExtArgs>[]
-    variantValues: Prisma.$VariantAttributeValuePayload<ExtArgs>[]
+    productAttributeValues: Prisma.$ProductAttributeValuesPayload<ExtArgs>[]
+    variantAttributeValues: Prisma.$VariantAttributeValuesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1238,8 +1231,8 @@ readonly fields: AttributeValueFieldRefs;
 export interface Prisma__AttributeValueClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attribute<T extends Prisma.AttributeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttributeDefaultArgs<ExtArgs>>): Prisma.Prisma__AttributeClient<runtime.Types.Result.GetResult<Prisma.$AttributePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  productAttributes<T extends Prisma.AttributeValue$productAttributesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttributeValue$productAttributesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductAttributePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  variantValues<T extends Prisma.AttributeValue$variantValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttributeValue$variantValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantAttributeValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productAttributeValues<T extends Prisma.AttributeValue$productAttributeValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttributeValue$productAttributeValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductAttributeValuesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  variantAttributeValues<T extends Prisma.AttributeValue$variantAttributeValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttributeValue$variantAttributeValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantAttributeValuesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1677,51 +1670,51 @@ export type AttributeValueDeleteManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * AttributeValue.productAttributes
+ * AttributeValue.productAttributeValues
  */
-export type AttributeValue$productAttributesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type AttributeValue$productAttributeValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ProductAttribute
+   * Select specific fields to fetch from the ProductAttributeValues
    */
-  select?: Prisma.ProductAttributeSelect<ExtArgs> | null
+  select?: Prisma.ProductAttributeValuesSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ProductAttribute
+   * Omit specific fields from the ProductAttributeValues
    */
-  omit?: Prisma.ProductAttributeOmit<ExtArgs> | null
+  omit?: Prisma.ProductAttributeValuesOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProductAttributeInclude<ExtArgs> | null
-  where?: Prisma.ProductAttributeWhereInput
-  orderBy?: Prisma.ProductAttributeOrderByWithRelationInput | Prisma.ProductAttributeOrderByWithRelationInput[]
-  cursor?: Prisma.ProductAttributeWhereUniqueInput
+  include?: Prisma.ProductAttributeValuesInclude<ExtArgs> | null
+  where?: Prisma.ProductAttributeValuesWhereInput
+  orderBy?: Prisma.ProductAttributeValuesOrderByWithRelationInput | Prisma.ProductAttributeValuesOrderByWithRelationInput[]
+  cursor?: Prisma.ProductAttributeValuesWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProductAttributeScalarFieldEnum | Prisma.ProductAttributeScalarFieldEnum[]
+  distinct?: Prisma.ProductAttributeValuesScalarFieldEnum | Prisma.ProductAttributeValuesScalarFieldEnum[]
 }
 
 /**
- * AttributeValue.variantValues
+ * AttributeValue.variantAttributeValues
  */
-export type AttributeValue$variantValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type AttributeValue$variantAttributeValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the VariantAttributeValue
+   * Select specific fields to fetch from the VariantAttributeValues
    */
-  select?: Prisma.VariantAttributeValueSelect<ExtArgs> | null
+  select?: Prisma.VariantAttributeValuesSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the VariantAttributeValue
+   * Omit specific fields from the VariantAttributeValues
    */
-  omit?: Prisma.VariantAttributeValueOmit<ExtArgs> | null
+  omit?: Prisma.VariantAttributeValuesOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.VariantAttributeValueInclude<ExtArgs> | null
-  where?: Prisma.VariantAttributeValueWhereInput
-  orderBy?: Prisma.VariantAttributeValueOrderByWithRelationInput | Prisma.VariantAttributeValueOrderByWithRelationInput[]
-  cursor?: Prisma.VariantAttributeValueWhereUniqueInput
+  include?: Prisma.VariantAttributeValuesInclude<ExtArgs> | null
+  where?: Prisma.VariantAttributeValuesWhereInput
+  orderBy?: Prisma.VariantAttributeValuesOrderByWithRelationInput | Prisma.VariantAttributeValuesOrderByWithRelationInput[]
+  cursor?: Prisma.VariantAttributeValuesWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.VariantAttributeValueScalarFieldEnum | Prisma.VariantAttributeValueScalarFieldEnum[]
+  distinct?: Prisma.VariantAttributeValuesScalarFieldEnum | Prisma.VariantAttributeValuesScalarFieldEnum[]
 }
 
 /**

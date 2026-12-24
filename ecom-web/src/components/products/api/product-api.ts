@@ -1,17 +1,7 @@
-import {
-  ATTRIBUTES_ENDPOINTS,
-  BRANDS_ENDPOINTS,
-  CATEGORIES_ENDPOINTS,
-  PRODUCT_ATTRIBUTES_ENDPOINTS,
-  PRODUCT_IMAGES_ENDPOINTS,
-  PRODUCT_STATUSES_ENDPOINTS,
-  PRODUCTS_ENDPOINTS,
-  VARIANT_IMAGES_ENDPOINTS,
-  VARIANT_PRICES_ENDPOINTS,
-  VARIANTS_ENDPOINTS,
-} from "@/src/constants";
+import { PRODUCT_API_ENDPOINTS } from "@/src/constants";
 import { deleter, fetcher, mutator, updater } from "@/src/lib/api-functions";
 import type {
+  AssignVariantAttributePayload,
   Attribute,
   AttributeValue,
   Brand,
@@ -51,174 +41,218 @@ import type {
 export const productApi = {
   listProducts: (params: ListProductsParams = {}) =>
     mutator<ListProductsParams, PaginatedResponse<Product>>(
-      PRODUCTS_ENDPOINTS.LIST,
+      PRODUCT_API_ENDPOINTS.PRODUCTS.LIST,
       params,
     ),
-  getAllProducts: () => fetcher<Product[]>(PRODUCTS_ENDPOINTS.ROOT),
+  getAllProducts: () => fetcher<Product[]>(PRODUCT_API_ENDPOINTS.PRODUCTS.ROOT),
   getProductById: (id: string) =>
-    fetcher<Product>(PRODUCTS_ENDPOINTS.BY_ID(id)),
+    fetcher<Product>(PRODUCT_API_ENDPOINTS.PRODUCTS.BY_ID(id)),
   createProduct: (payload: CreateProductPayload) =>
-    mutator<CreateProductPayload, Product>(PRODUCTS_ENDPOINTS.ROOT, payload),
+    mutator<CreateProductPayload, Product>(
+      PRODUCT_API_ENDPOINTS.PRODUCTS.ROOT,
+      payload,
+    ),
   updateProduct: (id: string, payload: UpdateProductPayload) =>
     updater<UpdateProductPayload, Product>(
-      PRODUCTS_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.PRODUCTS.BY_ID(id),
       payload,
     ),
   deleteProduct: (id: string) =>
-    deleter<{ deleted: boolean }>(PRODUCTS_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(PRODUCT_API_ENDPOINTS.PRODUCTS.BY_ID(id)),
 };
 
 export const categoryApi = {
   listCategories: (params: ListCategoriesParams = {}) =>
     mutator<ListCategoriesParams, PaginatedResponse<Category>>(
-      CATEGORIES_ENDPOINTS.LIST,
+      PRODUCT_API_ENDPOINTS.CATEGORIES.LIST,
       params,
     ),
-  getAllCategories: () => fetcher<Category[]>(CATEGORIES_ENDPOINTS.ROOT),
+  getAllCategories: () =>
+    fetcher<Category[]>(PRODUCT_API_ENDPOINTS.CATEGORIES.ROOT),
   getCategoryById: (id: string) =>
-    fetcher<Category>(CATEGORIES_ENDPOINTS.BY_ID(id)),
+    fetcher<Category>(PRODUCT_API_ENDPOINTS.CATEGORIES.BY_ID(id)),
   createCategory: (payload: CreateCategoryPayload) =>
     mutator<CreateCategoryPayload, Category>(
-      CATEGORIES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.CATEGORIES.ROOT,
       payload,
     ),
   updateCategory: (id: string, payload: UpdateCategoryPayload) =>
     updater<UpdateCategoryPayload, Category>(
-      CATEGORIES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.CATEGORIES.BY_ID(id),
       payload,
     ),
   deleteCategory: (id: string) =>
-    deleter<{ deleted: boolean }>(CATEGORIES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(PRODUCT_API_ENDPOINTS.CATEGORIES.BY_ID(id)),
 };
 
 export const brandApi = {
-  getAllBrands: () => fetcher<Brand[]>(BRANDS_ENDPOINTS.ROOT),
-  getBrandById: (id: string) => fetcher<Brand>(BRANDS_ENDPOINTS.BY_ID(id)),
+  getAllBrands: () => fetcher<Brand[]>(PRODUCT_API_ENDPOINTS.BRANDS.ROOT),
+  getBrandById: (id: string) =>
+    fetcher<Brand>(PRODUCT_API_ENDPOINTS.BRANDS.BY_ID(id)),
   createBrand: (payload: CreateBrandPayload) =>
-    mutator<CreateBrandPayload, Brand>(BRANDS_ENDPOINTS.ROOT, payload),
+    mutator<CreateBrandPayload, Brand>(
+      PRODUCT_API_ENDPOINTS.BRANDS.ROOT,
+      payload,
+    ),
   updateBrand: (id: string, payload: UpdateBrandPayload) =>
-    updater<UpdateBrandPayload, Brand>(BRANDS_ENDPOINTS.BY_ID(id), payload),
+    updater<UpdateBrandPayload, Brand>(
+      PRODUCT_API_ENDPOINTS.BRANDS.BY_ID(id),
+      payload,
+    ),
   deleteBrand: (id: string) =>
-    deleter<{ deleted: boolean }>(BRANDS_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(PRODUCT_API_ENDPOINTS.BRANDS.BY_ID(id)),
 };
 
 export const attributeApi = {
-  getAllAttributes: () => fetcher<Attribute[]>(ATTRIBUTES_ENDPOINTS.ROOT),
+  getAllAttributes: () =>
+    fetcher<Attribute[]>(PRODUCT_API_ENDPOINTS.ATTRIBUTES.ROOT),
   getAttributeById: (id: string) =>
-    fetcher<Attribute>(ATTRIBUTES_ENDPOINTS.BY_ID(id)),
+    fetcher<Attribute>(PRODUCT_API_ENDPOINTS.ATTRIBUTES.BY_ID(id)),
   createAttribute: (payload: CreateAttributePayload) =>
     mutator<CreateAttributePayload, Attribute>(
-      ATTRIBUTES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.ATTRIBUTES.ROOT,
       payload,
     ),
   updateAttribute: (id: string, payload: UpdateAttributePayload) =>
     updater<UpdateAttributePayload, Attribute>(
-      ATTRIBUTES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.ATTRIBUTES.BY_ID(id),
       payload,
     ),
   deleteAttribute: (id: string) =>
-    deleter<{ deleted: boolean }>(ATTRIBUTES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(PRODUCT_API_ENDPOINTS.ATTRIBUTES.BY_ID(id)),
   addAttributeValue: (id: string, payload: CreateAttributeValuePayload) =>
     mutator<CreateAttributeValuePayload, AttributeValue>(
-      ATTRIBUTES_ENDPOINTS.VALUES(id),
+      PRODUCT_API_ENDPOINTS.ATTRIBUTES.VALUES(id),
       payload,
     ),
 };
 
 export const variantApi = {
   getByProduct: (productId: string) =>
-    fetcher<ProductVariant[]>(VARIANTS_ENDPOINTS.BY_PRODUCT(productId)),
-  getById: (id: string) => fetcher<ProductVariant>(VARIANTS_ENDPOINTS.BY_ID(id)),
+    fetcher<ProductVariant[]>(
+      PRODUCT_API_ENDPOINTS.VARIANTS.BY_PRODUCT(productId),
+    ),
+  getById: (id: string) =>
+    fetcher<ProductVariant>(PRODUCT_API_ENDPOINTS.VARIANTS.BY_ID(id)),
   create: (payload: CreateVariantPayload) =>
     mutator<CreateVariantPayload, ProductVariant>(
-      VARIANTS_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.VARIANTS.ROOT,
       payload,
     ),
   update: (id: string, payload: UpdateVariantPayload) =>
     updater<UpdateVariantPayload, ProductVariant>(
-      VARIANTS_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.VARIANTS.BY_ID(id),
       payload,
     ),
+  assignAttribute: (id: string, payload: AssignVariantAttributePayload) =>
+    mutator<AssignVariantAttributePayload, ProductVariant>(
+      PRODUCT_API_ENDPOINTS.VARIANTS.ATTRIBUTES(id),
+      payload,
+    ),
+  removeAttribute: (id: string, attributeValueId: string) =>
+    deleter<ProductVariant>(
+      PRODUCT_API_ENDPOINTS.VARIANTS.REMOVE_ATTRIBUTE(id, attributeValueId),
+    ),
   delete: (id: string) =>
-    deleter<{ deleted: boolean }>(VARIANTS_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(PRODUCT_API_ENDPOINTS.VARIANTS.BY_ID(id)),
 };
 
 export const variantPriceApi = {
   getByProduct: (productId: string) =>
-    fetcher<VariantPrice[]>(VARIANT_PRICES_ENDPOINTS.BY_PRODUCT(productId)),
+    fetcher<VariantPrice[]>(
+      PRODUCT_API_ENDPOINTS.VARIANT_PRICES.BY_PRODUCT(productId),
+    ),
   getByVariant: (variantId: string) =>
-    fetcher<VariantPrice[]>(VARIANT_PRICES_ENDPOINTS.BY_VARIANT(variantId)),
+    fetcher<VariantPrice[]>(
+      PRODUCT_API_ENDPOINTS.VARIANT_PRICES.BY_VARIANT(variantId),
+    ),
   create: (payload: CreateVariantPricePayload) =>
     mutator<CreateVariantPricePayload, VariantPrice>(
-      VARIANT_PRICES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.VARIANT_PRICES.ROOT,
       payload,
     ),
   update: (id: string, payload: UpdateVariantPricePayload) =>
     updater<UpdateVariantPricePayload, VariantPrice>(
-      VARIANT_PRICES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.VARIANT_PRICES.BY_ID(id),
       payload,
     ),
   delete: (id: string) =>
-    deleter<{ deleted: boolean }>(VARIANT_PRICES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(
+      PRODUCT_API_ENDPOINTS.VARIANT_PRICES.BY_ID(id),
+    ),
 };
 
 export const productImageApi = {
   getByProduct: (productId: string) =>
-    fetcher<ProductImage[]>(PRODUCT_IMAGES_ENDPOINTS.BY_PRODUCT(productId)),
+    fetcher<ProductImage[]>(
+      PRODUCT_API_ENDPOINTS.PRODUCT_IMAGES.BY_PRODUCT(productId),
+    ),
   create: (payload: CreateProductImagePayload) =>
     mutator<CreateProductImagePayload, ProductImage>(
-      PRODUCT_IMAGES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.PRODUCT_IMAGES.ROOT,
       payload,
     ),
   update: (id: string, payload: UpdateProductImagePayload) =>
     updater<UpdateProductImagePayload, ProductImage>(
-      PRODUCT_IMAGES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.PRODUCT_IMAGES.BY_ID(id),
       payload,
     ),
   delete: (id: string) =>
-    deleter<{ deleted: boolean }>(PRODUCT_IMAGES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(
+      PRODUCT_API_ENDPOINTS.PRODUCT_IMAGES.BY_ID(id),
+    ),
 };
 
 export const variantImageApi = {
   getByVariant: (variantId: string) =>
-    fetcher<VariantImage[]>(VARIANT_IMAGES_ENDPOINTS.BY_VARIANT(variantId)),
+    fetcher<VariantImage[]>(
+      PRODUCT_API_ENDPOINTS.VARIANT_IMAGES.BY_VARIANT(variantId),
+    ),
   create: (payload: CreateVariantImagePayload) =>
     mutator<CreateVariantImagePayload, VariantImage>(
-      VARIANT_IMAGES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.VARIANT_IMAGES.ROOT,
       payload,
     ),
   update: (id: string, payload: UpdateVariantImagePayload) =>
     updater<UpdateVariantImagePayload, VariantImage>(
-      VARIANT_IMAGES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.VARIANT_IMAGES.BY_ID(id),
       payload,
     ),
   delete: (id: string) =>
-    deleter<{ deleted: boolean }>(VARIANT_IMAGES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(
+      PRODUCT_API_ENDPOINTS.VARIANT_IMAGES.BY_ID(id),
+    ),
 };
 
 export const productAttributeApi = {
   getByProduct: (productId: string) =>
-    fetcher<ProductAttribute[]>(PRODUCT_ATTRIBUTES_ENDPOINTS.BY_PRODUCT(productId)),
+    fetcher<ProductAttribute[]>(
+      PRODUCT_API_ENDPOINTS.PRODUCT_ATTRIBUTES.BY_PRODUCT(productId),
+    ),
   create: (payload: CreateProductAttributePayload) =>
     mutator<CreateProductAttributePayload, ProductAttribute>(
-      PRODUCT_ATTRIBUTES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.PRODUCT_ATTRIBUTES.ROOT,
       payload,
     ),
   update: (id: string, payload: UpdateProductAttributePayload) =>
     updater<UpdateProductAttributePayload, ProductAttribute>(
-      PRODUCT_ATTRIBUTES_ENDPOINTS.BY_ID(id),
+      PRODUCT_API_ENDPOINTS.PRODUCT_ATTRIBUTES.BY_ID(id),
       payload,
     ),
   delete: (id: string) =>
-    deleter<{ deleted: boolean }>(PRODUCT_ATTRIBUTES_ENDPOINTS.BY_ID(id)),
+    deleter<{ deleted: boolean }>(
+      PRODUCT_API_ENDPOINTS.PRODUCT_ATTRIBUTES.BY_ID(id),
+    ),
 };
 
 export const productStatusApi = {
   getByProduct: (productId: string) =>
-    fetcher<ProductStatusHistory[]>(PRODUCT_STATUSES_ENDPOINTS.BY_PRODUCT(productId)),
+    fetcher<ProductStatusHistory[]>(
+      PRODUCT_API_ENDPOINTS.PRODUCT_STATUSES.BY_PRODUCT(productId),
+    ),
   create: (payload: CreateProductStatusPayload) =>
     mutator<CreateProductStatusPayload, ProductStatusHistory>(
-      PRODUCT_STATUSES_ENDPOINTS.ROOT,
+      PRODUCT_API_ENDPOINTS.PRODUCT_STATUSES.ROOT,
       payload,
     ),
 };

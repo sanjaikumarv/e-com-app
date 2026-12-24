@@ -1,3 +1,5 @@
+import type { PaginationMetaDto } from './user';
+
 export type UserStatus = 'ACTIVE' | 'BLOCKED' | 'SUSPENDED' | 'DELETED';
 
 export interface AuthUserSummary {
@@ -83,4 +85,14 @@ export interface ActiveSession {
   userAgent: string | null;
   expiresAt: string;
   createdAt: string;
+}
+
+export interface ListSessionsQuery {
+  page: number;
+  limit: number;
+}
+
+export interface PaginatedSessionsResponse {
+  items: ActiveSession[];
+  pagination: PaginationMetaDto;
 }

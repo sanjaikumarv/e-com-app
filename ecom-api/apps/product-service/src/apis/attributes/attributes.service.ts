@@ -11,12 +11,15 @@ export class AttributesService {
 
   findAll() {
     return this.attributeRepository.findMany({
+      include: { values: { orderBy: { sortOrder: 'asc' } } },
       orderBy: { name: 'asc' },
     });
   }
 
   async findOne(id: string) {
-    const attribute = await this.attributeRepository.findById(id);
+    const attribute = await this.attributeRepository.findById(id, {
+      include: { values: { orderBy: { sortOrder: 'asc' } } },
+    });
     if (!attribute) {
       throw new NotFoundException(`Attribute ${id} not found`);
     }

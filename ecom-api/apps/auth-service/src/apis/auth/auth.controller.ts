@@ -1,34 +1,42 @@
 import {
+  Body,
   Controller,
+  Delete,
   Get,
+  Param,
   Post,
+  Query,
   Req,
   Res,
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
-import type { Response, Request } from 'express';
-import { Payload } from '@nestjs/microservices';
+import { ConfigService } from '@nestjs/config';
+import type { Request, Response } from 'express';
 import {
+  clearRefreshTokenCookie,
   CurrentUser,
+  getRefreshTokenCookieName,
   JwtAuthGuard,
   setRefreshTokenCookie,
   type AuthenticatedUser,
   type RefreshTokenUser,
 } from '../../common/index';
+import type { AuthEnv } from '../../config/env.schema';
 import type {
+  AuthTokensResponseDto,
+  CreatedStaffResponseDto,
   CreateSellerStaffDto,
   ForgotPasswordDto,
+  ForgotPasswordResponseDto,
+  ListSessionsQueryDto,
   LoginDto,
   LogoutCurrentDeviceDto,
+  MessageResponseDto,
+  PaginatedSessionsResponseDto,
   RegisterCustomerDto,
   RegisterSellerDto,
   ResetPasswordDto,
-  ActiveSessionResponseDto,
-  AuthTokensResponseDto,
-  CreatedStaffResponseDto,
-  ForgotPasswordResponseDto,
-  MessageResponseDto,
   RevokedSessionsResponseDto,
 } from '../../dto/index';
 import { PermissionsService } from '../rbac/permissions.service';
@@ -38,8 +46,13 @@ import { AuthSessionService } from './services/auth-session.service';
 import { AuthTokenService } from './services/auth-token.service';
 import { JwtTokenService } from './services/jwt-token.service';
 import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
-import { ConfigService } from '@nestjs/config';
-import { AuthEnv } from '../../config/env.schema';
+
+function extractRequestMeta(req: Request): RequestMeta {
+  return {
+    ipAddress: req.ip ?? req.socket?.remoteAddress ?? null,
+    userAgent: req.headers['user-agent'] ?? null,
+  };
+}
 
 @Controller('auth')
 export class AuthController {
@@ -54,43 +67,60 @@ export class AuthController {
     private readonly configService: ConfigService<AuthEnv, true>,
   ) {}
 
-  @Post('register-customer')
-  registerCustomer(
-    @Payload() payload: { dto: RegisterCustomerDto; meta?: RequestMeta },
+  @Post('register/customer')
+  async registerCustomer(
+    @Body() dto: RegisterCustomerDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerCustomer(
-      payload.dto,
-      payload.meta ?? { ipAddress: null, userAgent: null },
+    const result = await this.authService.registerCustomer(
+      dto,
+      extractRequestMeta(req),
     );
+    setRefreshTokenCookie(
+      res,
+      result.data.refreshToken,
+      result.data.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
-  @Post('register-seller')
-  registerSeller(
-    @Payload() payload: { dto: RegisterSellerDto; meta?: RequestMeta },
+  @Post('register/seller')
+  async registerSeller(
+    @Body() dto: RegisterSellerDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    return this.authService.registerSeller(
-      payload.dto,
-      payload.meta ?? { ipAddress: null, userAgent: null },
+    const result = await this.authService.registerSeller(
+      dto,
+      extractRequestMeta(req),
     );
+    setRefreshTokenCookie(
+      res,
+      result.data.refreshToken,
+      result.data.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
-  @Post('create-seller-staff')
+  @UseGuards(JwtAuthGuard)
+  @Post('seller/staff')
   createSellerStaff(
-    @Payload() payload: { dto: CreateSellerStaffDto; actorId: string },
+    @Body() dto: CreateSellerStaffDto,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<CreatedStaffResponseDto> {
-    return this.authService.createSellerStaff(payload.dto, payload.actorId);
+    return this.authService.createSellerStaff(dto, user.sub);
   }
 
   @Post('login')
   async login(
-    @Payload() payload: LoginDto & RequestMeta,
+    @Body() dto: LoginDto,
+    @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthTokensResponseDto> {
-    console.log('payload', payload);
-    const result = await this.authService.login(payload, {
-      ipAddress: payload.ipAddress,
-      userAgent: payload.userAgent,
-    });
+    const result = await this.authService.login(dto, extractRequestMeta(req));
     setRefreshTokenCookie(
       res,
       result.data.refreshToken,
@@ -101,8 +131,13 @@ export class AuthController {
   }
 
   @Post('refresh')
-  async refresh(@Req() request: Request): Promise<AuthTokensResponseDto> {
-    const { refreshToken } = request.cookies;
+  async refresh(
+    @Req() request: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<AuthTokensResponseDto> {
+    const cookieName = getRefreshTokenCookieName(this.configService);
+    const refreshToken =
+      request.cookies?.[cookieName] ?? request.cookies?.refreshToken;
     if (!refreshToken) {
       throw new UnauthorizedException('Refresh token is missing');
     }
@@ -128,69 +163,94 @@ export class AuthController {
       rawRefreshToken: refreshToken,
     };
 
-    return this.authTokenService.refresh(refreshUser);
+    const result = await this.authTokenService.refresh(refreshUser);
+    setRefreshTokenCookie(
+      res,
+      result.data.refreshToken,
+      result.data.refreshTokenExpiresIn,
+      this.configService,
+    );
+    return result;
   }
 
   @Post('forgot-password')
   forgotPassword(
-    @Payload() dto: ForgotPasswordDto,
+    @Body() dto: ForgotPasswordDto,
   ): Promise<ForgotPasswordResponseDto> {
     return this.authPasswordService.forgotPassword(dto);
   }
 
   @Post('reset-password')
-  resetPassword(@Payload() dto: ResetPasswordDto): Promise<MessageResponseDto> {
+  resetPassword(@Body() dto: ResetPasswordDto): Promise<MessageResponseDto> {
     return this.authPasswordService.resetPassword(dto);
   }
 
-  @Post('logout')
-  logout(@Payload() user: AuthenticatedUser): Promise<MessageResponseDto> {
-    return this.authSessionService.logout(user);
-  }
-  @Post('logout-current-device')
-  logoutCurrentDevice(
-    @Payload() dto?: LogoutCurrentDeviceDto,
-    @CurrentUser() user: AuthenticatedUser,
-  ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutCurrentDevice(user, dto ?? {});
-  }
   @UseGuards(JwtAuthGuard)
-  @Post('logout-other-devices')
+  @Post('logout')
+  async logout(
+    @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<MessageResponseDto> {
+    const result = await this.authSessionService.logout(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('logout/current-device')
+  async logoutCurrentDevice(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: LogoutCurrentDeviceDto,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<RevokedSessionsResponseDto> {
+    const result = await this.authSessionService.logoutCurrentDevice(
+      user,
+      dto ?? {},
+    );
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('logout/other-devices')
   logoutOtherDevices(
-    @Payload() user: AuthenticatedUser,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<RevokedSessionsResponseDto> {
     return this.authSessionService.logoutOtherDevices(user);
   }
+
   @UseGuards(JwtAuthGuard)
-  @Post('logout-all-devices')
-  logoutAllDevices(
-    @Payload() user: AuthenticatedUser,
+  @Post('logout/all-devices')
+  async logoutAllDevices(
+    @CurrentUser() user: AuthenticatedUser,
+    @Res({ passthrough: true }) res: Response,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.logoutAllDevices(user);
+    const result = await this.authSessionService.logoutAllDevices(user);
+    clearRefreshTokenCookie(res, this.configService);
+    return result;
   }
 
   @UseGuards(JwtAuthGuard)
   @Get('sessions')
   listActiveSessions(
     @CurrentUser() user: AuthenticatedUser,
-  ): Promise<ActiveSessionResponseDto[]> {
-    return this.authSessionService.listActiveSessions(user);
+    @Query() query: ListSessionsQueryDto,
+  ): Promise<PaginatedSessionsResponseDto> {
+    return this.authSessionService.listActiveSessions(user, query);
   }
 
   @UseGuards(JwtAuthGuard)
-  @Post('revoke-session')
+  @Delete('sessions/:sessionId')
   revokeSession(
-    @Payload() payload: { user: AuthenticatedUser; sessionId: string },
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('sessionId') sessionId: string,
   ): Promise<RevokedSessionsResponseDto> {
-    return this.authSessionService.revokeSessionById(
-      payload.user,
-      payload.sessionId,
-    );
+    return this.authSessionService.revokeSessionById(user, sessionId);
   }
 
   @Post('validate-access-token')
   async validateAccessToken(
-    @Payload() payload: { token: string },
+    @Body() payload: { token: string },
   ): Promise<AuthenticatedUser> {
     if (!payload.token) {
       throw new UnauthorizedException('Access token is missing');
@@ -208,7 +268,7 @@ export class AuthController {
 
   @Post('check-permissions')
   async checkPermissions(
-    @Payload() payload: { userId: string; requiredPermissions: string[] },
+    @Body() payload: { userId: string; requiredPermissions: string[] },
   ): Promise<{ allowed: boolean; permissions: string[] }> {
     const effective = await this.permissionsService.getEffectivePermissionCodes(
       payload.userId,

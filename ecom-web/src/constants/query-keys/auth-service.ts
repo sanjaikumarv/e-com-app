@@ -1,6 +1,8 @@
 export const QUERY_KEYS = {
   AUTH: {
     SESSIONS: ["auth", "sessions"] as const,
+    SESSIONS_LIST: (encodedQuery: string) =>
+      ["auth", "sessions", encodedQuery] as const,
   },
   USERS: {
     LIST: (encodedQuery: string) => ["users", "list", encodedQuery] as const,

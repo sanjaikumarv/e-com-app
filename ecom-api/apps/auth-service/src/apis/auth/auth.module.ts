@@ -10,6 +10,7 @@ import { RepositoriesModule } from '../../repositories/repositories.module';
 import { UsersModule } from '../users/users.module';
 import { AuthController } from './auth.controller';
 import { AuthGrpcController } from './auth-grpc.controller';
+import { HealthController } from './health.controller';
 import { AuthService } from './auth.service';
 import { AuthPasswordService } from './services/auth-password.service';
 import { AuthSessionService } from './services/auth-session.service';
@@ -33,7 +34,7 @@ import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy';
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({}),
   ],
-  controllers: [AuthController, AuthGrpcController],
+  controllers: [AuthController, AuthGrpcController, HealthController],
   providers: [
     AuthService,
     JwtTokenService,

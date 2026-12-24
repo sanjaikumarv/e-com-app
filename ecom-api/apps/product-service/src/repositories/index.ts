@@ -10,4 +10,5 @@ export * from './product-status-history.repository';
 export * from './product-variant.repository';
 export * from './product.repository';
 export * from './repositories.module';
+export * from './variant-attribute.repository';
 export * from './variant-image.repository';

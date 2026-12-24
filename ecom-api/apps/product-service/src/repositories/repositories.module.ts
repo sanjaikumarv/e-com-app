@@ -9,6 +9,7 @@ import { ProductPriceRepository } from './product-price.repository';
 import { ProductStatusHistoryRepository } from './product-status-history.repository';
 import { ProductVariantRepository } from './product-variant.repository';
 import { ProductRepository } from './product.repository';
+import { VariantAttributeRepository } from './variant-attribute.repository';
 import { VariantImageRepository } from './variant-image.repository';
 
 const repositories = [
@@ -22,6 +23,7 @@ const repositories = [
   ProductImageRepository,
   ProductPriceRepository,
   ProductStatusHistoryRepository,
+  VariantAttributeRepository,
   VariantImageRepository,
 ];
 

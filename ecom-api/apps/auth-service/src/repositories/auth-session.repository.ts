@@ -53,6 +53,32 @@ export class AuthSessionRepository extends BaseRepository<
     );
   }
 
+  async findActivePaginatedByUserId(
+    userId: string,
+    skip: number,
+    take: number,
+    now = new Date(),
+    tx?: Prisma.TransactionClient,
+  ): Promise<[AuthSession[], number]> {
+    const where: Prisma.AuthSessionWhereInput = {
+      userId,
+      revokedAt: null,
+      expiresAt: { gt: now },
+    };
+    return Promise.all([
+      this.findMany(
+        {
+          where,
+          orderBy: { createdAt: 'desc' },
+          skip,
+          take,
+        },
+        tx,
+      ),
+      this.count(where, tx),
+    ]);
+  }
+
   async revokeById(
     sessionId: string,
     revokedAt = new Date(),

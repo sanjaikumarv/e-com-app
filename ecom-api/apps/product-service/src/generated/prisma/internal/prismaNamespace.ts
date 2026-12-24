@@ -403,9 +403,9 @@ export const ModelName = {
   AttributeValue: 'AttributeValue',
   Product: 'Product',
   ProductStatusHistory: 'ProductStatusHistory',
-  ProductAttribute: 'ProductAttribute',
+  ProductAttributeValues: 'ProductAttributeValues',
   ProductVariant: 'ProductVariant',
-  VariantAttributeValue: 'VariantAttributeValue',
+  VariantAttributeValues: 'VariantAttributeValues',
   ProductImage: 'ProductImage',
   VariantImage: 'VariantImage',
   VarientPrice: 'VarientPrice'
@@ -424,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "brand" | "attribute" | "attributeValue" | "product" | "productStatusHistory" | "productAttribute" | "productVariant" | "variantAttributeValue" | "productImage" | "variantImage" | "varientPrice"
+    modelProps: "category" | "brand" | "attribute" | "attributeValue" | "product" | "productStatusHistory" | "productAttributeValues" | "productVariant" | "variantAttributeValues" | "productImage" | "variantImage" | "varientPrice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -872,77 +872,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ProductAttribute: {
-      payload: Prisma.$ProductAttributePayload<ExtArgs>
-      fields: Prisma.ProductAttributeFieldRefs
+    ProductAttributeValues: {
+      payload: Prisma.$ProductAttributeValuesPayload<ExtArgs>
+      fields: Prisma.ProductAttributeValuesFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ProductAttributeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload> | null
+          args: Prisma.ProductAttributeValuesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ProductAttributeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         findFirst: {
-          args: Prisma.ProductAttributeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload> | null
+          args: Prisma.ProductAttributeValuesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ProductAttributeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         findMany: {
-          args: Prisma.ProductAttributeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>[]
+          args: Prisma.ProductAttributeValuesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>[]
         }
         create: {
-          args: Prisma.ProductAttributeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         createMany: {
-          args: Prisma.ProductAttributeCreateManyArgs<ExtArgs>
+          args: Prisma.ProductAttributeValuesCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ProductAttributeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>[]
+          args: Prisma.ProductAttributeValuesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>[]
         }
         delete: {
-          args: Prisma.ProductAttributeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         update: {
-          args: Prisma.ProductAttributeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         deleteMany: {
-          args: Prisma.ProductAttributeDeleteManyArgs<ExtArgs>
+          args: Prisma.ProductAttributeValuesDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ProductAttributeUpdateManyArgs<ExtArgs>
+          args: Prisma.ProductAttributeValuesUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ProductAttributeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>[]
+          args: Prisma.ProductAttributeValuesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>[]
         }
         upsert: {
-          args: Prisma.ProductAttributeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributePayload>
+          args: Prisma.ProductAttributeValuesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductAttributeValuesPayload>
         }
         aggregate: {
-          args: Prisma.ProductAttributeAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProductAttribute>
+          args: Prisma.ProductAttributeValuesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductAttributeValues>
         }
         groupBy: {
-          args: Prisma.ProductAttributeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductAttributeGroupByOutputType>[]
+          args: Prisma.ProductAttributeValuesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductAttributeValuesGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ProductAttributeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProductAttributeCountAggregateOutputType> | number
+          args: Prisma.ProductAttributeValuesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductAttributeValuesCountAggregateOutputType> | number
         }
       }
     }
@@ -1020,77 +1020,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    VariantAttributeValue: {
-      payload: Prisma.$VariantAttributeValuePayload<ExtArgs>
-      fields: Prisma.VariantAttributeValueFieldRefs
+    VariantAttributeValues: {
+      payload: Prisma.$VariantAttributeValuesPayload<ExtArgs>
+      fields: Prisma.VariantAttributeValuesFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.VariantAttributeValueFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload> | null
+          args: Prisma.VariantAttributeValuesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.VariantAttributeValueFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         findFirst: {
-          args: Prisma.VariantAttributeValueFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload> | null
+          args: Prisma.VariantAttributeValuesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.VariantAttributeValueFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         findMany: {
-          args: Prisma.VariantAttributeValueFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>[]
+          args: Prisma.VariantAttributeValuesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>[]
         }
         create: {
-          args: Prisma.VariantAttributeValueCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         createMany: {
-          args: Prisma.VariantAttributeValueCreateManyArgs<ExtArgs>
+          args: Prisma.VariantAttributeValuesCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.VariantAttributeValueCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>[]
+          args: Prisma.VariantAttributeValuesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>[]
         }
         delete: {
-          args: Prisma.VariantAttributeValueDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         update: {
-          args: Prisma.VariantAttributeValueUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         deleteMany: {
-          args: Prisma.VariantAttributeValueDeleteManyArgs<ExtArgs>
+          args: Prisma.VariantAttributeValuesDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.VariantAttributeValueUpdateManyArgs<ExtArgs>
+          args: Prisma.VariantAttributeValuesUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.VariantAttributeValueUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>[]
+          args: Prisma.VariantAttributeValuesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>[]
         }
         upsert: {
-          args: Prisma.VariantAttributeValueUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuePayload>
+          args: Prisma.VariantAttributeValuesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VariantAttributeValuesPayload>
         }
         aggregate: {
-          args: Prisma.VariantAttributeValueAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateVariantAttributeValue>
+          args: Prisma.VariantAttributeValuesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVariantAttributeValues>
         }
         groupBy: {
-          args: Prisma.VariantAttributeValueGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantAttributeValueGroupByOutputType>[]
+          args: Prisma.VariantAttributeValuesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VariantAttributeValuesGroupByOutputType>[]
         }
         count: {
-          args: Prisma.VariantAttributeValueCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.VariantAttributeValueCountAggregateOutputType> | number
+          args: Prisma.VariantAttributeValuesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VariantAttributeValuesCountAggregateOutputType> | number
         }
       }
     }
@@ -1453,17 +1453,15 @@ export const ProductStatusHistoryScalarFieldEnum = {
 export type ProductStatusHistoryScalarFieldEnum = (typeof ProductStatusHistoryScalarFieldEnum)[keyof typeof ProductStatusHistoryScalarFieldEnum]
 
 
-export const ProductAttributeScalarFieldEnum = {
+export const ProductAttributeValuesScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
-  attributeId: 'attributeId',
   attributeValueId: 'attributeValueId',
-  customValue: 'customValue',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ProductAttributeScalarFieldEnum = (typeof ProductAttributeScalarFieldEnum)[keyof typeof ProductAttributeScalarFieldEnum]
+export type ProductAttributeValuesScalarFieldEnum = (typeof ProductAttributeValuesScalarFieldEnum)[keyof typeof ProductAttributeValuesScalarFieldEnum]
 
 
 export const ProductVariantScalarFieldEnum = {
@@ -1483,14 +1481,15 @@ export const ProductVariantScalarFieldEnum = {
 export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
 
 
-export const VariantAttributeValueScalarFieldEnum = {
+export const VariantAttributeValuesScalarFieldEnum = {
   id: 'id',
   variantId: 'variantId',
   attributeValueId: 'attributeValueId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type VariantAttributeValueScalarFieldEnum = (typeof VariantAttributeValueScalarFieldEnum)[keyof typeof VariantAttributeValueScalarFieldEnum]
+export type VariantAttributeValuesScalarFieldEnum = (typeof VariantAttributeValuesScalarFieldEnum)[keyof typeof VariantAttributeValuesScalarFieldEnum]
 
 
 export const ProductImageScalarFieldEnum = {
@@ -1845,9 +1844,9 @@ export type GlobalOmitConfig = {
   attributeValue?: Prisma.AttributeValueOmit
   product?: Prisma.ProductOmit
   productStatusHistory?: Prisma.ProductStatusHistoryOmit
-  productAttribute?: Prisma.ProductAttributeOmit
+  productAttributeValues?: Prisma.ProductAttributeValuesOmit
   productVariant?: Prisma.ProductVariantOmit
-  variantAttributeValue?: Prisma.VariantAttributeValueOmit
+  variantAttributeValues?: Prisma.VariantAttributeValuesOmit
   productImage?: Prisma.ProductImageOmit
   variantImage?: Prisma.VariantImageOmit
   varientPrice?: Prisma.VarientPriceOmit

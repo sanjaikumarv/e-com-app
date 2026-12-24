@@ -6,6 +6,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Min,
 } from 'class-validator';
@@ -90,6 +91,10 @@ export class CreateProductDto {
   @IsOptional()
   @IsString()
   metaDescription?: string;
+
+  @IsOptional()
+  @IsUrl()
+  imageUrl?: string;
 }
 
 export class UpdateProductDto {
@@ -174,6 +179,10 @@ export class UpdateProductDto {
   @IsOptional()
   @IsString()
   metaDescription?: string;
+
+  @IsOptional()
+  @IsUrl()
+  imageUrl?: string;
 }
 
 export class ListProductsDto {

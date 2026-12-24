@@ -1,3 +1,5 @@
+import type { PaginationMetaDto } from "./user";
+
 export const PRODUCT_STATUS = {
   DRAFT: "DRAFT",
   ACTIVE: "ACTIVE",
@@ -134,6 +136,7 @@ export interface Product {
   tags?: string[];
   metaTitle?: string | null;
   metaDescription?: string | null;
+  images?: ProductImage[];
   createdAt?: string;
   updatedAt?: string;
 }
@@ -157,6 +160,7 @@ export interface CreateProductPayload {
   tags?: string[];
   metaTitle?: string;
   metaDescription?: string;
+  imageUrl?: string;
 }
 
 export type UpdateProductPayload = Partial<CreateProductPayload>;
@@ -172,11 +176,8 @@ export interface ListProductsParams {
 }
 
 export interface PaginatedResponse<T> {
-  items: T[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
+  data: T[];
+  pagination: PaginationMetaDto;
 }
 
 export const WEIGHT_UNIT = {
@@ -188,6 +189,17 @@ export const WEIGHT_UNIT = {
 
 export type WeightUnit = (typeof WEIGHT_UNIT)[keyof typeof WEIGHT_UNIT];
 
+export interface VariantAttributeValue {
+  id: string;
+  variantId: string;
+  attributeId?: string;
+  attribute?: Attribute;
+  attributeValueId?: string | null;
+  attributeValue?: (AttributeValue & { attribute?: Attribute }) | null;
+  customValue?: string | null;
+  createdAt?: string;
+}
+
 export interface ProductVariant {
   id: string;
   productId: string;
@@ -198,8 +210,15 @@ export interface ProductVariant {
   weightUnit?: WeightUnit | null;
   isDefault: boolean;
   isActive: boolean;
+  images?: VariantImage[];
+  attributeValues?: VariantAttributeValue[];
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface VariantSpecInput {
+  name: string;
+  value: string;
 }
 
 export interface CreateVariantPayload {
@@ -211,6 +230,15 @@ export interface CreateVariantPayload {
   weightUnit?: WeightUnit;
   isDefault?: boolean;
   isActive?: boolean;
+  imageUrl?: string;
+  attributeValueIds?: string[];
+  specs?: VariantSpecInput[];
+}
+
+export interface AssignVariantAttributePayload {
+  attributeValueId?: string;
+  name?: string;
+  value?: string;
 }
 
 export type UpdateVariantPayload = Partial<Omit<CreateVariantPayload, "productId">>;
@@ -288,17 +316,19 @@ export type UpdateVariantImagePayload = Partial<
 export interface ProductAttribute {
   id: string;
   productId: string;
-  attributeId: string;
+  attributeId?: string;
   attributeValueId?: string | null;
   customValue?: string | null;
   attribute?: Attribute;
-  attributeValue?: AttributeValue | null;
+  attributeValue?: (AttributeValue & { attribute?: Attribute }) | null;
 }
 
 export interface CreateProductAttributePayload {
   productId: string;
-  attributeId: string;
+  attributeId?: string;
+  name?: string;
   attributeValueId?: string;
+  value?: string;
   customValue?: string;
 }
 

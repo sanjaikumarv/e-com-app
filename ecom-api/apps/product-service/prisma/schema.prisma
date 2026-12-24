@@ -65,29 +65,28 @@ model Brand {
 }
 
 model Attribute {
-  id                String             @id @default(uuid())
-  name              String
-  code              String             @unique
-  type              AttributeType      @default(TEXT)
-  isFilterable      Boolean            @default(false)
-  isVariantAxis     Boolean            @default(false)
-  values            AttributeValue[]
-  productAttributes ProductAttribute[]
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  id            String           @id @default(uuid())
+  name          String
+  code          String           @unique
+  type          AttributeType    @default(TEXT)
+  isFilterable  Boolean          @default(false)
+  isVariantAxis Boolean          @default(false)
+  values        AttributeValue[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
 }
 
 model AttributeValue {
-  id                String                  @id @default(uuid())
-  attributeId       String
-  attribute         Attribute               @relation(fields: [attributeId], references: [id], onDelete: Cascade)
-  value             String
-  displayValue      String?
-  sortOrder         Int                     @default(0)
-  productAttributes ProductAttribute[]
-  variantValues     VariantAttributeValue[]
-  createdAt         DateTime                @default(now())
-  updatedAt         DateTime                @updatedAt
+  id                     String                   @id @default(uuid())
+  attributeId            String
+  attribute              Attribute                @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  value                  String
+  displayValue           String?
+  sortOrder              Int                      @default(0)
+  productAttributeValues ProductAttributeValues[]
+  variantAttributeValues VariantAttributeValues[]
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
 
   @@unique([attributeId, value])
   @@index([attributeId])
@@ -115,7 +114,7 @@ model Product {
   tags             String[]           @default([])
   metaTitle        String?
   metaDescription  String?
-  attributes       ProductAttribute[]
+  attributeValues  ProductAttributeValues[]
   variants         ProductVariant[]
   images           ProductImage[]
   prices           VarientPrice[]
@@ -141,51 +140,49 @@ model ProductStatusHistory {
   updatedAt      DateTime        @updatedAt
 }
 
-model ProductAttribute {
-  id               String          @id @default(uuid())
+model ProductAttributeValues {
+  id               String         @id @default(uuid())
   productId        String
-  product          Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
-  attributeId      String
-  attribute        Attribute       @relation(fields: [attributeId], references: [id], onDelete: Cascade)
-  attributeValueId String?
-  attributeValue   AttributeValue? @relation(fields: [attributeValueId], references: [id], onDelete: SetNull)
-  customValue      String?
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+  product          Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attributeValueId String
+  attributeValue   AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
-  @@unique([productId, attributeId])
+  @@unique([productId, attributeValueId])
   @@index([productId])
-  @@index([attributeId])
+  @@index([attributeValueId])
 }
 
 model ProductVariant {
-  id              String                  @id @default(uuid())
+  id              String                   @id @default(uuid())
   productId       String
-  product         Product                 @relation(fields: [productId], references: [id], onDelete: Cascade)
-  sku             String                  @unique
+  product         Product                  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku             String                   @unique
   barcode         String?
   title           String
-  weight          Decimal?                @db.Decimal(10, 3)
-  weightUnit      WeightUnit?             @default(KG)
-  isDefault       Boolean                 @default(false)
-  isActive        Boolean                 @default(false)
-  attributeValues VariantAttributeValue[]
+  weight          Decimal?                 @db.Decimal(10, 3)
+  weightUnit      WeightUnit?              @default(KG)
+  isDefault       Boolean                  @default(false)
+  isActive        Boolean                  @default(false)
+  attributeValues VariantAttributeValues[]
   images          VariantImage[]
   prices          VarientPrice[]
-  createdAt       DateTime                @default(now())
-  updatedAt       DateTime                @updatedAt
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
 
   @@index([productId])
   @@index([isActive])
 }
 
-model VariantAttributeValue {
+model VariantAttributeValues {
   id               String         @id @default(uuid())
   variantId        String
   variant          ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
   attributeValueId String
   attributeValue   AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
   createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@unique([variantId, attributeValueId])
   @@index([variantId])

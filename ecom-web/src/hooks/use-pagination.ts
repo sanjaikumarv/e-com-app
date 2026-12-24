@@ -73,40 +73,50 @@ export function removeItemFromList<T extends { id: string }>(
 }
 
 export function applyPaginatedCreate<T extends { id: string }>(
-  current: { items: T[]; total: number; page: number; limit: number; totalPages: number } | undefined,
+  current: { data: T[]; pagination: PaginationMeta } | undefined,
   created: T,
 ) {
   if (!current) return current;
-  const total = current.total + 1;
+  const perPage = current.pagination.per_page || 10;
+  const total = current.pagination.total + 1;
+  const data = [created, ...current.data].slice(0, perPage);
   return {
-    ...current,
-    items: [created, ...current.items].slice(0, current.limit),
-    total,
-    totalPages: Math.ceil(total / current.limit),
+    data,
+    pagination: {
+      ...current.pagination,
+      found: data.length,
+      total,
+      total_pages: Math.ceil(total / perPage),
+    },
   };
 }
 
 export function applyPaginatedUpdate<T extends { id: string }>(
-  current: { items: T[]; total: number; page: number; limit: number; totalPages: number } | undefined,
+  current: { data: T[]; pagination: PaginationMeta } | undefined,
   updated: T,
 ) {
   if (!current) return current;
   return {
     ...current,
-    items: current.items.map((item) => (item.id === updated.id ? updated : item)),
+    data: current.data.map((item) => (item.id === updated.id ? updated : item)),
   };
 }
 
 export function applyPaginatedDelete<T extends { id: string }>(
-  current: { items: T[]; total: number; page: number; limit: number; totalPages: number } | undefined,
+  current: { data: T[]; pagination: PaginationMeta } | undefined,
   id: string,
 ) {
   if (!current) return current;
-  const total = Math.max(0, current.total - 1);
+  const perPage = current.pagination.per_page || 10;
+  const total = Math.max(0, current.pagination.total - 1);
+  const data = current.data.filter((item) => item.id !== id);
   return {
-    ...current,
-    items: current.items.filter((item) => item.id !== id),
-    total,
-    totalPages: Math.ceil(total / current.limit),
+    data,
+    pagination: {
+      ...current.pagination,
+      found: data.length,
+      total,
+      total_pages: Math.ceil(total / perPage),
+    },
   };
 }

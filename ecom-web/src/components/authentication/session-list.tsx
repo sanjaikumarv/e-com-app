@@ -2,13 +2,20 @@
 
 import { memo, useMemo } from 'react';
 import type { LegacyColumnDef } from '@tanstack/react-table/legacy';
-import { Badge, Button, DataTable } from '@/src/components/common';
+import {
+  Badge,
+  Button,
+  DataTable,
+  type PaginationMeta,
+} from '@/src/components/common';
 import { LaptopIcon, LogOutIcon } from '@/src/components/common/icons';
 import type { ActiveSession } from '@/src/types';
 import { formatDateTime } from '@/src/utils';
 
 export interface SessionListProps {
   sessions: ActiveSession[];
+  pagination?: PaginationMeta;
+  onPageChange?: (page: number) => void;
   currentSessionId: string | null;
   isLoading: boolean;
   revokingId: string | null;
@@ -17,6 +24,8 @@ export interface SessionListProps {
 
 function SessionList({
   sessions,
+  pagination,
+  onPageChange,
   currentSessionId,
   isLoading,
   revokingId,
@@ -104,6 +113,8 @@ function SessionList({
       columns={columns}
       data={sessions}
       isLoading={isLoading}
+      pagination={pagination}
+      onPageChange={onPageChange}
       emptyMessage="No active sessions found."
     />
   );

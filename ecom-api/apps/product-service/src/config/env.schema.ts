@@ -13,6 +13,7 @@ export const productEnvSchema = z.object({
   GRPC_HOST: z.string().min(1).default('127.0.0.1'),
   GRPC_PORT: z.coerce.number().int().positive().default(50052),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
+  CORS_ORIGIN: z.string().default('http://localhost:3000'),
   JWT_ACCESS_SECRET: z
     .string()
     .min(16, 'JWT_ACCESS_SECRET must be at least 16 characters'),

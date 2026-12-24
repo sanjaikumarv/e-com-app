@@ -48,20 +48,20 @@ export type Product = Prisma.ProductModel
  */
 export type ProductStatusHistory = Prisma.ProductStatusHistoryModel
 /**
- * Model ProductAttribute
+ * Model ProductAttributeValues
  * 
  */
-export type ProductAttribute = Prisma.ProductAttributeModel
+export type ProductAttributeValues = Prisma.ProductAttributeValuesModel
 /**
  * Model ProductVariant
  * 
  */
 export type ProductVariant = Prisma.ProductVariantModel
 /**
- * Model VariantAttributeValue
+ * Model VariantAttributeValues
  * 
  */
-export type VariantAttributeValue = Prisma.VariantAttributeValueModel
+export type VariantAttributeValues = Prisma.VariantAttributeValuesModel
 /**
  * Model ProductImage
  * 
