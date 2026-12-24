@@ -25,7 +25,6 @@ async function bootstrap() {
   app.use(cookieParser());
 
   app.useGlobalFilters(new RpcExceptionsFilter());
-  app.useLogger(app.get(Logger));
 
   await app.startAllMicroservices();
   await app.listen(configService.get('PORT') as number);

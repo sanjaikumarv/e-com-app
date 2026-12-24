@@ -54,6 +54,7 @@ const CUSTOMER_ROUTES = {
 
 const SELLER_ROUTES = {
   DASHBOARD: "/seller/dashboard",
+  PRODUCTS: "/seller/products",
   STAFF: "/seller/staff",
   ACTIVE_SESSIONS: "/seller/sessions",
   MY_PROFILE: "/seller/profile",
@@ -67,6 +68,7 @@ const SELLER_STAFF_ROUTES = {
 
 const ADMIN_ROUTES = {
   DASHBOARD: "/admin/dashboard",
+  PRODUCTS: "/admin/products",
   USERS: "/admin/users",
   RBAC: "/admin/rbac",
   SESSIONS: "/admin/sessions",
@@ -111,6 +113,7 @@ export const NAVIGATION_OPTIONS: Record<RoleCode, NavigationItem[]> = {
   ],
   [ROLE_CODES.SELLER]: [
     { label: "Dashboard", href: SELLER_ROUTES.DASHBOARD, icon: "dashboard" },
+    { label: "Products", href: SELLER_ROUTES.PRODUCTS, icon: "dashboard" },
     { label: "Staff", href: SELLER_ROUTES.STAFF, icon: "staff" },
     {
       label: "Active Sessions",
@@ -138,6 +141,7 @@ export const NAVIGATION_OPTIONS: Record<RoleCode, NavigationItem[]> = {
   ],
   [ROLE_CODES.ADMIN]: [
     { label: "Dashboard", href: ADMIN_ROUTES.DASHBOARD, icon: "dashboard" },
+    { label: "Products", href: ADMIN_ROUTES.PRODUCTS, icon: "dashboard" },
     { label: "Users", href: ADMIN_ROUTES.USERS, icon: "users" },
     { label: "Roles & Permissions", href: ADMIN_ROUTES.RBAC, icon: "rbac" },
     { label: "Active Sessions", href: ADMIN_ROUTES.SESSIONS, icon: "sessions" },

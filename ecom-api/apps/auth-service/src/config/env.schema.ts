@@ -16,8 +16,8 @@ export const envSchema = z.object({
     .enum(['development', 'test', 'production'])
     .default('development'),
   PORT: z.coerce.number().int().positive().default(3000),
-  AUTH_SERVICE_HOST: z.string().min(1).default('127.0.0.1'),
-  AUTH_SERVICE_PORT: z.coerce.number().int().positive().default(4001),
+  GRPC_HOST: z.string().min(1).default('127.0.0.1'),
+  GRPC_PORT: z.coerce.number().int().positive().default(4001),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   JWT_ACCESS_SECRET: z
     .string()
@@ -30,7 +30,10 @@ export const envSchema = z.object({
   PASSWORD_RESET_EXPIRES_IN: z.string().default('30m'),
 
   // Refresh token cookie configuration
-  REFRESH_TOKEN_COOKIE_NAME: z.string().min(1).default(REFRESH_TOKEN_COOKIE_NAME),
+  REFRESH_TOKEN_COOKIE_NAME: z
+    .string()
+    .min(1)
+    .default(REFRESH_TOKEN_COOKIE_NAME),
   COOKIE_SECURE: optionalBooleanFromEnv,
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   COOKIE_DOMAIN: z.string().min(1).optional(),
