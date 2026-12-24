@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+  rpc ValidateAccessToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+  rpc CheckPermissions (CheckPermissionsRequest) returns (CheckPermissionsResponse);
+  rpc GetUserPermissions (GetUserPermissionsRequest) returns (GetUserPermissionsResponse);
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  string sub = 1;
+  string email = 2;
+  string sessionId = 3;
+  string tokenVersion = 4;
+  repeated string roles = 5;
+  repeated string permissions = 6;
+}
+
+message CheckPermissionsRequest {
+  string userId = 1;
+  repeated string requiredPermissions = 2;
+}
+
+message CheckPermissionsResponse {
+  bool allowed = 1;
+  repeated string permissions = 2;
+}
+
+message GetUserPermissionsRequest {
+  string userId = 1;
+}
+
+message GetUserPermissionsResponse {
+  repeated string permissions = 1;
+}

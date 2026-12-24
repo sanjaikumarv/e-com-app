@@ -4,6 +4,8 @@ import {
 } from './auth.constants.js';
 import {
   ADDRESS_PERMISSION_CODES,
+  ATTRIBUTE_PERMISSION_CODES,
+  BRAND_PERMISSION_CODES,
   CART_PERMISSION_CODES,
   CATEGORY_PERMISSION_CODES,
   INVENTORY_PERMISSION_CODES,
@@ -230,6 +232,46 @@ export const DEFAULT_PERMISSIONS: SeedPermission[] = [
     CATEGORY_PERMISSION_CODES.DELETE,
     'Delete Category',
     'Delete product categories',
+  ),
+  definePermission(
+    BRAND_PERMISSION_CODES.CREATE,
+    'Create Brand',
+    'Create product brands',
+  ),
+  definePermission(
+    BRAND_PERMISSION_CODES.READ,
+    'Read Brands',
+    'Browse product brands',
+  ),
+  definePermission(
+    BRAND_PERMISSION_CODES.UPDATE,
+    'Update Brand',
+    'Update product brands',
+  ),
+  definePermission(
+    BRAND_PERMISSION_CODES.DELETE,
+    'Delete Brand',
+    'Delete product brands',
+  ),
+  definePermission(
+    ATTRIBUTE_PERMISSION_CODES.CREATE,
+    'Create Attribute',
+    'Create product attributes',
+  ),
+  definePermission(
+    ATTRIBUTE_PERMISSION_CODES.READ,
+    'Read Attributes',
+    'Browse product attributes',
+  ),
+  definePermission(
+    ATTRIBUTE_PERMISSION_CODES.UPDATE,
+    'Update Attribute',
+    'Update product attributes',
+  ),
+  definePermission(
+    ATTRIBUTE_PERMISSION_CODES.DELETE,
+    'Delete Attribute',
+    'Delete product attributes',
   ),
   definePermission(
     PRODUCT_PERMISSION_CODES.CREATE,

@@ -16,8 +16,10 @@
     "start:prod": "node dist/apps/ecom-api/main",
     "start:gateway": "nest start api-gateway --watch",
     "start:auth": "nest start auth-service --watch",
+    "start:product": "nest start product-service --watch",
     "build:gateway": "nest build api-gateway",
     "build:auth": "nest build auth-service",
+    "build:product": "nest build product-service",
     "lint": "oxlint --type-aware apps/ libs/",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -27,6 +29,8 @@
     "seed:auth": "tsx apps/auth-service/prisma/seed.ts"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",

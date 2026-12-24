@@ -7,7 +7,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { PERMISSIONS_KEY } from '../constants/auth.constants';
 import type { AuthenticatedUser } from '../interfaces/jwt-payload.interface';
-import { PermissionsService } from '../../rbac/permissions.service';
+import { PermissionsService } from '../../apis/rbac/permissions.service';
 
 @Injectable()
 export class PermissionsGuard implements CanActivate {
