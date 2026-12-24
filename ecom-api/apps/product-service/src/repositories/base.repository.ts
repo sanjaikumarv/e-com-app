@@ -3,11 +3,20 @@ import type { PrismaService } from '../prisma/prisma.service';
 
 export type PrismaExecutor = PrismaClient | Prisma.TransactionClient;
 
-export interface FindManyOptions<TWhereInput, TOrderByInput = unknown> {
+export interface FindManyOptions<
+  TWhereInput,
+  TOrderByInput = unknown,
+  TInclude = unknown,
+> {
   where?: TWhereInput;
+  include?: TInclude;
   orderBy?: TOrderByInput | TOrderByInput[];
   skip?: number;
   take?: number;
+}
+
+export interface FindUniqueOptions<TInclude = unknown> {
+  include?: TInclude;
 }
 
 export interface RepositoryDelegate<
@@ -17,11 +26,19 @@ export interface RepositoryDelegate<
   TWhereInput,
   TWhereUniqueInput,
   TOrderByInput = unknown,
+  TInclude = unknown,
 > {
-  findUnique(args: { where: TWhereUniqueInput }): Promise<TEntity | null>;
-  findFirst(args: { where?: TWhereInput }): Promise<TEntity | null>;
+  findUnique(args: {
+    where: TWhereUniqueInput;
+    include?: TInclude;
+  }): Promise<TEntity | null>;
+  findFirst(args: {
+    where?: TWhereInput;
+    include?: TInclude;
+  }): Promise<TEntity | null>;
   findMany(args?: {
     where?: TWhereInput;
+    include?: TInclude;
     orderBy?: TOrderByInput | TOrderByInput[];
     skip?: number;
     take?: number;
@@ -42,6 +59,7 @@ export abstract class BaseRepository<
   TWhereInput,
   TWhereUniqueInput,
   TOrderByInput = unknown,
+  TInclude = unknown,
 > {
   constructor(protected readonly prisma: PrismaService) {}
 
@@ -57,34 +75,45 @@ export abstract class BaseRepository<
     TUpdateInput,
     TWhereInput,
     TWhereUniqueInput,
-    TOrderByInput
+    TOrderByInput,
+    TInclude
   >;
 
   findById(
     id: string,
+    options?: FindUniqueOptions<TInclude>,
     tx?: Prisma.TransactionClient,
   ): Promise<TEntity | null> {
     return this.getDelegate(this.getClient(tx)).findUnique({
       where: { id } as TWhereUniqueInput,
+      ...(options?.include ? { include: options.include } : {}),
     });
   }
 
   findUnique(
     where: TWhereUniqueInput,
+    options?: FindUniqueOptions<TInclude>,
     tx?: Prisma.TransactionClient,
   ): Promise<TEntity | null> {
-    return this.getDelegate(this.getClient(tx)).findUnique({ where });
+    return this.getDelegate(this.getClient(tx)).findUnique({
+      where,
+      ...(options?.include ? { include: options.include } : {}),
+    });
   }
 
   findOne(
     where: TWhereInput,
+    options?: FindUniqueOptions<TInclude>,
     tx?: Prisma.TransactionClient,
   ): Promise<TEntity | null> {
-    return this.getDelegate(this.getClient(tx)).findFirst({ where });
+    return this.getDelegate(this.getClient(tx)).findFirst({
+      where,
+      ...(options?.include ? { include: options.include } : {}),
+    });
   }
 
   findMany(
-    options: FindManyOptions<TWhereInput, TOrderByInput> = {},
+    options: FindManyOptions<TWhereInput, TOrderByInput, TInclude> = {},
     tx?: Prisma.TransactionClient,
   ): Promise<TEntity[]> {
     return this.getDelegate(this.getClient(tx)).findMany(options);

@@ -27,22 +27,10 @@ export type AggregateProductVariant = {
 }
 
 export type ProductVariantAvgAggregateOutputType = {
-  price: runtime.Decimal | null
-  compareAtPrice: runtime.Decimal | null
-  costPrice: runtime.Decimal | null
-  stockQuantity: number | null
-  reservedQuantity: number | null
-  lowStockThreshold: number | null
   weight: runtime.Decimal | null
 }
 
 export type ProductVariantSumAggregateOutputType = {
-  price: runtime.Decimal | null
-  compareAtPrice: runtime.Decimal | null
-  costPrice: runtime.Decimal | null
-  stockQuantity: number | null
-  reservedQuantity: number | null
-  lowStockThreshold: number | null
   weight: runtime.Decimal | null
 }
 
@@ -52,12 +40,6 @@ export type ProductVariantMinAggregateOutputType = {
   sku: string | null
   barcode: string | null
   title: string | null
-  price: runtime.Decimal | null
-  compareAtPrice: runtime.Decimal | null
-  costPrice: runtime.Decimal | null
-  stockQuantity: number | null
-  reservedQuantity: number | null
-  lowStockThreshold: number | null
   weight: runtime.Decimal | null
   weightUnit: $Enums.WeightUnit | null
   isDefault: boolean | null
@@ -72,12 +54,6 @@ export type ProductVariantMaxAggregateOutputType = {
   sku: string | null
   barcode: string | null
   title: string | null
-  price: runtime.Decimal | null
-  compareAtPrice: runtime.Decimal | null
-  costPrice: runtime.Decimal | null
-  stockQuantity: number | null
-  reservedQuantity: number | null
-  lowStockThreshold: number | null
   weight: runtime.Decimal | null
   weightUnit: $Enums.WeightUnit | null
   isDefault: boolean | null
@@ -92,12 +68,6 @@ export type ProductVariantCountAggregateOutputType = {
   sku: number
   barcode: number
   title: number
-  price: number
-  compareAtPrice: number
-  costPrice: number
-  stockQuantity: number
-  reservedQuantity: number
-  lowStockThreshold: number
   weight: number
   weightUnit: number
   isDefault: number
@@ -109,22 +79,10 @@ export type ProductVariantCountAggregateOutputType = {
 
 
 export type ProductVariantAvgAggregateInputType = {
-  price?: true
-  compareAtPrice?: true
-  costPrice?: true
-  stockQuantity?: true
-  reservedQuantity?: true
-  lowStockThreshold?: true
   weight?: true
 }
 
 export type ProductVariantSumAggregateInputType = {
-  price?: true
-  compareAtPrice?: true
-  costPrice?: true
-  stockQuantity?: true
-  reservedQuantity?: true
-  lowStockThreshold?: true
   weight?: true
 }
 
@@ -134,12 +92,6 @@ export type ProductVariantMinAggregateInputType = {
   sku?: true
   barcode?: true
   title?: true
-  price?: true
-  compareAtPrice?: true
-  costPrice?: true
-  stockQuantity?: true
-  reservedQuantity?: true
-  lowStockThreshold?: true
   weight?: true
   weightUnit?: true
   isDefault?: true
@@ -154,12 +106,6 @@ export type ProductVariantMaxAggregateInputType = {
   sku?: true
   barcode?: true
   title?: true
-  price?: true
-  compareAtPrice?: true
-  costPrice?: true
-  stockQuantity?: true
-  reservedQuantity?: true
-  lowStockThreshold?: true
   weight?: true
   weightUnit?: true
   isDefault?: true
@@ -174,12 +120,6 @@ export type ProductVariantCountAggregateInputType = {
   sku?: true
   barcode?: true
   title?: true
-  price?: true
-  compareAtPrice?: true
-  costPrice?: true
-  stockQuantity?: true
-  reservedQuantity?: true
-  lowStockThreshold?: true
   weight?: true
   weightUnit?: true
   isDefault?: true
@@ -281,12 +221,6 @@ export type ProductVariantGroupByOutputType = {
   sku: string
   barcode: string | null
   title: string
-  price: runtime.Decimal
-  compareAtPrice: runtime.Decimal | null
-  costPrice: runtime.Decimal | null
-  stockQuantity: number
-  reservedQuantity: number
-  lowStockThreshold: number
   weight: runtime.Decimal | null
   weightUnit: $Enums.WeightUnit | null
   isDefault: boolean
@@ -324,12 +258,6 @@ export type ProductVariantWhereInput = {
   sku?: Prisma.StringFilter<"ProductVariant"> | string
   barcode?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   title?: Prisma.StringFilter<"ProductVariant"> | string
-  price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  reservedQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  lowStockThreshold?: Prisma.IntFilter<"ProductVariant"> | number
   weight?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.EnumWeightUnitNullableFilter<"ProductVariant"> | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFilter<"ProductVariant"> | boolean
@@ -339,7 +267,7 @@ export type ProductVariantWhereInput = {
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attributeValues?: Prisma.VariantAttributeValueListRelationFilter
   images?: Prisma.VariantImageListRelationFilter
-  inventoryLogs?: Prisma.InventoryMovementListRelationFilter
+  prices?: Prisma.VarientPriceListRelationFilter
 }
 
 export type ProductVariantOrderByWithRelationInput = {
@@ -348,12 +276,6 @@ export type ProductVariantOrderByWithRelationInput = {
   sku?: Prisma.SortOrder
   barcode?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  costPrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrderInput | Prisma.SortOrder
   weightUnit?: Prisma.SortOrderInput | Prisma.SortOrder
   isDefault?: Prisma.SortOrder
@@ -363,7 +285,7 @@ export type ProductVariantOrderByWithRelationInput = {
   product?: Prisma.ProductOrderByWithRelationInput
   attributeValues?: Prisma.VariantAttributeValueOrderByRelationAggregateInput
   images?: Prisma.VariantImageOrderByRelationAggregateInput
-  inventoryLogs?: Prisma.InventoryMovementOrderByRelationAggregateInput
+  prices?: Prisma.VarientPriceOrderByRelationAggregateInput
 }
 
 export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
@@ -375,12 +297,6 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
   productId?: Prisma.StringFilter<"ProductVariant"> | string
   barcode?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   title?: Prisma.StringFilter<"ProductVariant"> | string
-  price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  reservedQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  lowStockThreshold?: Prisma.IntFilter<"ProductVariant"> | number
   weight?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.EnumWeightUnitNullableFilter<"ProductVariant"> | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFilter<"ProductVariant"> | boolean
@@ -390,7 +306,7 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attributeValues?: Prisma.VariantAttributeValueListRelationFilter
   images?: Prisma.VariantImageListRelationFilter
-  inventoryLogs?: Prisma.InventoryMovementListRelationFilter
+  prices?: Prisma.VarientPriceListRelationFilter
 }, "id" | "sku">
 
 export type ProductVariantOrderByWithAggregationInput = {
@@ -399,12 +315,6 @@ export type ProductVariantOrderByWithAggregationInput = {
   sku?: Prisma.SortOrder
   barcode?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  costPrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrderInput | Prisma.SortOrder
   weightUnit?: Prisma.SortOrderInput | Prisma.SortOrder
   isDefault?: Prisma.SortOrder
@@ -427,12 +337,6 @@ export type ProductVariantScalarWhereWithAggregatesInput = {
   sku?: Prisma.StringWithAggregatesFilter<"ProductVariant"> | string
   barcode?: Prisma.StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"ProductVariant"> | string
-  price?: Prisma.DecimalWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
-  reservedQuantity?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
-  lowStockThreshold?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
   weight?: Prisma.DecimalNullableWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.EnumWeightUnitNullableWithAggregatesFilter<"ProductVariant"> | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolWithAggregatesFilter<"ProductVariant"> | boolean
@@ -446,12 +350,6 @@ export type ProductVariantCreateInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -461,7 +359,7 @@ export type ProductVariantCreateInput = {
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   attributeValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutVariantInput
   images?: Prisma.VariantImageCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateInput = {
@@ -470,12 +368,6 @@ export type ProductVariantUncheckedCreateInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -484,7 +376,7 @@ export type ProductVariantUncheckedCreateInput = {
   updatedAt?: Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutVariantInput
   images?: Prisma.VariantImageUncheckedCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUpdateInput = {
@@ -492,12 +384,6 @@ export type ProductVariantUpdateInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -507,7 +393,7 @@ export type ProductVariantUpdateInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   attributeValues?: Prisma.VariantAttributeValueUpdateManyWithoutVariantNestedInput
   images?: Prisma.VariantImageUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateInput = {
@@ -516,12 +402,6 @@ export type ProductVariantUncheckedUpdateInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -530,7 +410,7 @@ export type ProductVariantUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutVariantNestedInput
   images?: Prisma.VariantImageUncheckedUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantCreateManyInput = {
@@ -539,12 +419,6 @@ export type ProductVariantCreateManyInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -558,12 +432,6 @@ export type ProductVariantUpdateManyMutationInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -578,12 +446,6 @@ export type ProductVariantUncheckedUpdateManyInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -608,12 +470,6 @@ export type ProductVariantCountOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrder
-  costPrice?: Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   weightUnit?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
@@ -623,12 +479,6 @@ export type ProductVariantCountOrderByAggregateInput = {
 }
 
 export type ProductVariantAvgOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrder
-  costPrice?: Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrder
 }
 
@@ -638,12 +488,6 @@ export type ProductVariantMaxOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrder
-  costPrice?: Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   weightUnit?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
@@ -658,12 +502,6 @@ export type ProductVariantMinOrderByAggregateInput = {
   sku?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrder
-  costPrice?: Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   weightUnit?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
@@ -673,18 +511,17 @@ export type ProductVariantMinOrderByAggregateInput = {
 }
 
 export type ProductVariantSumOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  compareAtPrice?: Prisma.SortOrder
-  costPrice?: Prisma.SortOrder
-  stockQuantity?: Prisma.SortOrder
-  reservedQuantity?: Prisma.SortOrder
-  lowStockThreshold?: Prisma.SortOrder
   weight?: Prisma.SortOrder
 }
 
 export type ProductVariantScalarRelationFilter = {
   is?: Prisma.ProductVariantWhereInput
   isNot?: Prisma.ProductVariantWhereInput
+}
+
+export type ProductVariantNullableScalarRelationFilter = {
+  is?: Prisma.ProductVariantWhereInput | null
+  isNot?: Prisma.ProductVariantWhereInput | null
 }
 
 export type ProductVariantCreateNestedManyWithoutProductInput = {
@@ -761,18 +598,20 @@ export type ProductVariantUpdateOneRequiredWithoutImagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutImagesInput, Prisma.ProductVariantUpdateWithoutImagesInput>, Prisma.ProductVariantUncheckedUpdateWithoutImagesInput>
 }
 
-export type ProductVariantCreateNestedOneWithoutInventoryLogsInput = {
-  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedCreateWithoutInventoryLogsInput>
-  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutInventoryLogsInput
+export type ProductVariantCreateNestedOneWithoutPricesInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutPricesInput, Prisma.ProductVariantUncheckedCreateWithoutPricesInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutPricesInput
   connect?: Prisma.ProductVariantWhereUniqueInput
 }
 
-export type ProductVariantUpdateOneRequiredWithoutInventoryLogsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedCreateWithoutInventoryLogsInput>
-  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutInventoryLogsInput
-  upsert?: Prisma.ProductVariantUpsertWithoutInventoryLogsInput
+export type ProductVariantUpdateOneWithoutPricesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutPricesInput, Prisma.ProductVariantUncheckedCreateWithoutPricesInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutPricesInput
+  upsert?: Prisma.ProductVariantUpsertWithoutPricesInput
+  disconnect?: Prisma.ProductVariantWhereInput | boolean
+  delete?: Prisma.ProductVariantWhereInput | boolean
   connect?: Prisma.ProductVariantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutInventoryLogsInput, Prisma.ProductVariantUpdateWithoutInventoryLogsInput>, Prisma.ProductVariantUncheckedUpdateWithoutInventoryLogsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutPricesInput, Prisma.ProductVariantUpdateWithoutPricesInput>, Prisma.ProductVariantUncheckedUpdateWithoutPricesInput>
 }
 
 export type ProductVariantCreateWithoutProductInput = {
@@ -780,12 +619,6 @@ export type ProductVariantCreateWithoutProductInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -794,7 +627,7 @@ export type ProductVariantCreateWithoutProductInput = {
   updatedAt?: Date | string
   attributeValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutVariantInput
   images?: Prisma.VariantImageCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutProductInput = {
@@ -802,12 +635,6 @@ export type ProductVariantUncheckedCreateWithoutProductInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -816,7 +643,7 @@ export type ProductVariantUncheckedCreateWithoutProductInput = {
   updatedAt?: Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutVariantInput
   images?: Prisma.VariantImageUncheckedCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutProductInput = {
@@ -854,12 +681,6 @@ export type ProductVariantScalarWhereInput = {
   sku?: Prisma.StringFilter<"ProductVariant"> | string
   barcode?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   title?: Prisma.StringFilter<"ProductVariant"> | string
-  price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  reservedQuantity?: Prisma.IntFilter<"ProductVariant"> | number
-  lowStockThreshold?: Prisma.IntFilter<"ProductVariant"> | number
   weight?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.EnumWeightUnitNullableFilter<"ProductVariant"> | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFilter<"ProductVariant"> | boolean
@@ -873,12 +694,6 @@ export type ProductVariantCreateWithoutAttributeValuesInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -887,7 +702,7 @@ export type ProductVariantCreateWithoutAttributeValuesInput = {
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   images?: Prisma.VariantImageCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutAttributeValuesInput = {
@@ -896,12 +711,6 @@ export type ProductVariantUncheckedCreateWithoutAttributeValuesInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -909,7 +718,7 @@ export type ProductVariantUncheckedCreateWithoutAttributeValuesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.VariantImageUncheckedCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutAttributeValuesInput = {
@@ -933,12 +742,6 @@ export type ProductVariantUpdateWithoutAttributeValuesInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -947,7 +750,7 @@ export type ProductVariantUpdateWithoutAttributeValuesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   images?: Prisma.VariantImageUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutAttributeValuesInput = {
@@ -956,12 +759,6 @@ export type ProductVariantUncheckedUpdateWithoutAttributeValuesInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -969,7 +766,7 @@ export type ProductVariantUncheckedUpdateWithoutAttributeValuesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.VariantImageUncheckedUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantCreateWithoutImagesInput = {
@@ -977,12 +774,6 @@ export type ProductVariantCreateWithoutImagesInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -991,7 +782,7 @@ export type ProductVariantCreateWithoutImagesInput = {
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   attributeValues?: Prisma.VariantAttributeValueCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutImagesInput = {
@@ -1000,12 +791,6 @@ export type ProductVariantUncheckedCreateWithoutImagesInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -1013,7 +798,7 @@ export type ProductVariantUncheckedCreateWithoutImagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedCreateNestedManyWithoutVariantInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutVariantInput
+  prices?: Prisma.VarientPriceUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutImagesInput = {
@@ -1037,12 +822,6 @@ export type ProductVariantUpdateWithoutImagesInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1051,7 +830,7 @@ export type ProductVariantUpdateWithoutImagesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   attributeValues?: Prisma.VariantAttributeValueUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutImagesInput = {
@@ -1060,12 +839,6 @@ export type ProductVariantUncheckedUpdateWithoutImagesInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1073,20 +846,14 @@ export type ProductVariantUncheckedUpdateWithoutImagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUncheckedUpdateManyWithoutVariantNestedInput
 }
 
-export type ProductVariantCreateWithoutInventoryLogsInput = {
+export type ProductVariantCreateWithoutPricesInput = {
   id?: string
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -1098,18 +865,12 @@ export type ProductVariantCreateWithoutInventoryLogsInput = {
   images?: Prisma.VariantImageCreateNestedManyWithoutVariantInput
 }
 
-export type ProductVariantUncheckedCreateWithoutInventoryLogsInput = {
+export type ProductVariantUncheckedCreateWithoutPricesInput = {
   id?: string
   productId: string
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -1120,33 +881,27 @@ export type ProductVariantUncheckedCreateWithoutInventoryLogsInput = {
   images?: Prisma.VariantImageUncheckedCreateNestedManyWithoutVariantInput
 }
 
-export type ProductVariantCreateOrConnectWithoutInventoryLogsInput = {
+export type ProductVariantCreateOrConnectWithoutPricesInput = {
   where: Prisma.ProductVariantWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedCreateWithoutInventoryLogsInput>
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutPricesInput, Prisma.ProductVariantUncheckedCreateWithoutPricesInput>
 }
 
-export type ProductVariantUpsertWithoutInventoryLogsInput = {
-  update: Prisma.XOR<Prisma.ProductVariantUpdateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedUpdateWithoutInventoryLogsInput>
-  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedCreateWithoutInventoryLogsInput>
+export type ProductVariantUpsertWithoutPricesInput = {
+  update: Prisma.XOR<Prisma.ProductVariantUpdateWithoutPricesInput, Prisma.ProductVariantUncheckedUpdateWithoutPricesInput>
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutPricesInput, Prisma.ProductVariantUncheckedCreateWithoutPricesInput>
   where?: Prisma.ProductVariantWhereInput
 }
 
-export type ProductVariantUpdateToOneWithWhereWithoutInventoryLogsInput = {
+export type ProductVariantUpdateToOneWithWhereWithoutPricesInput = {
   where?: Prisma.ProductVariantWhereInput
-  data: Prisma.XOR<Prisma.ProductVariantUpdateWithoutInventoryLogsInput, Prisma.ProductVariantUncheckedUpdateWithoutInventoryLogsInput>
+  data: Prisma.XOR<Prisma.ProductVariantUpdateWithoutPricesInput, Prisma.ProductVariantUncheckedUpdateWithoutPricesInput>
 }
 
-export type ProductVariantUpdateWithoutInventoryLogsInput = {
+export type ProductVariantUpdateWithoutPricesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1158,18 +913,12 @@ export type ProductVariantUpdateWithoutInventoryLogsInput = {
   images?: Prisma.VariantImageUpdateManyWithoutVariantNestedInput
 }
 
-export type ProductVariantUncheckedUpdateWithoutInventoryLogsInput = {
+export type ProductVariantUncheckedUpdateWithoutPricesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1185,12 +934,6 @@ export type ProductVariantCreateManyProductInput = {
   sku: string
   barcode?: string | null
   title: string
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: number
-  reservedQuantity?: number
-  lowStockThreshold?: number
   weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: $Enums.WeightUnit | null
   isDefault?: boolean
@@ -1204,12 +947,6 @@ export type ProductVariantUpdateWithoutProductInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1218,7 +955,7 @@ export type ProductVariantUpdateWithoutProductInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attributeValues?: Prisma.VariantAttributeValueUpdateManyWithoutVariantNestedInput
   images?: Prisma.VariantImageUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutProductInput = {
@@ -1226,12 +963,6 @@ export type ProductVariantUncheckedUpdateWithoutProductInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1240,7 +971,7 @@ export type ProductVariantUncheckedUpdateWithoutProductInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attributeValues?: Prisma.VariantAttributeValueUncheckedUpdateManyWithoutVariantNestedInput
   images?: Prisma.VariantImageUncheckedUpdateManyWithoutVariantNestedInput
-  inventoryLogs?: Prisma.InventoryMovementUncheckedUpdateManyWithoutVariantNestedInput
+  prices?: Prisma.VarientPriceUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
@@ -1248,12 +979,6 @@ export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  costPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  stockQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  reservedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
-  lowStockThreshold?: Prisma.IntFieldUpdateOperationsInput | number
   weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weightUnit?: Prisma.NullableEnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit | null
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1270,13 +995,13 @@ export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
 export type ProductVariantCountOutputType = {
   attributeValues: number
   images: number
-  inventoryLogs: number
+  prices: number
 }
 
 export type ProductVariantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attributeValues?: boolean | ProductVariantCountOutputTypeCountAttributeValuesArgs
   images?: boolean | ProductVariantCountOutputTypeCountImagesArgs
-  inventoryLogs?: boolean | ProductVariantCountOutputTypeCountInventoryLogsArgs
+  prices?: boolean | ProductVariantCountOutputTypeCountPricesArgs
 }
 
 /**
@@ -1306,8 +1031,8 @@ export type ProductVariantCountOutputTypeCountImagesArgs<ExtArgs extends runtime
 /**
  * ProductVariantCountOutputType without action
  */
-export type ProductVariantCountOutputTypeCountInventoryLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.InventoryMovementWhereInput
+export type ProductVariantCountOutputTypeCountPricesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VarientPriceWhereInput
 }
 
 
@@ -1317,12 +1042,6 @@ export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.Intern
   sku?: boolean
   barcode?: boolean
   title?: boolean
-  price?: boolean
-  compareAtPrice?: boolean
-  costPrice?: boolean
-  stockQuantity?: boolean
-  reservedQuantity?: boolean
-  lowStockThreshold?: boolean
   weight?: boolean
   weightUnit?: boolean
   isDefault?: boolean
@@ -1332,7 +1051,7 @@ export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.Intern
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attributeValues?: boolean | Prisma.ProductVariant$attributeValuesArgs<ExtArgs>
   images?: boolean | Prisma.ProductVariant$imagesArgs<ExtArgs>
-  inventoryLogs?: boolean | Prisma.ProductVariant$inventoryLogsArgs<ExtArgs>
+  prices?: boolean | Prisma.ProductVariant$pricesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariant"]>
 
@@ -1342,12 +1061,6 @@ export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   sku?: boolean
   barcode?: boolean
   title?: boolean
-  price?: boolean
-  compareAtPrice?: boolean
-  costPrice?: boolean
-  stockQuantity?: boolean
-  reservedQuantity?: boolean
-  lowStockThreshold?: boolean
   weight?: boolean
   weightUnit?: boolean
   isDefault?: boolean
@@ -1363,12 +1076,6 @@ export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   sku?: boolean
   barcode?: boolean
   title?: boolean
-  price?: boolean
-  compareAtPrice?: boolean
-  costPrice?: boolean
-  stockQuantity?: boolean
-  reservedQuantity?: boolean
-  lowStockThreshold?: boolean
   weight?: boolean
   weightUnit?: boolean
   isDefault?: boolean
@@ -1384,12 +1091,6 @@ export type ProductVariantSelectScalar = {
   sku?: boolean
   barcode?: boolean
   title?: boolean
-  price?: boolean
-  compareAtPrice?: boolean
-  costPrice?: boolean
-  stockQuantity?: boolean
-  reservedQuantity?: boolean
-  lowStockThreshold?: boolean
   weight?: boolean
   weightUnit?: boolean
   isDefault?: boolean
@@ -1398,12 +1099,12 @@ export type ProductVariantSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "sku" | "barcode" | "title" | "price" | "compareAtPrice" | "costPrice" | "stockQuantity" | "reservedQuantity" | "lowStockThreshold" | "weight" | "weightUnit" | "isDefault" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
+export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "sku" | "barcode" | "title" | "weight" | "weightUnit" | "isDefault" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["productVariant"]>
 export type ProductVariantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attributeValues?: boolean | Prisma.ProductVariant$attributeValuesArgs<ExtArgs>
   images?: boolean | Prisma.ProductVariant$imagesArgs<ExtArgs>
-  inventoryLogs?: boolean | Prisma.ProductVariant$inventoryLogsArgs<ExtArgs>
+  prices?: boolean | Prisma.ProductVariant$pricesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductVariantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1419,7 +1120,7 @@ export type $ProductVariantPayload<ExtArgs extends runtime.Types.Extensions.Inte
     product: Prisma.$ProductPayload<ExtArgs>
     attributeValues: Prisma.$VariantAttributeValuePayload<ExtArgs>[]
     images: Prisma.$VariantImagePayload<ExtArgs>[]
-    inventoryLogs: Prisma.$InventoryMovementPayload<ExtArgs>[]
+    prices: Prisma.$VarientPricePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1427,12 +1128,6 @@ export type $ProductVariantPayload<ExtArgs extends runtime.Types.Extensions.Inte
     sku: string
     barcode: string | null
     title: string
-    price: runtime.Decimal
-    compareAtPrice: runtime.Decimal | null
-    costPrice: runtime.Decimal | null
-    stockQuantity: number
-    reservedQuantity: number
-    lowStockThreshold: number
     weight: runtime.Decimal | null
     weightUnit: $Enums.WeightUnit | null
     isDefault: boolean
@@ -1836,7 +1531,7 @@ export interface Prisma__ProductVariantClient<T, Null = never, ExtArgs extends r
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attributeValues<T extends Prisma.ProductVariant$attributeValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$attributeValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantAttributeValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.ProductVariant$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  inventoryLogs<T extends Prisma.ProductVariant$inventoryLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$inventoryLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  prices<T extends Prisma.ProductVariant$pricesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$pricesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VarientPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1871,12 +1566,6 @@ export interface ProductVariantFieldRefs {
   readonly sku: Prisma.FieldRef<"ProductVariant", 'String'>
   readonly barcode: Prisma.FieldRef<"ProductVariant", 'String'>
   readonly title: Prisma.FieldRef<"ProductVariant", 'String'>
-  readonly price: Prisma.FieldRef<"ProductVariant", 'Decimal'>
-  readonly compareAtPrice: Prisma.FieldRef<"ProductVariant", 'Decimal'>
-  readonly costPrice: Prisma.FieldRef<"ProductVariant", 'Decimal'>
-  readonly stockQuantity: Prisma.FieldRef<"ProductVariant", 'Int'>
-  readonly reservedQuantity: Prisma.FieldRef<"ProductVariant", 'Int'>
-  readonly lowStockThreshold: Prisma.FieldRef<"ProductVariant", 'Int'>
   readonly weight: Prisma.FieldRef<"ProductVariant", 'Decimal'>
   readonly weightUnit: Prisma.FieldRef<"ProductVariant", 'WeightUnit'>
   readonly isDefault: Prisma.FieldRef<"ProductVariant", 'Boolean'>
@@ -2332,27 +2021,27 @@ export type ProductVariant$imagesArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * ProductVariant.inventoryLogs
+ * ProductVariant.prices
  */
-export type ProductVariant$inventoryLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProductVariant$pricesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the InventoryMovement
+   * Select specific fields to fetch from the VarientPrice
    */
-  select?: Prisma.InventoryMovementSelect<ExtArgs> | null
+  select?: Prisma.VarientPriceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the InventoryMovement
+   * Omit specific fields from the VarientPrice
    */
-  omit?: Prisma.InventoryMovementOmit<ExtArgs> | null
+  omit?: Prisma.VarientPriceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.InventoryMovementInclude<ExtArgs> | null
-  where?: Prisma.InventoryMovementWhereInput
-  orderBy?: Prisma.InventoryMovementOrderByWithRelationInput | Prisma.InventoryMovementOrderByWithRelationInput[]
-  cursor?: Prisma.InventoryMovementWhereUniqueInput
+  include?: Prisma.VarientPriceInclude<ExtArgs> | null
+  where?: Prisma.VarientPriceWhereInput
+  orderBy?: Prisma.VarientPriceOrderByWithRelationInput | Prisma.VarientPriceOrderByWithRelationInput[]
+  cursor?: Prisma.VarientPriceWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.InventoryMovementScalarFieldEnum | Prisma.InventoryMovementScalarFieldEnum[]
+  distinct?: Prisma.VarientPriceScalarFieldEnum | Prisma.VarientPriceScalarFieldEnum[]
 }
 
 /**

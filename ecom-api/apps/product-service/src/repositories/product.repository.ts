@@ -10,7 +10,8 @@ export class ProductRepository extends BaseRepository<
   Prisma.ProductUpdateInput,
   Prisma.ProductWhereInput,
   Prisma.ProductWhereUniqueInput,
-  Prisma.ProductOrderByWithRelationInput
+  Prisma.ProductOrderByWithRelationInput,
+  Prisma.ProductInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);
@@ -21,10 +22,10 @@ export class ProductRepository extends BaseRepository<
   }
 
   findBySlug(slug: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ slug }, tx);
+    return this.findUnique({ slug }, undefined, tx);
   }
 
   findBySku(sku: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ sku }, tx);
+    return this.findUnique({ sku }, undefined, tx);
   }
 }

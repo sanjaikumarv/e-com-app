@@ -402,12 +402,13 @@ export const ModelName = {
   Attribute: 'Attribute',
   AttributeValue: 'AttributeValue',
   Product: 'Product',
+  ProductStatusHistory: 'ProductStatusHistory',
   ProductAttribute: 'ProductAttribute',
   ProductVariant: 'ProductVariant',
   VariantAttributeValue: 'VariantAttributeValue',
   ProductImage: 'ProductImage',
   VariantImage: 'VariantImage',
-  InventoryMovement: 'InventoryMovement'
+  VarientPrice: 'VarientPrice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "brand" | "attribute" | "attributeValue" | "product" | "productAttribute" | "productVariant" | "variantAttributeValue" | "productImage" | "variantImage" | "inventoryMovement"
+    modelProps: "category" | "brand" | "attribute" | "attributeValue" | "product" | "productStatusHistory" | "productAttribute" | "productVariant" | "variantAttributeValue" | "productImage" | "variantImage" | "varientPrice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -797,6 +798,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProductStatusHistory: {
+      payload: Prisma.$ProductStatusHistoryPayload<ExtArgs>
+      fields: Prisma.ProductStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.ProductStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.ProductStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.ProductStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.ProductStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.ProductStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.ProductStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
     ProductAttribute: {
       payload: Prisma.$ProductAttributePayload<ExtArgs>
       fields: Prisma.ProductAttributeFieldRefs
@@ -1167,77 +1242,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    InventoryMovement: {
-      payload: Prisma.$InventoryMovementPayload<ExtArgs>
-      fields: Prisma.InventoryMovementFieldRefs
+    VarientPrice: {
+      payload: Prisma.$VarientPricePayload<ExtArgs>
+      fields: Prisma.VarientPriceFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.InventoryMovementFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload> | null
+          args: Prisma.VarientPriceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.InventoryMovementFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         findFirst: {
-          args: Prisma.InventoryMovementFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload> | null
+          args: Prisma.VarientPriceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.InventoryMovementFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         findMany: {
-          args: Prisma.InventoryMovementFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>[]
+          args: Prisma.VarientPriceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>[]
         }
         create: {
-          args: Prisma.InventoryMovementCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         createMany: {
-          args: Prisma.InventoryMovementCreateManyArgs<ExtArgs>
+          args: Prisma.VarientPriceCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.InventoryMovementCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>[]
+          args: Prisma.VarientPriceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>[]
         }
         delete: {
-          args: Prisma.InventoryMovementDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         update: {
-          args: Prisma.InventoryMovementUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         deleteMany: {
-          args: Prisma.InventoryMovementDeleteManyArgs<ExtArgs>
+          args: Prisma.VarientPriceDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.InventoryMovementUpdateManyArgs<ExtArgs>
+          args: Prisma.VarientPriceUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.InventoryMovementUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>[]
+          args: Prisma.VarientPriceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>[]
         }
         upsert: {
-          args: Prisma.InventoryMovementUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InventoryMovementPayload>
+          args: Prisma.VarientPriceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VarientPricePayload>
         }
         aggregate: {
-          args: Prisma.InventoryMovementAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateInventoryMovement>
+          args: Prisma.VarientPriceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVarientPrice>
         }
         groupBy: {
-          args: Prisma.InventoryMovementGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.InventoryMovementGroupByOutputType>[]
+          args: Prisma.VarientPriceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VarientPriceGroupByOutputType>[]
         }
         count: {
-          args: Prisma.InventoryMovementCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.InventoryMovementCountAggregateOutputType> | number
+          args: Prisma.VarientPriceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VarientPriceCountAggregateOutputType> | number
         }
       }
     }
@@ -1367,6 +1442,17 @@ export const ProductScalarFieldEnum = {
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+export const ProductStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  productId: 'productId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductStatusHistoryScalarFieldEnum = (typeof ProductStatusHistoryScalarFieldEnum)[keyof typeof ProductStatusHistoryScalarFieldEnum]
+
+
 export const ProductAttributeScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
@@ -1386,12 +1472,6 @@ export const ProductVariantScalarFieldEnum = {
   sku: 'sku',
   barcode: 'barcode',
   title: 'title',
-  price: 'price',
-  compareAtPrice: 'compareAtPrice',
-  costPrice: 'costPrice',
-  stockQuantity: 'stockQuantity',
-  reservedQuantity: 'reservedQuantity',
-  lowStockThreshold: 'lowStockThreshold',
   weight: 'weight',
   weightUnit: 'weightUnit',
   isDefault: 'isDefault',
@@ -1441,17 +1521,23 @@ export const VariantImageScalarFieldEnum = {
 export type VariantImageScalarFieldEnum = (typeof VariantImageScalarFieldEnum)[keyof typeof VariantImageScalarFieldEnum]
 
 
-export const InventoryMovementScalarFieldEnum = {
+export const VarientPriceScalarFieldEnum = {
   id: 'id',
+  varientId: 'varientId',
   variantId: 'variantId',
-  quantityDelta: 'quantityDelta',
-  reason: 'reason',
-  referenceId: 'referenceId',
+  price: 'price',
+  compareAtPrice: 'compareAtPrice',
+  costPrice: 'costPrice',
+  currency: 'currency',
+  isLatest: 'isLatest',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
   createdBy: 'createdBy',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
+export type VarientPriceScalarFieldEnum = (typeof VarientPriceScalarFieldEnum)[keyof typeof VarientPriceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1758,12 +1844,13 @@ export type GlobalOmitConfig = {
   attribute?: Prisma.AttributeOmit
   attributeValue?: Prisma.AttributeValueOmit
   product?: Prisma.ProductOmit
+  productStatusHistory?: Prisma.ProductStatusHistoryOmit
   productAttribute?: Prisma.ProductAttributeOmit
   productVariant?: Prisma.ProductVariantOmit
   variantAttributeValue?: Prisma.VariantAttributeValueOmit
   productImage?: Prisma.ProductImageOmit
   variantImage?: Prisma.VariantImageOmit
-  inventoryMovement?: Prisma.InventoryMovementOmit
+  varientPrice?: Prisma.VarientPriceOmit
 }
 
 /* Types for Logging */

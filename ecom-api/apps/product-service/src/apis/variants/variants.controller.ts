@@ -11,7 +11,7 @@ import {
 import { PermissionGuard, Public, RequirePermissions } from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { PRODUCT_PERMISSION_CODES } from '../../constants';
-import type { Prisma } from '../../generated/prisma/client';
+import { CreateVariantDto, UpdateVariantDto } from './dto/variant.dto';
 import { VariantsService } from './variants.service';
 
 @Controller('variants')
@@ -33,17 +33,14 @@ export class VariantsController {
 
   @Post()
   @RequirePermissions(PRODUCT_PERMISSION_CODES.UPDATE)
-  create(@Body() data: Prisma.ProductVariantCreateInput) {
-    return this.variantsService.create(data);
+  create(@Body() data: CreateVariantDto) {
+    return this.variantsService.create(data as never);
   }
 
   @Patch(':id')
   @RequirePermissions(PRODUCT_PERMISSION_CODES.UPDATE)
-  update(
-    @Param('id') id: string,
-    @Body() data: Prisma.ProductVariantUpdateInput,
-  ) {
-    return this.variantsService.update(id, data);
+  update(@Param('id') id: string, @Body() data: UpdateVariantDto) {
+    return this.variantsService.update(id, data as never);
   }
 
   @Delete(':id')

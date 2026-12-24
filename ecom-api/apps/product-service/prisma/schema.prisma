@@ -118,6 +118,8 @@ model Product {
   attributes       ProductAttribute[]
   variants         ProductVariant[]
   images           ProductImage[]
+  prices           VarientPrice[]
+  statuses         ProductStatusHistory[]
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
 
@@ -126,6 +128,17 @@ model Product {
   @@index([sellerId])
   @@index([status])
   @@index([isFeatured])
+  @@index([name])
+  @@index([id])
+}
+
+model ProductStatusHistory {
+  id             String          @id @default(uuid())
+  status         ProductStatus   @default(DRAFT)
+  productId      String
+  product        Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
 }
 
 model ProductAttribute {
@@ -146,27 +159,21 @@ model ProductAttribute {
 }
 
 model ProductVariant {
-  id                String                  @id @default(uuid())
-  productId         String
-  product           Product                 @relation(fields: [productId], references: [id], onDelete: Cascade)
-  sku               String                  @unique
-  barcode           String?
-  title             String
-  price             Decimal                 @db.Decimal(12, 2)
-  compareAtPrice    Decimal?                @db.Decimal(12, 2)
-  costPrice         Decimal?                @db.Decimal(12, 2)
-  stockQuantity     Int                     @default(0)
-  reservedQuantity  Int                     @default(0)
-  lowStockThreshold Int                     @default(5)
-  weight            Decimal?                @db.Decimal(10, 3)
-  weightUnit        WeightUnit?             @default(KG)
-  isDefault         Boolean                 @default(false)
-  isActive          Boolean                 @default(true)
-  attributeValues   VariantAttributeValue[]
-  images            VariantImage[]
-  inventoryLogs     InventoryMovement[]
-  createdAt         DateTime                @default(now())
-  updatedAt         DateTime                @updatedAt
+  id              String                  @id @default(uuid())
+  productId       String
+  product         Product                 @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku             String                  @unique
+  barcode         String?
+  title           String
+  weight          Decimal?                @db.Decimal(10, 3)
+  weightUnit      WeightUnit?             @default(KG)
+  isDefault       Boolean                 @default(false)
+  isActive        Boolean                 @default(false)
+  attributeValues VariantAttributeValue[]
+  images          VariantImage[]
+  prices          VarientPrice[]
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
 
   @@index([productId])
   @@index([isActive])
@@ -213,15 +220,23 @@ model VariantImage {
   @@index([variantId])
 }
 
-model InventoryMovement {
-  id            String         @id @default(uuid())
-  variantId     String
-  variant       ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
-  quantityDelta Int
-  reason        String
-  referenceId   String?
-  createdBy     String?
-  createdAt     DateTime       @default(now())
+model VarientPrice {
+  id             String          @id @default(uuid())
+  varientId      String
+  product        Product         @relation(fields: [varientId], references: [id], onDelete: Cascade)
+  variantId      String?
+  variant        ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  price          Decimal         @db.Decimal(12, 2)
+  compareAtPrice Decimal?        @db.Decimal(12, 2)
+  costPrice      Decimal?        @db.Decimal(12, 2)
+  currency       String          @default("USD")
+  isLatest      Boolean         @default(true)
+  effectiveFrom  DateTime        @default(now())
+  effectiveTo    DateTime?
+  createdBy      String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
 
-  @@index([variantId])
+  @@index([varientId, isLatest])
+  @@index([variantId, isLatest])
 }

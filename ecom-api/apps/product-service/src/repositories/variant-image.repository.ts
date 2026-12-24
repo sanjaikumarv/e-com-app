@@ -10,7 +10,8 @@ export class VariantImageRepository extends BaseRepository<
   Prisma.VariantImageUpdateInput,
   Prisma.VariantImageWhereInput,
   Prisma.VariantImageWhereUniqueInput,
-  Prisma.VariantImageOrderByWithRelationInput
+  Prisma.VariantImageOrderByWithRelationInput,
+  Prisma.VariantImageInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);

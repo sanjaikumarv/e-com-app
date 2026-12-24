@@ -11,13 +11,23 @@ import {
 import { PermissionGuard, Public, RequirePermissions } from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { CATEGORY_PERMISSION_CODES } from '../../constants';
-import type { Prisma } from '../../generated/prisma/client';
 import { CategoriesService } from './categories.service';
+import {
+  CreateCategoryDto,
+  ListCategoriesDto,
+  UpdateCategoryDto,
+} from './dto/category.dto';
 
 @Controller('categories')
 @UseGuards(JwtAuthGuard, PermissionGuard)
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
+
+  @Public()
+  @Post('list')
+  list(@Body() dto: ListCategoriesDto) {
+    return this.categoriesService.list(dto);
+  }
 
   @Public()
   @Get()
@@ -33,13 +43,13 @@ export class CategoriesController {
 
   @Post()
   @RequirePermissions(CATEGORY_PERMISSION_CODES.CREATE)
-  create(@Body() data: Prisma.CategoryCreateInput) {
+  create(@Body() data: CreateCategoryDto) {
     return this.categoriesService.create(data);
   }
 
   @Patch(':id')
   @RequirePermissions(CATEGORY_PERMISSION_CODES.UPDATE)
-  update(@Param('id') id: string, @Body() data: Prisma.CategoryUpdateInput) {
+  update(@Param('id') id: string, @Body() data: UpdateCategoryDto) {
     return this.categoriesService.update(id, data);
   }
 

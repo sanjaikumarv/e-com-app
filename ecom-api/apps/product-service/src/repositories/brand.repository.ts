@@ -10,7 +10,8 @@ export class BrandRepository extends BaseRepository<
   Prisma.BrandUpdateInput,
   Prisma.BrandWhereInput,
   Prisma.BrandWhereUniqueInput,
-  Prisma.BrandOrderByWithRelationInput
+  Prisma.BrandOrderByWithRelationInput,
+  Prisma.BrandInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);
@@ -21,6 +22,6 @@ export class BrandRepository extends BaseRepository<
   }
 
   findBySlug(slug: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ slug }, tx);
+    return this.findUnique({ slug }, undefined, tx);
   }
 }

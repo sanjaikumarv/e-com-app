@@ -43,6 +43,11 @@ export type AttributeValue = Prisma.AttributeValueModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model ProductStatusHistory
+ * 
+ */
+export type ProductStatusHistory = Prisma.ProductStatusHistoryModel
+/**
  * Model ProductAttribute
  * 
  */
@@ -68,7 +73,7 @@ export type ProductImage = Prisma.ProductImageModel
  */
 export type VariantImage = Prisma.VariantImageModel
 /**
- * Model InventoryMovement
+ * Model VarientPrice
  * 
  */
-export type InventoryMovement = Prisma.InventoryMovementModel
+export type VarientPrice = Prisma.VarientPriceModel

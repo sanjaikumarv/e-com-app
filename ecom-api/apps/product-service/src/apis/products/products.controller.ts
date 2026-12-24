@@ -11,13 +11,23 @@ import {
 import { PermissionGuard, Public, RequirePermissions } from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { PRODUCT_PERMISSION_CODES } from '../../constants';
-import type { Prisma } from '../../generated/prisma/client';
+import {
+  CreateProductDto,
+  ListProductsDto,
+  UpdateProductDto,
+} from './dto/product.dto';
 import { ProductsService } from './products.service';
 
 @Controller('products')
 @UseGuards(JwtAuthGuard, PermissionGuard)
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
+
+  @Public()
+  @Post('list')
+  list(@Body() dto: ListProductsDto) {
+    return this.productsService.list(dto);
+  }
 
   @Public()
   @Get()
@@ -33,14 +43,14 @@ export class ProductsController {
 
   @Post()
   @RequirePermissions(PRODUCT_PERMISSION_CODES.CREATE)
-  create(@Body() data: Prisma.ProductCreateInput) {
-    return this.productsService.create(data);
+  create(@Body() data: CreateProductDto) {
+    return this.productsService.create(data as never);
   }
 
   @Patch(':id')
   @RequirePermissions(PRODUCT_PERMISSION_CODES.UPDATE)
-  update(@Param('id') id: string, @Body() data: Prisma.ProductUpdateInput) {
-    return this.productsService.update(id, data);
+  update(@Param('id') id: string, @Body() data: UpdateProductDto) {
+    return this.productsService.update(id, data as never);
   }
 
   @Delete(':id')

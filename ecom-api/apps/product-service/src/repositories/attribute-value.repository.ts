@@ -10,7 +10,8 @@ export class AttributeValueRepository extends BaseRepository<
   Prisma.AttributeValueUpdateInput,
   Prisma.AttributeValueWhereInput,
   Prisma.AttributeValueWhereUniqueInput,
-  Prisma.AttributeValueOrderByWithRelationInput
+  Prisma.AttributeValueOrderByWithRelationInput,
+  Prisma.AttributeValueInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);

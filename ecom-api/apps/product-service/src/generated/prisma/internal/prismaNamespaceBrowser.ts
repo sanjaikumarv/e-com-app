@@ -56,12 +56,13 @@ export const ModelName = {
   Attribute: 'Attribute',
   AttributeValue: 'AttributeValue',
   Product: 'Product',
+  ProductStatusHistory: 'ProductStatusHistory',
   ProductAttribute: 'ProductAttribute',
   ProductVariant: 'ProductVariant',
   VariantAttributeValue: 'VariantAttributeValue',
   ProductImage: 'ProductImage',
   VariantImage: 'VariantImage',
-  InventoryMovement: 'InventoryMovement'
+  VarientPrice: 'VarientPrice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -167,6 +168,17 @@ export const ProductScalarFieldEnum = {
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+export const ProductStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  productId: 'productId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductStatusHistoryScalarFieldEnum = (typeof ProductStatusHistoryScalarFieldEnum)[keyof typeof ProductStatusHistoryScalarFieldEnum]
+
+
 export const ProductAttributeScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
@@ -186,12 +198,6 @@ export const ProductVariantScalarFieldEnum = {
   sku: 'sku',
   barcode: 'barcode',
   title: 'title',
-  price: 'price',
-  compareAtPrice: 'compareAtPrice',
-  costPrice: 'costPrice',
-  stockQuantity: 'stockQuantity',
-  reservedQuantity: 'reservedQuantity',
-  lowStockThreshold: 'lowStockThreshold',
   weight: 'weight',
   weightUnit: 'weightUnit',
   isDefault: 'isDefault',
@@ -241,17 +247,23 @@ export const VariantImageScalarFieldEnum = {
 export type VariantImageScalarFieldEnum = (typeof VariantImageScalarFieldEnum)[keyof typeof VariantImageScalarFieldEnum]
 
 
-export const InventoryMovementScalarFieldEnum = {
+export const VarientPriceScalarFieldEnum = {
   id: 'id',
+  varientId: 'varientId',
   variantId: 'variantId',
-  quantityDelta: 'quantityDelta',
-  reason: 'reason',
-  referenceId: 'referenceId',
+  price: 'price',
+  compareAtPrice: 'compareAtPrice',
+  costPrice: 'costPrice',
+  currency: 'currency',
+  isLatest: 'isLatest',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
   createdBy: 'createdBy',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
+export type VarientPriceScalarFieldEnum = (typeof VarientPriceScalarFieldEnum)[keyof typeof VarientPriceScalarFieldEnum]
 
 
 export const SortOrder = {

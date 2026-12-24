@@ -10,7 +10,8 @@ export class CategoryRepository extends BaseRepository<
   Prisma.CategoryUpdateInput,
   Prisma.CategoryWhereInput,
   Prisma.CategoryWhereUniqueInput,
-  Prisma.CategoryOrderByWithRelationInput
+  Prisma.CategoryOrderByWithRelationInput,
+  Prisma.CategoryInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);
@@ -21,6 +22,6 @@ export class CategoryRepository extends BaseRepository<
   }
 
   findBySlug(slug: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ slug }, tx);
+    return this.findUnique({ slug }, undefined, tx);
   }
 }

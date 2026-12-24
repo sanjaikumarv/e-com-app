@@ -10,7 +10,8 @@ export class AttributeRepository extends BaseRepository<
   Prisma.AttributeUpdateInput,
   Prisma.AttributeWhereInput,
   Prisma.AttributeWhereUniqueInput,
-  Prisma.AttributeOrderByWithRelationInput
+  Prisma.AttributeOrderByWithRelationInput,
+  Prisma.AttributeInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);
@@ -21,6 +22,6 @@ export class AttributeRepository extends BaseRepository<
   }
 
   findByCode(code: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ code }, tx);
+    return this.findUnique({ code }, undefined, tx);
   }
 }

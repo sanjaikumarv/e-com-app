@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package product;
+
+service ProductService {
+  rpc GetProductById (GetProductByIdRequest) returns (ProductDetailResponse);
+  rpc GetProductBySlug (GetProductBySlugRequest) returns (ProductDetailResponse);
+}
+
+message GetProductByIdRequest {
+  string id = 1;
+}
+
+message GetProductBySlugRequest {
+  string slug = 1;
+}
+
+message ProductDetailResponse {
+  string id = 1;
+  string name = 2;
+  string slug = 3;
+  string sku = 4;
+  string shortDescription = 5;
+  string description = 6;
+  string status = 7;
+  string categoryId = 8;
+  string brandId = 9;
+  string sellerId = 10;
+  string basePrice = 11;
+  string compareAtPrice = 12;
+  string currency = 13;
+  bool isFeatured = 14;
+}

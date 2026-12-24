@@ -10,7 +10,8 @@ export class ProductVariantRepository extends BaseRepository<
   Prisma.ProductVariantUpdateInput,
   Prisma.ProductVariantWhereInput,
   Prisma.ProductVariantWhereUniqueInput,
-  Prisma.ProductVariantOrderByWithRelationInput
+  Prisma.ProductVariantOrderByWithRelationInput,
+  Prisma.ProductVariantInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);
@@ -21,6 +22,6 @@ export class ProductVariantRepository extends BaseRepository<
   }
 
   findBySku(sku: string, tx?: Prisma.TransactionClient) {
-    return this.findUnique({ sku }, tx);
+    return this.findUnique({ sku }, undefined, tx);
   }
 }

@@ -10,7 +10,8 @@ export class ProductImageRepository extends BaseRepository<
   Prisma.ProductImageUpdateInput,
   Prisma.ProductImageWhereInput,
   Prisma.ProductImageWhereUniqueInput,
-  Prisma.ProductImageOrderByWithRelationInput
+  Prisma.ProductImageOrderByWithRelationInput,
+  Prisma.ProductImageInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);

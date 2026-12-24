@@ -10,7 +10,8 @@ export class ProductAttributeRepository extends BaseRepository<
   Prisma.ProductAttributeUpdateInput,
   Prisma.ProductAttributeWhereInput,
   Prisma.ProductAttributeWhereUniqueInput,
-  Prisma.ProductAttributeOrderByWithRelationInput
+  Prisma.ProductAttributeOrderByWithRelationInput,
+  Prisma.ProductAttributeInclude
 > {
   constructor(prisma: PrismaService) {
     super(prisma);

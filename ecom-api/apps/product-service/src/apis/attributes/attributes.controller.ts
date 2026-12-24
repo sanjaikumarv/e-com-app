@@ -11,8 +11,12 @@ import {
 import { PermissionGuard, Public, RequirePermissions } from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { ATTRIBUTE_PERMISSION_CODES } from '../../constants';
-import type { Prisma } from '../../generated/prisma/client';
 import { AttributesService } from './attributes.service';
+import {
+  CreateAttributeDto,
+  CreateAttributeValueDto,
+  UpdateAttributeDto,
+} from './dto/attribute.dto';
 
 @Controller('attributes')
 @UseGuards(JwtAuthGuard, PermissionGuard)
@@ -33,13 +37,13 @@ export class AttributesController {
 
   @Post()
   @RequirePermissions(ATTRIBUTE_PERMISSION_CODES.CREATE)
-  create(@Body() data: Prisma.AttributeCreateInput) {
+  create(@Body() data: CreateAttributeDto) {
     return this.attributesService.create(data);
   }
 
   @Patch(':id')
   @RequirePermissions(ATTRIBUTE_PERMISSION_CODES.UPDATE)
-  update(@Param('id') id: string, @Body() data: Prisma.AttributeUpdateInput) {
+  update(@Param('id') id: string, @Body() data: UpdateAttributeDto) {
     return this.attributesService.update(id, data);
   }
 
@@ -51,10 +55,7 @@ export class AttributesController {
 
   @Post(':id/values')
   @RequirePermissions(ATTRIBUTE_PERMISSION_CODES.UPDATE)
-  addValue(
-    @Param('id') id: string,
-    @Body() data: Omit<Prisma.AttributeValueCreateInput, 'attribute'>,
-  ) {
+  addValue(@Param('id') id: string, @Body() data: CreateAttributeValueDto) {
     return this.attributesService.addValue(id, data);
   }
 }

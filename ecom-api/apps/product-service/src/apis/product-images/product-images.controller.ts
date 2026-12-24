@@ -11,7 +11,10 @@ import {
 import { PermissionGuard, Public, RequirePermissions } from '@app/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { PRODUCT_PERMISSION_CODES } from '../../constants';
-import type { Prisma } from '../../generated/prisma/client';
+import {
+  CreateProductImageDto,
+  UpdateProductImageDto,
+} from './dto/product-image.dto';
 import { ProductImagesService } from './product-images.service';
 
 @Controller('product-images')
@@ -27,17 +30,14 @@ export class ProductImagesController {
 
   @Post()
   @RequirePermissions(PRODUCT_PERMISSION_CODES.UPDATE)
-  create(@Body() data: Prisma.ProductImageCreateInput) {
-    return this.productImagesService.create(data);
+  create(@Body() data: CreateProductImageDto) {
+    return this.productImagesService.create(data as never);
   }
 
   @Patch(':id')
   @RequirePermissions(PRODUCT_PERMISSION_CODES.UPDATE)
-  update(
-    @Param('id') id: string,
-    @Body() data: Prisma.ProductImageUpdateInput,
-  ) {
-    return this.productImagesService.update(id, data);
+  update(@Param('id') id: string, @Body() data: UpdateProductImageDto) {
+    return this.productImagesService.update(id, data as never);
   }
 
   @Delete(':id')
