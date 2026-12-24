@@ -33,6 +33,7 @@ import {
   AuthTokenService,
   type RequestMeta,
 } from './services/auth-token.service';
+import { ClientGrpcProxy } from '@nestjs/microservices';
 
 export type { RequestMeta } from './services/auth-token.service';
 
@@ -143,15 +144,19 @@ export class AuthService {
       );
 
       return {
-        id: user.id,
-        email: user.email,
-        phone: user.phone,
-        status: user.status,
-        firstName: dto.firstName ?? null,
-        lastName: dto.lastName ?? null,
-        roles: [role.code],
-        assignedBy: assignedByUserId,
-        storeId: dto.storeId ?? null,
+        success: true,
+        message: 'Login successful',
+        data: {
+          assignedBy: assignedByUserId,
+          storeId: dto.storeId ?? null,
+          id: user.id,
+          email: user.email,
+          phone: user.phone,
+          status: user.status,
+          firstName: dto.firstName ?? null,
+          lastName: dto.lastName ?? null,
+          roles: [role.code],
+        },
       };
     });
   }
@@ -186,7 +191,7 @@ export class AuthService {
       .filter((ur) => ur.role.isActive)
       .map((ur) => ur.role.code);
 
-    return this.prisma.runInTransaction((tx) =>
+    const data = await this.prisma.runInTransaction((tx) =>
       this.authTokenService.createSessionAndIssueTokens(
         {
           userId: user.id,
@@ -203,6 +208,7 @@ export class AuthService {
         tx,
       ),
     );
+    return data;
   }
 
   private async registerWithRole(

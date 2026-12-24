@@ -2,9 +2,16 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PRODUCT_QUERY_KEYS } from "@/src/constants";
+import {
+  applyPaginatedCreate,
+  applyPaginatedDelete,
+  applyPaginatedUpdate,
+} from "@/src/hooks";
 import type {
   CreateProductPayload,
   ListProductsParams,
+  PaginatedResponse,
+  Product,
   UpdateProductPayload,
 } from "@/src/types";
 import { productApi } from "./product-api";
@@ -36,8 +43,13 @@ export function useCreateProduct() {
   return useMutation({
     mutationFn: (payload: CreateProductPayload) =>
       productApi.createProduct(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL });
+    onSuccess: (res) => {
+      const created = res.data;
+      if (!created) return;
+      queryClient.setQueriesData<PaginatedResponse<Product>>(
+        { queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL },
+        (old) => applyPaginatedCreate(old, created),
+      );
     },
   });
 }
@@ -47,8 +59,17 @@ export function useUpdateProduct() {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateProductPayload }) =>
       productApi.updateProduct(id, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL });
+    onSuccess: (res) => {
+      const updated = res.data;
+      if (!updated) return;
+      queryClient.setQueriesData<PaginatedResponse<Product>>(
+        { queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL },
+        (old) => applyPaginatedUpdate(old, updated),
+      );
+      queryClient.setQueryData(
+        PRODUCT_QUERY_KEYS.PRODUCTS.DETAIL(updated.id),
+        updated,
+      );
     },
   });
 }
@@ -57,8 +78,11 @@ export function useDeleteProduct() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => productApi.deleteProduct(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL });
+    onSuccess: (_res, id) => {
+      queryClient.setQueriesData<PaginatedResponse<Product>>(
+        { queryKey: PRODUCT_QUERY_KEYS.PRODUCTS.ALL },
+        (old) => applyPaginatedDelete(old, id),
+      );
     },
   });
 }

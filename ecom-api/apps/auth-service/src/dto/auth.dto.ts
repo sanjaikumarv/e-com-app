@@ -141,13 +141,17 @@ export interface AuthUserSummaryDto {
 }
 
 export interface AuthTokensResponseDto {
-  tokenType: 'Bearer';
-  accessToken: string;
-  accessTokenExpiresIn: number;
-  refreshToken: string;
-  refreshTokenExpiresIn: number;
-  sessionId: string;
-  user: AuthUserSummaryDto;
+  message: string;
+  success: boolean;
+  data: {
+    tokenType: 'Bearer';
+    accessToken: string;
+    accessTokenExpiresIn: number;
+    refreshToken: string;
+    refreshTokenExpiresIn: number;
+    sessionId: string;
+    user: AuthUserSummaryDto;
+  };
 }
 
 export interface ForgotPasswordResponseDto {
@@ -166,7 +170,11 @@ export interface ActiveSessionResponseDto {
   createdAt: Date;
 }
 
-export interface CreatedStaffResponseDto extends AuthUserSummaryDto {
-  assignedBy: string;
-  storeId: string | null;
+export interface CreatedStaffResponseDto {
+  message: string;
+  success: boolean;
+  data: {
+    assignedBy: string;
+    storeId: string | null;
+  } & AuthUserSummaryDto;
 }

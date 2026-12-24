@@ -1,25 +1,23 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
-const apiGatewayUrl =
-  process.env.API_GATEWAY_URL ??
-  process.env.AUTH_SERVICE_URL ??
-  'http://localhost:3000';
+const AUTH_SERVICE_PREFIXES = ["auth", "users", "roles", "permissions"];
 
-const productServiceUrl =
-  process.env.PRODUCT_SERVICE_URL ?? apiGatewayUrl;
-
-const PRODUCT_SERVICE_PREFIXES = [
-  'products',
-  'categories',
-  'brands',
-  'attributes',
-  'variants',
-  'variant-prices',
-  'product-images',
-  'variant-images',
-  'product-attributes',
-  'product-statuses',
+export const PRODUCT_SERVICE_PREFIXES = [
+  "products",
+  "categories",
+  "brands",
+  "attributes",
+  "variants",
+  "variant-prices",
+  "product-images",
+  "variant-images",
+  "product-attributes",
+  "product-statuses",
 ];
+
+const authServiceUrl = process.env.NEXT_PUBLIC_AUTH_SERVICE_URL;
+console.log("authServiceUrl", authServiceUrl);
+const productServiceUrl = process.env.NEXT_PUBLIC_PRODUCT_SERVICE_URL;
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -29,14 +27,22 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
-      '*.css': {
-        loaders: ['@tailwindcss/turbopack'],
-        as: '*.css',
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
       },
     },
   },
   async rewrites() {
     return [
+      ...AUTH_SERVICE_PREFIXES.map((prefix) => ({
+        source: `/api/${prefix}/:path*`,
+        destination: `${authServiceUrl}/api/${prefix}/:path*`,
+      })),
+      ...AUTH_SERVICE_PREFIXES.map((prefix) => ({
+        source: `/api/${prefix}`,
+        destination: `${authServiceUrl}/api/${prefix}`,
+      })),
       ...PRODUCT_SERVICE_PREFIXES.map((prefix) => ({
         source: `/api/${prefix}/:path*`,
         destination: `${productServiceUrl}/api/${prefix}/:path*`,
@@ -45,10 +51,6 @@ const nextConfig: NextConfig = {
         source: `/api/${prefix}`,
         destination: `${productServiceUrl}/api/${prefix}`,
       })),
-      {
-        source: '/api/:path*',
-        destination: `${apiGatewayUrl}/api/:path*`,
-      },
     ];
   },
 };

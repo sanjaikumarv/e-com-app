@@ -80,15 +80,19 @@ export class AuthTokenService {
 
     await this.redisService.del(CacheKeys.userActiveSessions(input.userId));
 
-    return this.buildResponse(accessToken, refreshToken, session.id, {
-      id: input.userId,
-      email: input.email,
-      phone: input.phone,
-      status: input.status,
-      firstName: input.firstName,
-      lastName: input.lastName,
-      roles: input.roles,
-    });
+    return {
+      message: 'Authenticated successfully',
+      success: true,
+      data: this.buildResponse(accessToken, refreshToken, session.id, {
+        id: input.userId,
+        email: input.email,
+        phone: input.phone,
+        status: input.status,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        roles: input.roles,
+      }),
+    };
   }
 
   async refresh(refreshUser: RefreshTokenUser): Promise<AuthTokensResponseDto> {
@@ -189,7 +193,7 @@ export class AuthTokenService {
       CacheKeys.userActiveSessions(user.id),
     );
 
-    return this.buildResponse(
+    const data = this.buildResponse(
       accessToken,
       refreshToken,
       existingToken.sessionId,
@@ -203,14 +207,19 @@ export class AuthTokenService {
         roles,
       },
     );
+    return {
+      message: 'Token refreshed successfully',
+      success: true,
+      data,
+    };
   }
 
   private buildResponse(
     accessToken: string,
     refreshToken: string,
     sessionId: string,
-    user: AuthTokensResponseDto['user'],
-  ): AuthTokensResponseDto {
+    user: AuthTokensResponseDto['data']['user'],
+  ): AuthTokensResponseDto['data'] {
     return {
       tokenType: 'Bearer',
       accessToken,

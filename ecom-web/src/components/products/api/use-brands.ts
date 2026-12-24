@@ -2,7 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PRODUCT_QUERY_KEYS } from "@/src/constants";
-import type { CreateBrandPayload, UpdateBrandPayload } from "@/src/types";
+import { removeItemFromList, upsertItemInList } from "@/src/hooks";
+import type { Brand, CreateBrandPayload, UpdateBrandPayload } from "@/src/types";
 import { brandApi } from "./product-api";
 
 export function useAllBrands() {
@@ -19,8 +20,11 @@ export function useCreateBrand() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: CreateBrandPayload) => brandApi.createBrand(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.BRANDS.ALL });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<Brand[]>(PRODUCT_QUERY_KEYS.BRANDS.ALL, (old) =>
+        upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -30,8 +34,11 @@ export function useUpdateBrand() {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateBrandPayload }) =>
       brandApi.updateBrand(id, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.BRANDS.ALL });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<Brand[]>(PRODUCT_QUERY_KEYS.BRANDS.ALL, (old) =>
+        upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -40,8 +47,10 @@ export function useDeleteBrand() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => brandApi.deleteBrand(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.BRANDS.ALL });
+    onSuccess: (_res, id) => {
+      queryClient.setQueryData<Brand[]>(PRODUCT_QUERY_KEYS.BRANDS.ALL, (old) =>
+        removeItemFromList(old, id),
+      );
     },
   });
 }

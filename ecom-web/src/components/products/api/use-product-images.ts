@@ -2,9 +2,12 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PRODUCT_QUERY_KEYS } from "@/src/constants";
+import { removeItemFromList, upsertItemInList } from "@/src/hooks";
 import type {
   CreateProductImagePayload,
   CreateVariantImagePayload,
+  ProductImage,
+  VariantImage,
 } from "@/src/types";
 import { productImageApi, variantImageApi } from "./product-api";
 
@@ -24,10 +27,12 @@ export function useCreateProductImage(productId: string) {
   return useMutation({
     mutationFn: (payload: CreateProductImagePayload) =>
       productImageApi.create(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: PRODUCT_QUERY_KEYS.PRODUCT_IMAGES.BY_PRODUCT(productId),
-      });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<ProductImage[]>(
+        PRODUCT_QUERY_KEYS.PRODUCT_IMAGES.BY_PRODUCT(productId),
+        (old) => upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -36,10 +41,11 @@ export function useDeleteProductImage(productId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => productImageApi.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: PRODUCT_QUERY_KEYS.PRODUCT_IMAGES.BY_PRODUCT(productId),
-      });
+    onSuccess: (_res, id) => {
+      queryClient.setQueryData<ProductImage[]>(
+        PRODUCT_QUERY_KEYS.PRODUCT_IMAGES.BY_PRODUCT(productId),
+        (old) => removeItemFromList(old, id),
+      );
     },
   });
 }
@@ -60,10 +66,12 @@ export function useCreateVariantImage(variantId: string) {
   return useMutation({
     mutationFn: (payload: CreateVariantImagePayload) =>
       variantImageApi.create(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: PRODUCT_QUERY_KEYS.VARIANT_IMAGES.BY_VARIANT(variantId),
-      });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<VariantImage[]>(
+        PRODUCT_QUERY_KEYS.VARIANT_IMAGES.BY_VARIANT(variantId),
+        (old) => upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -72,10 +80,11 @@ export function useDeleteVariantImage(variantId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => variantImageApi.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: PRODUCT_QUERY_KEYS.VARIANT_IMAGES.BY_VARIANT(variantId),
-      });
+    onSuccess: (_res, id) => {
+      queryClient.setQueryData<VariantImage[]>(
+        PRODUCT_QUERY_KEYS.VARIANT_IMAGES.BY_VARIANT(variantId),
+        (old) => removeItemFromList(old, id),
+      );
     },
   });
 }

@@ -2,7 +2,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PRODUCT_QUERY_KEYS } from "@/src/constants";
+import { removeItemFromList, upsertItemInList } from "@/src/hooks";
 import type {
+  Category,
   CreateCategoryPayload,
   ListCategoriesParams,
   UpdateCategoryPayload,
@@ -35,8 +37,12 @@ export function useCreateCategory() {
   return useMutation({
     mutationFn: (payload: CreateCategoryPayload) =>
       categoryApi.createCategory(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.CATEGORIES.ALL });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<Category[]>(
+        PRODUCT_QUERY_KEYS.CATEGORIES.ALL,
+        (old) => upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -46,8 +52,12 @@ export function useUpdateCategory() {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateCategoryPayload }) =>
       categoryApi.updateCategory(id, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.CATEGORIES.ALL });
+    onSuccess: (res) => {
+      if (!res.data) return;
+      queryClient.setQueryData<Category[]>(
+        PRODUCT_QUERY_KEYS.CATEGORIES.ALL,
+        (old) => upsertItemInList(old, res.data),
+      );
     },
   });
 }
@@ -56,8 +66,11 @@ export function useDeleteCategory() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => categoryApi.deleteCategory(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: PRODUCT_QUERY_KEYS.CATEGORIES.ALL });
+    onSuccess: (_res, id) => {
+      queryClient.setQueryData<Category[]>(
+        PRODUCT_QUERY_KEYS.CATEGORIES.ALL,
+        (old) => removeItemFromList(old, id),
+      );
     },
   });
 }

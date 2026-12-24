@@ -33,8 +33,8 @@ export function setRefreshTokenCookie(
   refreshToken: string,
   expiresInSeconds: number,
   configService: ConfigService<AuthEnv, true>,
-): void {
-  res.cookie(
+): Response {
+  return res.cookie(
     getRefreshTokenCookieName(configService),
     refreshToken,
     buildRefreshTokenCookieOptions(configService, expiresInSeconds * 1_000),

@@ -90,3 +90,17 @@ When adding a new microservice (e.g., `order-service`, `inventory-service`) to `
    - `hooks/`: Create UI/form/filter state hooks (`use-*-state.ts`) only, re-exported from `hooks/index.ts`.
 6. **UI, Routes & Navigation**:
    - Build feature UI components, add App Router pages under `app/(protected)/<role>/<feature>/page.tsx`, and register them in `src/constants/routes.ts`.
+
+## 5. Local Cache & Pagination Updates (No Unnecessary Refetches)
+
+When creating, updating, or deleting items in paginated or non-paginated lists, **do not** trigger unnecessary backend `GET`/`POST list` refetches via `invalidateQueries` when the mutation response already returns the created/updated entity. Instead, update the React Query cache directly using the helpers in `src/hooks/use-pagination.ts`:
+
+- **Paginated Lists** (`PaginatedResponse<T>`):
+  - **Create**: `queryClient.setQueriesData({ queryKey }, (old) => applyPaginatedCreate(old, created))` — prepends the new item and increments `total` and `totalPages`.
+  - **Update**: `queryClient.setQueriesData({ queryKey }, (old) => applyPaginatedUpdate(old, updated))` — updates the matching item by `id`.
+  - **Delete**: `queryClient.setQueriesData({ queryKey }, (old) => applyPaginatedDelete(old, id))` — removes the item by `id` and decrements `total` and `totalPages`.
+- **Non-Paginated Lists** (`T[]`):
+  - **Create / Update**: `queryClient.setQueryData(queryKey, (old) => upsertItemInList(old, item))` — inserts or replaces by `id`.
+  - **Delete**: `queryClient.setQueryData(queryKey, (old) => removeItemFromList(old, id))` — removes by `id`.
+- **Local Pagination State**:
+  - Use `usePagination(per_page)` from `src/hooks` when managing `PaginationMeta` (`incrementPagination`, `decrementPagination`, `getPaginationData`).

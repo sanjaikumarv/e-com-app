@@ -1,9 +1,9 @@
-import { AUTH_API_BASE_URL } from "../../lib";
+import { AUTH_API_BASE_URL } from "../../lib/env";
 
 function createServiceEndpoints(baseUrl: string) {
   return {
     ROOT: baseUrl,
-    endpoint: (path: string) => `${baseUrl}${path}`,
+    endpoint: (path: string) => `${baseUrl}/api${path}`,
   };
 }
 

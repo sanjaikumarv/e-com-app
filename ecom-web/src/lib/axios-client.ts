@@ -1,14 +1,14 @@
-import axios from 'axios';
-import { API_ENDPOINTS, APP_ROUTES } from '@/src/constants';
+import axios from "axios";
+import { API_ENDPOINTS, APP_ROUTES } from "@/src/constants";
 import {
   isTokenExpired,
   isUserMarkedLoggedIn,
   makeSessionRefresh,
   setLoggedInFlag,
-} from './auth-functions';
-import { notifyUnauthorized } from './auth-listeners';
-import { API_BASE_URL, NODE_ENV } from './env';
-import tokenStorage from './token-storage';
+} from "./auth-functions";
+import { notifyUnauthorized } from "./auth-listeners";
+import { API_BASE_URL, NODE_ENV } from "./env";
+import tokenStorage from "./token-storage";
 
 const SKIP_REFRESH_PATHS: string[] = [
   API_ENDPOINTS.AUTH.LOGIN,
@@ -28,15 +28,15 @@ function shouldSkipRefresh(url?: string): boolean {
 }
 
 const axiosInstance = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: "",
   withCredentials: true,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { "Content-Type": "application/json" },
 });
 
 const baseAxios = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: "",
   withCredentials: true,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { "Content-Type": "application/json" },
 });
 
 let isRefreshing = false;
@@ -45,13 +45,13 @@ let refreshPromise: Promise<string | null> | null = null;
 axiosInstance.interceptors.request.use(
   async (req) => {
     if (
-      NODE_ENV === 'production' &&
-      typeof navigator !== 'undefined' &&
+      NODE_ENV === "production" &&
+      typeof navigator !== "undefined" &&
       !navigator.onLine
     ) {
       return Promise.reject({
         isNetworkError: true,
-        message: 'NO_INTERNET_CONNECTION',
+        message: "NO_INTERNET_CONNECTION",
       });
     }
 
@@ -61,7 +61,7 @@ axiosInstance.interceptors.request.use(
     const loggedIn = isUserMarkedLoggedIn();
 
     if (!loggedIn || shouldSkipRefresh(req.url)) {
-      if (accessToken && req.url?.includes('/logout')) {
+      if (accessToken && req.url?.includes("/logout")) {
         req.headers.Authorization = `Bearer ${accessToken}`;
       }
       return req;
@@ -102,7 +102,7 @@ axiosInstance.interceptors.response.use(
       setLoggedInFlag(false);
       notifyUnauthorized();
       if (
-        typeof window !== 'undefined' &&
+        typeof window !== "undefined" &&
         window.location.pathname !== APP_ROUTES.LOGIN
       ) {
         window.location.replace(APP_ROUTES.LOGIN);
